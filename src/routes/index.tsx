@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { CountUp, KineticText, Reveal, RevealImage } from "@/components/site/motion";
+import { CountUp, KineticText, Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
 import { ClientMarquee, Container, CtaBand, ProcessScrolly, ProjectGrid, SectionLabel, ServicesList } from "@/components/site/Sections";
 import { mood } from "@/lib/site-data";
+import showreel from "@/assets/green-acre.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -93,7 +94,7 @@ function Home() {
       <Hero />
 
       {/* ABOUT */}
-      <section className="bg-cream py-28 md:py-40">
+      <section className="bg-cream pt-28 pb-12 md:pt-40 md:pb-16">
         <Container className="grid gap-16 md:grid-cols-12">
           <div className="md:col-span-5">
             <SectionLabel n="02">About</SectionLabel>
