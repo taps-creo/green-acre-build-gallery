@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -7,34 +7,46 @@ import { homeHero, projects } from "@/lib/site-data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// Centre card first, then outward: Segen, NGRT, BAC, Gibela, Artmar.
-const fanOrder = ["segen", "ngrt", "bac", "gibela", "artmar"];
-const fan = fanOrder
-  .map((slug) => projects.find((p) => p.slug === slug)!)
-  .map((p, i) => ({
-    project: p,
-    // Final fan pose: index 2 is the upright centre card.
-    rotate: (i - 2) * 8,
-    drop: Math.abs(i - 2) * 22,
-    delay: Math.abs(i - 2) * 0.08,
-  }));
+const fanProjects = ["segen", "ngrt", "bac", "gibela", "artmar"].map(
+  (slug) => projects.find((p) => p.slug === slug)!,
+);
 
-function FanCard({ card, index, reduce }: { card: (typeof fan)[number]; index: number; reduce: boolean }) {
+/** Position of a card relative to the centre card, in the range -2..2. */
+function slotOf(index: number, centre: number): number {
+  const r = (((index - centre) % 5) + 5) % 5;
+  return r <= 2 ? r : r - 5;
+}
+
+function FanCard({ project, slot, reduce, desktop }: {
+  project: (typeof fanProjects)[number];
+  slot: number;
+  reduce: boolean;
+  desktop: boolean;
+}) {
   const [loaded, setLoaded] = useState(false);
-  const { project, rotate, drop, delay } = card;
+  const hidden = !desktop && Math.abs(slot) > 1;
+  const rotate = slot * (desktop ? 8 : 11);
+  const drop = Math.abs(slot) * (desktop ? 14 : 8);
   return (
     <motion.div
-      className="hero-fan-slot"
-      style={{ zIndex: 5 - Math.abs(index - 2) }}
-      initial={reduce ? false : { x: `${(2 - index) * 100}%`, rotate: 0, y: 0 }}
-      animate={{ x: "0%", rotate, y: drop }}
-      transition={reduce ? { duration: 0 } : { duration: 1.2, delay, ease: EASE }}
+      className={hidden ? "hero-fan-slot is-hidden" : "hero-fan-slot"}
+      style={{ zIndex: hidden ? 0 : 5 - Math.abs(slot) }}
+      initial={reduce ? false : { opacity: 0, y: 80, rotate: 0 }}
+      animate={{
+        opacity: hidden ? 0 : 1,
+        y: drop,
+        rotate,
+        scale: hidden ? 0.85 : 1,
+      }}
+      transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EASE }}
     >
       <Link
         to="/portfolio/$slug"
         params={{ slug: project.slug }}
         className="hero-fan-card"
         aria-label={`View the ${project.name} ${project.category.toLowerCase()} project`}
+        tabIndex={hidden ? -1 : undefined}
+        aria-hidden={hidden || undefined}
       >
         {!loaded && <span className="hero-fan-skeleton shimmer" aria-hidden="true" />}
         <img
@@ -62,9 +74,16 @@ export function HomeHero() {
   const { scrollY } = useScroll();
   // The fan drifts up slower than the text for a subtle parallax.
   const fanY = useTransform(scrollY, [0, 700], [0, 40]);
+  const [centre, setCentre] = useState(2);
 
-  // Mobile shows three cards in a shallower fan, centre card on top.
-  const visible = mobile ? fan.slice(1, 4).map((c) => ({ ...c, rotate: c.rotate / 2, drop: Math.abs(fan.indexOf(c) - 2) * 12 })) : fan;
+  // On phones the fan slowly rotates so each project takes the centre.
+  useEffect(() => {
+    if (!mobile || reduce) return;
+    const id = setInterval(() => setCentre((c) => (c + 1) % fanProjects.length), 3200);
+    return () => clearInterval(id);
+  }, [mobile, reduce]);
+
+  const activeCentre = mobile ? centre : 2;
 
   return (
     <section ref={ref} className="home-hero" aria-label="Green Acre Designs">
@@ -86,8 +105,8 @@ export function HomeHero() {
           </Link>
         </div>
         <motion.div className="home-hero-fan" style={reduce || mobile ? undefined : { y: fanY }}>
-          {visible.map((card) => (
-            <FanCard key={card.project.slug} card={card} index={fan.indexOf(card)} reduce={!!reduce} />
+          {fanProjects.map((project, i) => (
+            <FanCard key={project.slug} project={project} slot={slotOf(i, activeCentre)} reduce={!!reduce} desktop={!mobile} />
           ))}
         </motion.div>
       </div>
