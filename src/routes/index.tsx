@@ -1,13 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { CountUp, KineticText, Reveal } from "@/components/site/motion";
+import { KineticText, Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
 import { ClientMarquee, Container, CtaBand, ProcessScrolly, SectionLabel, ServicesList } from "@/components/site/Sections";
 import { mood } from "@/lib/site-data";
-import heroDesktop from "@/assets/hero-desktop.jpg";
-import heroMobile from "@/assets/hero-mobile.jpg";
+import heroDesktop from "@/assets/home-exhibition-wide.webp";
+import heroMobile from "@/assets/home-exhibition-tall.webp";
 import showreel from "@/assets/green-acre.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -47,58 +46,40 @@ function Showreel() {
 }
 
 function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const prefersReduced = useReducedMotion();
   const isMobile = useIsMobile();
-  const reduce = prefersReduced || isMobile;
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const mx = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 });
-  const my = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 });
 
   return (
-    <section
-      ref={ref}
-      className="grain relative flex min-h-[100svh] md:min-h-[92svh] flex-col overflow-hidden bg-background text-foreground"
-      onMouseMove={(e) => {
-        if (reduce) return;
-        mx.set((e.clientX / window.innerWidth - 0.5) * -24);
-        my.set((e.clientY / window.innerHeight - 0.5) * -16);
-      }}
-    >
-      <motion.div className="absolute -inset-8" style={reduce ? {} : { y: imgY, x: mx, translateY: my }}>
+    <section className="home-hero relative flex flex-col overflow-hidden bg-background text-foreground">
+      <div className="home-hero-photo absolute inset-0">
         <picture>
           <source media="(max-width: 767px)" srcSet={heroMobile} />
-          <img src={heroDesktop} alt="Sculptural white, oak and brass exhibition stand glowing in an exhibition hall" width={1920} height={1088} className="kenburns h-full w-full object-cover object-[50%_30%] md:object-[70%_50%]" fetchPriority="high" decoding="async" />
+          <img src={heroDesktop} alt="White and oak exhibition stand with illuminated botanical displays in a trade fair hall" width={1920} height={1088} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
         </picture>
-      </motion.div>
-      <div className="absolute inset-0 hidden bg-hero-light md:block" aria-hidden />
-      <div className="absolute inset-x-0 bottom-0 h-[70%] bg-hero-mobile md:h-[58%] md:bg-hero-base" aria-hidden />
+      </div>
+      <div className="home-hero-fade absolute inset-0" aria-hidden />
 
-      <motion.div style={reduce ? {} : { y: textY, opacity: fade }} className="relative flex flex-1 flex-col">
-        <Container className="flex w-full flex-1 flex-col justify-end pb-8 pt-28 md:pb-10 md:pt-36">
+      <div className="relative flex flex-1 flex-col">
+        <Container className="home-hero-container flex w-full flex-1 flex-col justify-center">
+          <div className="home-hero-copy">
           <SectionLabel n="EST.">Since 2012</SectionLabel>
-          <h1 className="mt-6 text-[2.75rem] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[9.5rem]">
-            <span className="block">
-                            <KineticText text="We Don't Just Build" />{" "}
-              <span className="relative inline-block"><KineticText text="Stands." delay={0.48} /></span>
-            </span>
-            <span className="block italic text-accent-text">
-              <KineticText text="We Build" delay={0.6} />{" "}<span className="relative inline-block"><KineticText text="Experiences." delay={0.81} /></span></span>
+          <h1 className="home-hero-title mt-5">
+            <span className="block"><KineticText text="We Don't Just" /></span>
+            <span className="block"><KineticText text="Build Stands." delay={0.2} /></span>
+            <span className="block italic text-accent-text"><KineticText text="We Build" delay={0.4} /></span>
+            <span className="block italic text-accent-text"><KineticText text="Experiences." delay={0.6} /></span>
           </h1>
-          <div className="relative mt-8 grid gap-6 border-t border-ink/15 pt-6 md:mt-12 md:gap-8 md:pt-8 md:grid-cols-12 md:items-end">
-                        <Reveal immediate delay={1} className="relative md:col-span-5">
-              <p className="max-w-md text-[0.95rem] leading-relaxed text-muted-foreground md:text-base">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
+          <div className="relative mt-6 grid gap-5">
+                        <Reveal immediate delay={0.8}>
+              <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:text-[0.95rem]">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
             </Reveal>
-            <Reveal immediate delay={1.1} className="relative grid grid-cols-2 gap-2 sm:flex sm:flex-nowrap sm:gap-3 md:col-span-7 md:justify-end lg:pr-10 [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-3 [&_a]:tracking-[0.1em] sm:[&_a]:w-auto sm:[&_a]:gap-4 sm:[&_a]:px-7 sm:[&_a]:tracking-[0.16em]">
+            <Reveal immediate delay={0.9} className="relative grid grid-cols-2 gap-2 [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-2 [&_a]:tracking-[0.08em]">
               <SweepButton to="/contact" variant="gold" magnetic={!isMobile}>Request a Quote</SweepButton>
               <SweepButton to="/portfolio" variant="outline">See Our Work</SweepButton>
             </Reveal>
           </div>
+          </div>
         </Container>
-      </motion.div>
+      </div>
       <div className="absolute bottom-10 right-5 hidden flex-col items-center gap-3 md:right-10 lg:flex" aria-hidden>
         <span className="eyebrow text-muted-foreground [writing-mode:vertical-rl]">Scroll</span>
         <span className="relative h-14 w-px overflow-hidden bg-border"><span className="bob absolute inset-x-0 top-0 h-5 bg-accent" /></span>
