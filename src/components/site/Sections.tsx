@@ -220,7 +220,7 @@ export function CtaBand() {
       <RevealImage src={ctaHero} alt="Open exhibition stand with oak slat screens, a reception counter and a backlit landscape wall in a bright hall" className="absolute inset-0" />
       <div className="absolute inset-0 bg-hero-light" aria-hidden />
       <Container className="relative py-32 md:py-48">
-        <div className="pointer-events-none absolute -inset-x-10 inset-y-[-1.5rem] bg-cream/70 [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_84%,transparent)]" aria-hidden />
+        <div className="pointer-events-none absolute -inset-x-10 inset-y-[-1.5rem] bg-cream/40 [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_84%,transparent)]" aria-hidden />
         <div className="relative"><SectionLabel n="08">Start a project</SectionLabel></div>
         <h2 className="relative mt-8 max-w-5xl text-6xl md:text-8xl xl:text-9xl">Let's build something <em className="text-accent-text">unforgettable.</em></h2>
         <div className="relative mt-12 flex flex-wrap gap-3">
