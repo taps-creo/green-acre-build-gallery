@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { CountUp, KineticText, Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
@@ -24,9 +24,6 @@ export const Route = createFileRoute("/")({
 
 function Star({ className, d, small }: { className?: string; d: number; small?: boolean }) {
   return <span aria-hidden className={`twinkle pointer-events-none absolute ${small ? "h-4 w-4 sm:h-6 sm:w-6" : "h-7 w-7 sm:h-11 sm:w-11"} ${className ?? ""}`} style={{ animationDelay: `${d}s` }} />;
-}
-function Anchor({ children }: { children: ReactNode }) {
-  return <span aria-hidden className="relative inline-block h-0 w-0 align-top">{children}</span>;
 }
 function Shoot({ className, d }: { className?: string; d: number }) {
   return <span aria-hidden className={`shooting-star pointer-events-none absolute ${className ?? ""}`} style={{ animationDelay: `${d}s` }} />;
@@ -76,12 +73,12 @@ function Hero() {
           <SectionLabel n="EST.">Since 2012</SectionLabel>
           <h1 className="mt-6 text-[2.75rem] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[9.5rem]">
             <span className="block">
-              <Anchor><Star className="-top-[0.55em] left-[1.6em]" d={1.2} /><Star className="-top-[0.2em] left-[2.6em]" d={2.6} small /><Shoot className="-top-[0.45em] left-[1.4em]" d={2.2} /></Anchor>
-              <KineticText text="We Don't Just Build Stands." />
-              <Anchor><Star className="-top-[0.75em] left-[0.1em]" d={1.8} /><Shoot className="-top-[0.6em] left-[0.05em]" d={4.4} /></Anchor>
+              <span className="relative inline-block"><Star className="-top-[0.35em] left-[1.05em]" d={1.2} /><Star className="-top-[0.12em] left-[1.75em]" d={2.6} small /><Shoot className="-top-[0.3em] left-[0.6em]" d={2.2} /></span>
+              <KineticText text="We Don't Just Build" />{" "}
+              <span className="relative inline-block"><KineticText text="Stands." delay={0.48} /><Star className="top-[0.05em] -right-[0.45em]" d={1.8} /><Shoot className="top-[0.1em] -right-[0.9em]" d={4.4} /></span>
             </span>
             <span className="block italic text-accent-text">
-              <KineticText text="We Build Experiences." delay={0.6} /><Anchor><Star className="-top-[0.8em] -left-[0.6em]" d={3.2} /><Star className="-top-[0.15em] left-[0.05em]" d={0.6} small /><Shoot className="-top-[0.9em] -left-[2em]" d={6.6} /></Anchor></span>
+              <KineticText text="We Build" delay={0.6} />{" "}<span className="relative inline-block"><KineticText text="Experiences." delay={0.81} /><Star className="-top-[0.3em] right-[0.4em]" d={3.2} /><Star className="bottom-[0.05em] -right-[0.35em]" d={0.6} small /><Shoot className="-top-[0.2em] right-[1.2em]" d={6.6} /></span></span>
           </h1>
           <div className="mt-8 grid gap-6 border-t border-ink/15 pt-6 md:mt-12 md:gap-8 md:pt-8 md:grid-cols-12 md:items-end">
             <Reveal immediate delay={1} className="md:col-span-5">
