@@ -362,12 +362,15 @@ html, body { overflow-x: clip; }
 /* Self-drawing stand sketch in the homepage hero */
 .stand-sketch { position: relative; z-index: 1; width: 100%; height: 100%; display: block; }
 .stand-sketch path {
-  fill: var(--foreground); fill-opacity: 0;
-  stroke: var(--foreground); stroke-width: 6; stroke-opacity: 0.9;
+  fill: none;
+  stroke: var(--foreground); stroke-width: 7; stroke-opacity: 0.85;
   stroke-dasharray: 1; stroke-dashoffset: 1;
-  animation: sketch-draw 1.4s cubic-bezier(.45,.05,.3,1) forwards, sketch-ink 0.9s ease-out forwards;
+  animation: sketch-draw 1.4s cubic-bezier(.45,.05,.3,1) forwards, sketch-ink 1.2s ease-out forwards;
 }
-.stand-sketch.is-static path { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
+.stand-sketch-final { mix-blend-mode: multiply; opacity: 0; animation: sketch-final 1.2s ease-out 4.4s forwards; }
+.stand-sketch.is-static .stand-sketch-final { animation: none; opacity: 1; }
+@keyframes sketch-final { to { opacity: 1; } }
+.stand-sketch.is-static path { display: none; }
 @keyframes sketch-draw { to { stroke-dashoffset: 0; } }
-@keyframes sketch-ink { to { fill-opacity: 1; stroke-opacity: 0.25; } }
-@media (prefers-reduced-motion: reduce) { .stand-sketch path { animation: none; stroke-dashoffset: 0; fill-opacity: 1; } }
+@keyframes sketch-ink { to { stroke-opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stand-sketch path { display: none; } .stand-sketch-final { animation: none; opacity: 1; } }
