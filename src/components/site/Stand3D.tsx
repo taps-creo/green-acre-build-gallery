@@ -1,4 +1,4 @@
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, type ThreeElements } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer, RoundedBox, useTexture } from "@react-three/drei";
 import { Suspense, useRef } from "react";
 import * as THREE from "three";
@@ -21,7 +21,7 @@ function useSrgb(urls: string[]) {
   return tex;
 }
 
-function Panel({ map, w, h, ...props }: { map: THREE.Texture; w: number; h: number } & JSX.IntrinsicElements["group"]) {
+function Panel({ map, w, h, ...props }: { map: THREE.Texture; w: number; h: number } & ThreeElements["group"]) {
   // Crop the photo to the panel ratio, like a printed fabric graphic.
   const img = map.image as { width: number; height: number } | undefined;
   if (img) {
@@ -96,10 +96,6 @@ function Stand({ reduce }: { reduce: boolean }) {
       <mesh position={[1.9, 1.5, -2.08]} castShadow>
         <boxGeometry args={[1.9, 2.8, 0.1]} />
         <meshStandardMaterial color={INK} roughness={0.5} />
-      </mesh>
-      <mesh position={[1.9, 2.3, -2.02]}>
-        <planeGeometry args={[1.5, 0.75]} />
-        <meshBasicMaterial color={WALL} transparent opacity={0.0} />
       </mesh>
 
       {/* Branding: logo on a light badge */}
