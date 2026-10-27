@@ -18,7 +18,6 @@ function TitleLine({ words, goldLast }: { words: string[]; goldLast?: boolean })
       {words.map((word, i) => (
         <motion.span key={i} variants={FADE} className="home-hero-word">
           {goldLast && i === words.length - 1 ? <em className="home-hero-gold">{word}</em> : word}
-          {i < words.length - 1 ? " " : null}
         </motion.span>
       ))}
     </span>

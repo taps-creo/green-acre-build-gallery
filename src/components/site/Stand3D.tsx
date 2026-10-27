@@ -204,9 +204,9 @@ export default function Stand3D({ reduce = false }: { reduce?: boolean }) {
     <Canvas
       shadows
       dpr={[1, 1.75]}
-      camera={{ position: [6.5, 4.2, 8], fov: 34 }}
+      camera={{ position: [7.4, 4.6, 9.2], fov: 34 }}
       gl={{ antialias: true, alpha: true }}
-      onCreated={({ camera }) => camera.lookAt(0, 0.6, 0)}
+      onCreated={({ camera }) => camera.lookAt(0.2, 0.75, 0)}
     >
       <ambientLight intensity={0.55} />
       <directionalLight

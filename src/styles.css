@@ -211,7 +211,8 @@ html, body { overflow-x: clip; }
   letter-spacing: -0.02em;
 }
 .home-hero-title-line { display: block; }
-.home-hero-word { display: inline-block; }
+.home-hero-word { display: inline-block; margin-right: 0.24em; }
+.home-hero-word:last-child { margin-right: 0; }
 .home-hero-gold { font-style: italic; color: var(--hero-gold-text); }
 .home-hero-body {
   margin-top: 12px;
@@ -305,6 +306,8 @@ html, body { overflow-x: clip; }
   .home-hero-meta { font-size: 11px; }
 }
 @media (max-width: 1023px) {
+  .home-hero-meta { display: none; }
+  .home-hero-stage { height: min(36svh, 340px); }
   .home-hero-copy { display: flex; flex-direction: column; align-items: center; }
 }
 /* Gold rule that draws from the centre outward as the next section begins. */
