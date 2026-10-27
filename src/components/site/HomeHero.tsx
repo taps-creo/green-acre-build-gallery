@@ -1,11 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
 import { homeHero } from "@/lib/site-data";
 
-// The 3D stand is browser-only, so it loads after hydration.
-const Stand3D = lazy(() => import("./Stand3D"));
+import { StandSketch } from "./StandSketch";
 
 const FADE: Variants = {
   hidden: { opacity: 0, y: 12 },
@@ -27,8 +25,6 @@ function TitleLine({ words, goldLast }: { words: string[]; goldLast?: boolean })
 export function HomeHero() {
   const reduce = useReducedMotion();
   const initial = reduce ? false : "hidden";
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
 
   return (
     <section className="home-hero" aria-label="Green Acre Designs">
@@ -64,11 +60,7 @@ export function HomeHero() {
 
         <div className="home-hero-stage" aria-hidden="true">
           <div className="home-hero-contours" />
-          {ready ? (
-            <Suspense fallback={null}>
-              <Stand3D reduce={!!reduce} />
-            </Suspense>
-          ) : null}
+          <StandSketch reduce={!!reduce} />
           <div className="home-hero-meta home-hero-meta-tl">
             <span>Exhibition stands</span>
             <span>Stages | Retail</span>
