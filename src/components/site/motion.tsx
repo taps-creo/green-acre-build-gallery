@@ -37,7 +37,7 @@ export function KineticText({ text, className, delay = 0, charClassName }: { tex
           {w.split("").map((c) => {
             const i = idx++;
             return (
-              <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              <span key={i} className="inline-block overflow-x-clip overflow-y-clip px-[0.2em] pb-[0.15em] pt-[0.12em] -mx-[0.2em] -my-[0.12em] align-bottom [overflow-clip-margin:0.2em]">
                 <motion.span
                   className={cn("inline-block", charClassName)}
                   initial={{ y: "110%" }}
