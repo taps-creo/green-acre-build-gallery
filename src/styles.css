@@ -116,6 +116,7 @@
 @utility bg-hero-light { background-image: var(--gradient-hero-light); }
 @utility bg-hero-mobile { background-image: linear-gradient(to top, var(--cream) 0%, color-mix(in oklab, var(--cream) 94%, transparent) 38%, color-mix(in oklab, var(--cream) 60%, transparent) 62%, transparent 100%); }
 @utility bg-hero-base { background-image: var(--gradient-hero-base); }
+@utility bg-hero-project { background-image: linear-gradient(to top, var(--cream) 0%, color-mix(in oklab, var(--cream) 90%, transparent) 20%, color-mix(in oklab, var(--cream) 60%, transparent) 42%, transparent 62%); }
 
 @utility grain {
   &::after {
