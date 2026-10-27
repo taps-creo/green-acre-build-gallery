@@ -112,9 +112,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const path = useRouterState({ select: (s) => s.location.pathname });
+  const path = useRouterState({ select: (s) => (s.resolvedLocation ?? s.location).pathname });
   const first = useRef(path);
-  useEffect(() => { if (path !== first.current) { window.scrollTo(0, 0); first.current = "__navigated"; } }, [path]);
+  const navigated = path !== first.current;
+  useEffect(() => { if (navigated) window.scrollTo(0, 0); }, [path, navigated]);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -124,7 +125,7 @@ function RootComponent() {
       <Cursor />
       <Header />
       <main id="main">
-        {first.current === path ? <Outlet /> : <PageTransition k={path}><Outlet /></PageTransition>}
+        <PageTransition k={path} skip={!navigated}><Outlet /></PageTransition>
       </main>
       <Footer />
       <BackToTop />
