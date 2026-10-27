@@ -66,9 +66,10 @@ function Hero() {
         <img src={mood.hero} alt="White and timber exhibition stand in an empty exhibition hall" className="kenburns h-full w-full object-cover" fetchPriority="high" />
       </motion.div>
       <div className="absolute inset-0 bg-hero-light" aria-hidden />
-      <div className="absolute inset-x-0 bottom-0 h-[82%] bg-hero-base md:h-[60%]" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-[62%] bg-hero-base md:h-[58%]" aria-hidden />
 
       <motion.div style={reduce ? {} : { y: textY, opacity: fade }} className="relative flex flex-1 flex-col">
+        <div className="pointer-events-none absolute inset-x-[-2rem] bottom-[-2rem] top-[42%] bg-cream/45 blur-3xl md:hidden" aria-hidden />
         <Container className="flex w-full flex-1 flex-col justify-end pb-8 pt-28 md:pb-10 md:pt-36">
           <SectionLabel n="EST.">Since 2012</SectionLabel>
           <h1 className="mt-6 text-[2.75rem] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[9.5rem]">
