@@ -1,3 +1,4 @@
+import { useIsMobile } from "@/hooks/use-mobile";
 import { motion, useInView, useReducedMotion, useScroll, useTransform, useMotionValue, useSpring, animate } from "framer-motion";
 import { useHydrated } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -72,7 +73,8 @@ export function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
 /** Image parallax inside an overflow-hidden frame. speed 0.8 = moves at 0.8x scroll. */
 export function ParallaxImage({ src, alt, className, speed = 0.8, eager = false }: { src: string; alt: string; className?: string; speed?: number; eager?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const isMobile = useIsMobile();
+  const reduce = useReducedMotion() || isMobile;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const range = (1 - speed) * 100;
   const y = useTransform(scrollYProgress, [0, 1], [`-${range / 2}%`, `${range / 2}%`]);
