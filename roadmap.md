@@ -15,4 +15,4 @@
 - [x] Remove homepage portfolio and refresh Projects with clear project wording.
 - [x] Slightly brighten the showreel and verify desktop and mobile.
 - [x] Rebuild homepage hero to the uploaded brief and verify mobile, desktop, navigation and reduced motion.
-- [ ] Replace Stralt cover with a clearer video still and place Stralt then Vogelsang at the top of Projects.
+- [x] Replace Stralt cover with a clearer video still and place Stralt then Vogelsang at the top of Projects.
