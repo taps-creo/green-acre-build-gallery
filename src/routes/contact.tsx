@@ -1,0 +1,174 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { AnimatePresence, motion } from "framer-motion";
+import { Clock, Loader2, Mail, MapPin, Phone } from "lucide-react";
+import { useState } from "react";
+import { z } from "zod";
+import { cn } from "@/lib/utils";
+import { contact, services } from "@/lib/site-data";
+import { KineticText } from "@/components/site/motion";
+import { Container } from "@/components/site/Sections";
+import { SweepButton } from "@/components/site/Buttons";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Request a Quote — Green Acre Designs" },
+      { name: "description", content: "Call +27 65 909 3371 or request a quote for your exhibition stand, stage or retail build. Prism Business Park, Fourways, Johannesburg." },
+      { property: "og:title", content: "Keep in touch — Green Acre Designs" },
+      { property: "og:description", content: "Request a quote for your next exhibition stand, stage or retail space." },
+    ],
+  }),
+  component: Contact,
+});
+
+const step1 = z.object({
+  name: z.string().trim().min(2, "Please enter your name").max(100),
+  company: z.string().trim().max(100).optional(),
+  email: z.string().trim().email("Enter a valid email").max(255),
+  phone: z.string().trim().min(7, "Enter a valid phone number").max(30),
+});
+const step2 = z.object({ type: z.string().min(1, "Choose a project type") });
+const step3 = z.object({
+  budget: z.string().min(1, "Choose a budget range"),
+  timeline: z.string().min(1, "Choose a timeline"),
+  description: z.string().trim().min(10, "Tell us a little more (10+ characters)").max(2000),
+});
+type Data = Record<string, string>;
+
+/** Placeholder submit handler — connect the client's email service here (e.g. a server function that sends to info@greenacredesigns.co.za). */
+async function submitQuote(_data: Data) {
+  await new Promise((r) => setTimeout(r, 1400));
+  return { ok: true };
+}
+
+function Field({ label, name, data, set, errors, type = "text", as }: { label: string; name: string; data: Data; set: (k: string, v: string) => void; errors: Data; type?: string; as?: "textarea" }) {
+  const cls = cn("mt-2 w-full border-b bg-transparent py-3 text-lg outline-none transition-colors focus:border-primary", errors[name] && "border-destructive");
+  return (
+    <label className="block">
+      <span className="eyebrow text-muted-foreground">{label}</span>
+      {as === "textarea"
+        ? <textarea rows={4} className={cls} value={data[name] ?? ""} onChange={(e) => set(name, e.target.value)} aria-invalid={!!errors[name]} />
+        : <input type={type} className={cls} value={data[name] ?? ""} onChange={(e) => set(name, e.target.value)} aria-invalid={!!errors[name]} />}
+      <AnimatePresence>{errors[name] && <motion.span role="alert" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-1 block text-sm text-destructive">{errors[name]}</motion.span>}</AnimatePresence>
+    </label>
+  );
+}
+
+function Choice({ options, value, onChange }: { options: string[]; value?: string; onChange: (v: string) => void }) {
+  return (
+    <div className="mt-3 flex flex-wrap gap-2">
+      {options.map((o) => (
+        <button type="button" key={o} onClick={() => onChange(o)} aria-pressed={value === o} className={cn("rounded-full border px-4 py-2 text-sm transition-all active:scale-95", value === o ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground")}>{o}</button>
+      ))}
+    </div>
+  );
+}
+
+function QuoteForm() {
+  const [step, setStep] = useState(0);
+  const [data, setData] = useState<Data>({});
+  const [errors, setErrors] = useState<Data>({});
+  const [loading, setLoading] = useState(false);
+  const set = (k: string, v: string) => { setData((d) => ({ ...d, [k]: v })); setErrors((e) => ({ ...e, [k]: "" })); };
+  const schemas = [step1, step2, step3];
+  const validate = () => {
+    const r = schemas[step].safeParse(data);
+    if (r.success) return true;
+    const e: Data = {};
+    r.error.issues.forEach((i) => { e[String(i.path[0])] = i.message; });
+    setErrors(e);
+    return false;
+  };
+  const next = async () => {
+    if (!validate()) return;
+    if (step < 2) return setStep(step + 1);
+    setLoading(true);
+    await submitQuote(data);
+    setLoading(false);
+    setStep(3);
+  };
+
+  return (
+    <div className="rounded-sm bg-card p-8 md:p-12">
+      <div className="flex justify-between text-xs text-muted-foreground"><span>Step {Math.min(step + 1, 4)} of 4</span><span>{["Your details", "Project type", "Project scope", "Done"][step]}</span></div>
+      <div className="mt-3 h-1 overflow-hidden rounded-full bg-secondary"><motion.div className="h-full bg-accent" animate={{ width: `${((step + 1) / 4) * 100}%` }} transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.6 }} /></div>
+      <AnimatePresence mode="wait">
+        <motion.div key={step} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.4 }} className="mt-10 space-y-8">
+          {step === 0 && (<>
+            <Field label="Name" name="name" {...{ data, set, errors }} />
+            <Field label="Company" name="company" {...{ data, set, errors }} />
+            <Field label="Email" name="email" type="email" {...{ data, set, errors }} />
+            <Field label="Phone" name="phone" type="tel" {...{ data, set, errors }} />
+          </>)}
+          {step === 1 && (
+            <div>
+              <span className="eyebrow text-muted-foreground">Project type</span>
+              <Choice options={services.map((s) => s.title)} value={data.type} onChange={(v) => set("type", v)} />
+              {errors.type && <p role="alert" className="mt-2 text-sm text-destructive">{errors.type}</p>}
+            </div>
+          )}
+          {step === 2 && (<>
+            <div><span className="eyebrow text-muted-foreground">Budget range</span><Choice options={["Under R50k", "R50k – R150k", "R150k – R500k", "R500k+"]} value={data.budget} onChange={(v) => set("budget", v)} />{errors.budget && <p role="alert" className="mt-2 text-sm text-destructive">{errors.budget}</p>}</div>
+            <div><span className="eyebrow text-muted-foreground">Timeline</span><Choice options={["Under 1 month", "1 – 3 months", "3 – 6 months", "Flexible"]} value={data.timeline} onChange={(v) => set("timeline", v)} />{errors.timeline && <p role="alert" className="mt-2 text-sm text-destructive">{errors.timeline}</p>}</div>
+            <Field label="Project description" name="description" as="textarea" {...{ data, set, errors }} />
+          </>)}
+          {step === 3 && (
+            <div className="py-10 text-center">
+              <svg viewBox="0 0 52 52" className="mx-auto h-24 w-24" aria-hidden>
+                <motion.circle cx="26" cy="26" r="24" fill="none" className="stroke-accent" strokeWidth="2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7 }} />
+                <motion.path d="M15 27l7 7 15-15" fill="none" className="stroke-primary" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.6, duration: 0.5 }} />
+              </svg>
+              <h3 className="mt-8 text-4xl font-bold">Thank you, {data.name?.split(" ")[0]}.</h3>
+              <p className="mt-3 text-muted-foreground">Your request is in. Our team will be in touch within one business day.</p>
+            </div>
+          )}
+        </motion.div>
+      </AnimatePresence>
+      {step < 3 && (
+        <div className="mt-12 flex items-center justify-between">
+          {step > 0 ? <button onClick={() => setStep(step - 1)} className="link-draw font-display text-sm">Back</button> : <span />}
+          <SweepButton onClick={next} disabled={loading}>
+            {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending</> : step === 2 ? "Submit request" : "Continue"}
+          </SweepButton>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Contact() {
+  const items = [
+    { I: Phone, l: "Call us", v: contact.phone, h: contact.phoneHref },
+    { I: Mail, l: "Email", v: contact.email, h: `mailto:${contact.email}` },
+    { I: MapPin, l: "Visit", v: contact.address },
+    { I: Clock, l: "Hours", v: contact.hours },
+  ];
+  return (
+    <>
+      <Container className="pb-24 pt-40 md:pt-52">
+        <p className="eyebrow text-primary">Contact</p>
+        <h1 className="mt-6 text-6xl font-bold md:text-8xl lg:text-[9rem]"><KineticText text="Keep in touch" /></h1>
+        <div className="mt-20 grid gap-14 lg:grid-cols-2">
+          <div>
+            <ul className="space-y-8">
+              {items.map(({ I, l, v, h }) => (
+                <li key={l} className="group flex gap-6">
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border transition-all duration-500 group-hover:rotate-12 group-hover:border-accent group-hover:bg-accent"><I className="h-5 w-5" /></span>
+                  <div><p className="eyebrow text-muted-foreground">{l}</p>{h ? <a href={h} className="link-draw mt-1 inline-block font-display text-2xl">{v}</a> : <p className="mt-1 font-display text-2xl">{v}</p>}</div>
+                </li>
+              ))}
+            </ul>
+            <div className="relative mt-14 aspect-[16/10] overflow-hidden rounded-sm bg-secondary" aria-label="Map placeholder — Prism Business Park, Fourways">
+              <svg className="absolute inset-0 h-full w-full text-border" aria-hidden><defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="currentColor" /></pattern></defs><rect width="100%" height="100%" fill="url(#g)" /><path d="M0 160 Q200 120 400 200 T900 180" className="stroke-accent/50" strokeWidth="8" fill="none" /></svg>
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                <span className="pulse-ring absolute inset-0 rounded-full bg-primary" /><span className="relative block h-5 w-5 rounded-full border-4 border-cream bg-primary" />
+              </div>
+              <p className="absolute bottom-4 left-4 rounded-full bg-card px-4 py-2 text-xs">Prism Business Park · Fourways</p>
+            </div>
+          </div>
+          <QuoteForm />
+        </div>
+      </Container>
+    </>
+  );
+}
