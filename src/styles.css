@@ -153,6 +153,8 @@ html.lenis, html.lenis body { height: auto; }
 
 html, body { overflow-x: clip; }
 
+.showreel-video { filter: brightness(1.08); }
+
 :root { --silver: oklch(0.7 0.012 240); --silver-bright: oklch(0.93 0.005 240); }
 .twinkle {
   background: radial-gradient(circle at 50% 50%, oklch(1 0 0) 0 18%, var(--silver-bright) 30%, var(--silver) 60%, oklch(0.55 0.015 240) 100%);

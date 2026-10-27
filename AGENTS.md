@@ -13,3 +13,5 @@
 - Real client photography lives as lovable-assets pointers in src/assets/real/ and is referenced only by project data; all other sections use generated images in src/assets/ so the two never mix.
 - Motion respects prefers-reduced-motion and reveals render visible before hydration (see src/components/site/motion.tsx).
 - Page heroes use the shared light image overlay with dark typography, and the header uses the dark official logo on a light surface so navigation stays legible across routes.
+- Project listings link directly to individual project pages and read their summaries and exhibition labels from site data, so every project has one consistent source of wording.
+- Client-strip raster logos use background-cleaned asset pointers in src/assets/clients; original assets remain untouched to preserve previous deployments.

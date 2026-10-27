@@ -8,21 +8,21 @@ import cabinet from "@/assets/real/cabinet.webp.asset.json";
 import hall from "@/assets/real/hall.webp.asset.json";
 import render1 from "@/assets/real/render-1.webp.asset.json";
 import render2 from "@/assets/real/render-2.webp.asset.json";
-import lGibela from "@/assets/real/logo-gibela.webp.asset.json";
-import lDahl from "@/assets/real/logo-dahlhausen.webp.asset.json";
-import lSegen from "@/assets/real/logo-segen-solar.webp.asset.json";
-import lSmh from "@/assets/real/logo-smh-rail.webp.asset.json";
-import lBac from "@/assets/real/logo-bac.webp.asset.json";
-import lArtmar from "@/assets/real/logo-artmar.webp.asset.json";
-import lDyna from "@/assets/real/logo-dynamesh.webp.asset.json";
-import lStar from "@/assets/real/logo-starsil.webp.asset.json";
-import lCelox from "@/assets/real/logo-celox.webp.asset.json";
-import lStT from "@/assets/real/logo-stralt-tech.png.asset.json";
-import lStI from "@/assets/real/logo-stralt-ind.png.asset.json";
-import lTrade from "@/assets/real/logo-tradestream.png.asset.json";
-import lVog from "@/assets/real/logo-vogelsang.svg.asset.json";
-import lDb from "@/assets/real/logo-db.svg.asset.json";
-import lAff from "@/assets/real/logo-affluence.png.asset.json";
+import lGibela from "@/assets/clients/gibela.png.asset.json";
+import lDahl from "@/assets/clients/dahlhausen.png.asset.json";
+import lSegen from "@/assets/clients/segen-solar.png.asset.json";
+import lSmh from "@/assets/clients/smh-rail.png.asset.json";
+import lBac from "@/assets/clients/bac.png.asset.json";
+import lArtmar from "@/assets/clients/artmar.png.asset.json";
+import lDyna from "@/assets/clients/dynamesh.png.asset.json";
+import lStar from "@/assets/clients/starsil.png.asset.json";
+import lCelox from "@/assets/clients/celox.png.asset.json";
+import lStT from "@/assets/clients/stralt-tech.png.asset.json";
+import lStI from "@/assets/clients/stralt-ind.png.asset.json";
+import lTrade from "@/assets/clients/tradestream.png.asset.json";
+import lVog from "@/assets/clients/vogelsang.svg.asset.json";
+import lDb from "@/assets/clients/db.svg.asset.json";
+import lAff from "@/assets/clients/affluence.png.asset.json";
 import stage from "@/assets/stage.jpg";
 import retail from "@/assets/retail.jpg";
 import workshop from "@/assets/workshop.jpg";
@@ -103,7 +103,7 @@ export const exhibitions = [
 const galleryFiles = import.meta.glob<{ url: string }>("@/assets/real/gallery/*.asset.json", { eager: true, import: "default" });
 function gallery(prefix: string): string[] {
   return Object.entries(galleryFiles)
-    .filter(([path]) => path.split("/").pop()!.startsWith(`${prefix}-`))
+    .filter(([path]) => (path.split("/").pop() ?? "").startsWith(`${prefix}-`))
     .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
     .map(([, v]) => v.url);
 }
@@ -113,28 +113,34 @@ export type ProjectDetails = {
   client: string; date: string; location: string; trade: string;
   size: string; services: string; duration: string; features?: string;
 };
-export const projects: { slug: string; name: string; category: Category; img: string; gallery: string[]; brief: string; story: string[]; details: ProjectDetails; tall?: boolean }[] = [
+export const projects: { slug: string; name: string; category: Category; img: string; gallery: string[]; brief: string; summary: string; event: string; story: string[]; details: ProjectDetails; tall?: boolean }[] = [
   { slug: "gibela", name: "Gibela", category: "Exhibition Stands", img: real.hall, gallery: [real.hall, ...gallery("gibela")],
+    summary: "A 56m² rail exhibition stand with branded light boxes, large-format graphics and a dedicated store-room.", event: "Sandton Convention Centre, Johannesburg",
     brief: "Gibela wanted a bold and modern exhibition stand to showcase their latest rail technologies and attract maximum visitor engagement.",
     story: ["We designed and built a 56m² stand featuring custom joinery, branded light boxes, and large-format graphics. The stand was praised by the event organizers and achieved one of the highest footfalls at the exhibition."],
     details: { client: "Gibela", date: "August 2025", location: "Sandton Convention Centre, Johannesburg", trade: "Exhibition Stand Design & Construction", size: "56m² custom build", features: "Graphic light boxes, wall structures, store-room, custom joinery", services: "Design, Fabrication, Project Management, Installation", duration: "2 days" } },
   { slug: "ngrt", name: "NGRT", category: "Exhibition Stands", img: real.ngrt2, tall: true, gallery: [real.ngrt2, ...gallery("ngrt")],
+    summary: "An open 72m² stand bringing rail technology displays, technical models and stakeholder conversations together.", event: "SARA Conference, Johannesburg",
     brief: "NGRT required a spacious and striking stand to demonstrate the future of rail technologies, with an engaging platform for discussions with stakeholders while showcasing technical models and branded messaging.",
     story: ["We delivered a 72m² exhibition stand, with a focus on open flow design and impactful branding."],
     details: { client: "NGRT", date: "August 2025", location: "Sandton Convention Centre, Johannesburg (SARA Conference)", trade: "Exhibition Stand Design & Construction", size: "72m²", services: "Design, Project Management, Installation", duration: "2 days" } },
   { slug: "segen", name: "Segen", category: "Exhibition Stands", img: real.segen, gallery: [real.segen, ...gallery("segen")],
+    summary: "A 56m² stand showcasing Segen Solar's energy solutions with clear branding and strong visibility across the exhibition floor.", event: "Solar & Storage Live Africa, Johannesburg",
     brief: "Segen Solar wanted a dynamic stand to highlight their solar energy solutions and capture attention at one of the leading energy expos in Africa.",
     story: ["We created a 56m² exhibition stand, designed for visibility and strong brand impact, completed within a tight turnaround."],
     details: { client: "Segen Solar", date: "2025", location: "Nasrec Expo Centre, Johannesburg (Solar & Storage Live Africa)", trade: "Exhibition Stand Design & Construction", size: "56m²", services: "Stand Design, Project Management, Installation", duration: "3 days" } },
-  { slug: "bac", name: "BAC", category: "Exhibition Stands", img: gallery("bac")[0]!, gallery: gallery("bac"),
+  { slug: "bac", name: "BAC", category: "Exhibition Stands", img: gallery("bac")[0] ?? real.hall, gallery: gallery("bac"),
+    summary: "A clean, functional 56m² exhibition stand presenting BAC's cooling solutions, from stand design through installation.", event: "Frigair Expo, Johannesburg",
     brief: "BAC required a clean and functional stand to showcase their innovative cooling solutions at Frigair Expo.",
     story: ["We delivered a 56m² exhibition stand with full design, management, and installation support."],
     details: { client: "BAC", date: "June 2025", location: "Gallagher Convention Centre, Johannesburg (Frigair Expo)", trade: "Exhibition Stand Design & Construction", size: "56m²", services: "Stand Design, Project Management, Installation", duration: "3 days" } },
   { slug: "artmar", name: "Artmar", category: "Exhibition Stands", img: real.cabinet, tall: true, gallery: [real.cabinet, ...gallery("artmar")],
+    summary: "A 30m² exhibition space presenting Artmar's premium product range, with project management and installation by our team.", event: "Decorex Joburg",
     brief: "We partnered with Artmar to deliver a stylish exhibition stand that reflected their premium product range at Decorex Joburg.",
     story: ["Our team managed and installed a 30m² stand, ensuring a flawless presentation and timely delivery at one of South Africa's leading design exhibitions."],
     details: { client: "Artmar", date: "July 2025", location: "Sandton Convention Centre, Johannesburg (Decorex Joburg)", trade: "Exhibition Stand & Installation", size: "30m²", services: "Project Management, Installation", duration: "3 days" } },
   { slug: "prinpak-harvest-bags", name: "Prinpak / Harvest Bags", category: "Exhibition Stands", img: real.ngrt5, gallery: [real.ngrt5],
+    summary: "A practical 30m² stand for packaging solutions, delivered from design to installation with consistent branding throughout.", event: "Propak Africa, Johannesburg",
     brief: "We partnered with Prinpak / Harvest Bags to deliver a practical yet engaging exhibition stand for Propak Africa, where they showcased their packaging solutions.",
     story: ["The 30m² stand was delivered end to end, from design to installation, with a focus on professional presentation and brand consistency."],
     details: { client: "Prinpak / Harvest Bags", date: "2025", location: "Nasrec Expo Centre, Johannesburg (Propak Africa)", trade: "Exhibition Stand Design & Construction", size: "30m²", services: "Stand Design, Project Management, Installation", duration: "3 days" } },
