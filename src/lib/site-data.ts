@@ -43,6 +43,11 @@ export const real = {
   ngrt1: ngrt1.url, ngrt2: ngrt2.url, ngrt3: ngrt3.url, ngrt4: ngrt4.url, ngrt5: ngrt5.url,
   segen: segen.url, cabinet: cabinet.url, hall: hall.url, render1: render1.url, render2: render2.url,
 };
+export const homeHero = {
+  image: real.ngrt1,
+  alt: "Green Acre Designs' completed NGRT exhibition stand with branded reception counters and an orange architectural frame",
+  body: "Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.",
+};
 /** Generated imagery for everything outside the projects section. */
 export const mood = { stage, retail, workshop, kitchen, install, activation, stand1, hero, p1, p2, p3, p4, p5, detail };
 

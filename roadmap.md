@@ -14,3 +14,4 @@
 - [ ] Add Luck Meier immediately after DB. Blocked: official logo or company website needed, searches could not identify the company.
 - [x] Remove homepage portfolio and refresh Projects with clear project wording.
 - [x] Slightly brighten the showreel and verify desktop and mobile.
+- [x] Rebuild homepage hero to the uploaded brief and verify mobile, desktop, navigation and reduced motion.

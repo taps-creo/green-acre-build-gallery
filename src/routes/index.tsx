@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { ArrowDown } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { KineticText, Reveal } from "@/components/site/motion";
+import { Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
 import { ClientMarquee, Container, CtaBand, ProcessScrolly, SectionLabel, ServicesList } from "@/components/site/Sections";
-import heroDesktop from "@/assets/home-branded-wide.webp";
-import heroMobile from "@/assets/home-branded-mobile.webp";
+import { HomeHero } from "@/components/site/HomeHero";
+import { homeHero } from "@/lib/site-data";
 import showreel from "@/assets/green-acre.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -20,8 +18,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preload", as: "image", href: heroMobile, media: "(max-width: 767px)", fetchPriority: "high" },
-      { rel: "preload", as: "image", href: heroDesktop, media: "(min-width: 768px)", fetchPriority: "high" },
+      { rel: "preload", as: "image", href: homeHero.image, fetchPriority: "high" },
     ],
   }),
   component: Home,
@@ -45,46 +42,6 @@ function Showreel() {
   return <video ref={ref} src={showreel.url} className="showreel-video aspect-video w-full rounded-sm bg-stone object-cover" loop playsInline controls preload="metadata" aria-label="Green Acre Designs showreel" />;
 }
 
-function Hero() {
-  const isMobile = useIsMobile();
-
-  return (
-    <section className="home-hero relative flex flex-col overflow-hidden bg-background text-foreground">
-      <div className="home-hero-photo absolute inset-0">
-        <picture>
-          <source media="(max-width: 767px)" srcSet={heroMobile} />
-          <img src={heroDesktop} alt="Green Acre branded exhibition stand concept with oak details and architectural wall graphics" width={1376} height={768} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
-        </picture>
-      </div>
-      <div className="home-hero-fade absolute inset-0" aria-hidden />
-
-      <div className="relative flex flex-1 flex-col">
-        <Container className="home-hero-container flex w-full flex-1 flex-col justify-center">
-          <div className="home-hero-copy">
-          <p className="eyebrow text-accent-text">Since 2012</p>
-          <h1 className="home-hero-title mt-4">
-            <span className="block"><KineticText text="We Don't Just" /></span>
-            <span className="block"><KineticText text="Build Stands." delay={0.2} /></span>
-            <span className="block italic text-accent-text"><KineticText text="We Build" delay={0.4} /></span>
-            <span className="block italic text-accent-text"><KineticText text="Experiences." delay={0.6} /></span>
-          </h1>
-          <div className="relative mt-4 grid gap-3">
-                        <Reveal immediate delay={0.8}>
-              <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:text-[0.95rem]">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
-            </Reveal>
-            <Reveal immediate delay={0.9} className="relative grid grid-cols-2 gap-2 [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-2 [&_a]:tracking-[0.08em]">
-              <SweepButton to="/contact" variant="gold" magnetic={!isMobile}>Request a Quote</SweepButton>
-              <SweepButton to="/portfolio" variant="text" className="text-[0.8rem] md:text-sm">See Our Work</SweepButton>
-            </Reveal>
-          </div>
-          </div>
-        </Container>
-      </div>
-      <a href="#home-about" aria-label="Scroll to About Green Acre" className="absolute bottom-4 right-6 inline-flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-accent-text md:right-10"><ArrowDown className="h-5 w-5" strokeWidth={1.5} /></a>
-    </section>
-  );
-}
-
 const why = [
   { t: "13+ Years of Experience", d: "Hundreds of projects delivered nationwide." },
   { t: "Nationwide Teams", d: "Offices in Johannesburg & Cape Town." },
@@ -96,7 +53,7 @@ const why = [
 function Home() {
   return (
     <>
-      <Hero />
+      <HomeHero />
 
       {/* ABOUT */}
       <section id="home-about" className="scroll-mt-24 bg-cream pt-28 pb-12 md:pt-40 md:pb-16">

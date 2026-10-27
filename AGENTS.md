@@ -10,9 +10,9 @@
 <!-- LOVABLE:END -->
 
 - Site content (services, projects, contact, image URLs) lives in src/lib/site-data.ts; pages read from it so copy changes happen in one place.
-- Real client photography lives as lovable-assets pointers in src/assets/real/ and is referenced only by project data; all other sections use generated images in src/assets/ so the two never mix.
+- Real client photography lives as lovable-assets pointers in src/assets/real/ and is selected through site data for projects and the homepage hero; other sections use generated imagery.
 - Motion respects prefers-reduced-motion and reveals render visible before hydration (see src/components/site/motion.tsx).
 - Page heroes use the shared light image overlay with dark typography, and the header uses the dark official logo on a light surface so navigation stays legible across routes.
 - Project listings link directly to individual project pages and read their summaries and exhibition labels from site data, so every project has one consistent source of wording.
 - Client-strip raster logos use background-cleaned asset pointers in src/assets/clients; original assets remain untouched to preserve previous deployments.
-- The home hero uses separately composed mobile and desktop photos with static framing and its own directional fade, keeping the stand clear and preventing scroll jitter.
+- The homepage hero lives in its own component, with line-level CSS reveals, a masked real photo and desktop-only parallax; mobile and reduced-motion views keep static framing to prevent jitter.
