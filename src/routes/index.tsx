@@ -106,13 +106,6 @@ function Home() {
             <Reveal delay={0.2} className="mt-10"><SweepButton to="/about" variant="outline">Read More</SweepButton></Reveal>
           </div>
         </Container>
-        <Container className="mt-24 grid gap-6 md:grid-cols-12">
-          <RevealImage src={mood.p3} alt="Exhibition panels and tools prepared for finishing" caption="Build & finishing" className="aspect-[4/5] md:col-span-5" />
-          <RevealImage src={mood.detail} alt="Oak joinery corner with brass inlay and teal lacquered panel" caption="Detail, oak and brass" className="aspect-[4/5] md:col-span-4 md:col-start-7 md:mt-40" />
-          <div className="hidden md:col-span-2 md:flex md:items-end">
-            <p className="eyebrow text-muted-foreground">Careful detailing, from the first concept to the finished space.</p>
-          </div>
-        </Container>
       </section>
 
       <ServicesList />
