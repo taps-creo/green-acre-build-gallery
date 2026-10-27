@@ -4,9 +4,8 @@ import { Clock, Loader2, Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 import { cn } from "@/lib/utils";
-import { contact, services } from "@/lib/site-data";
-import { KineticText } from "@/components/site/motion";
-import { Container } from "@/components/site/Sections";
+import { contact, mood, services } from "@/lib/site-data";
+import { Container, PageHero } from "@/components/site/Sections";
 import { SweepButton } from "@/components/site/Buttons";
 
 export const Route = createFileRoute("/contact")({
@@ -58,7 +57,7 @@ function Choice({ options, value, onChange }: { options: string[]; value?: strin
   return (
     <div className="mt-3 flex flex-wrap gap-2">
       {options.map((o) => (
-        <button type="button" key={o} onClick={() => onChange(o)} aria-pressed={value === o} className={cn("rounded-full border px-4 py-2 text-sm transition-all active:scale-95", value === o ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground")}>{o}</button>
+        <button type="button" key={o} onClick={() => onChange(o)} aria-pressed={value === o} className={cn("border px-4 py-2.5 text-sm transition-all active:scale-95", value === o ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground")}>{o}</button>
       ))}
     </div>
   );
@@ -89,7 +88,7 @@ function QuoteForm() {
   };
 
   return (
-    <div className="rounded-sm bg-card p-8 md:p-12">
+    <div className="border bg-card p-8 md:p-12">
       <div className="flex justify-between text-xs text-muted-foreground"><span>Step {Math.min(step + 1, 4)} of 4</span><span>{["Your details", "Project type", "Project scope", "Done"][step]}</span></div>
       <div className="mt-3 h-1 overflow-hidden rounded-full bg-secondary"><motion.div className="h-full bg-accent" animate={{ width: `${((step + 1) / 4) * 100}%` }} transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.6 }} /></div>
       <AnimatePresence mode="wait">
@@ -145,16 +144,15 @@ function Contact() {
   ];
   return (
     <>
-      <Container className="pb-24 pt-40 md:pt-52">
-        <p className="eyebrow text-primary">Contact</p>
-        <h1 className="mt-6 text-6xl md:text-8xl lg:text-[9rem]"><KineticText text="Keep in touch" /></h1>
-        <div className="mt-20 grid gap-14 lg:grid-cols-2">
+      <PageHero label="Contact" title="Keep in touch" image={mood.p2} intro="Tell us about your next show, launch or space. We reply within one business day." />
+      <Container className="py-24 md:py-32">
+        <div className="grid gap-14 lg:grid-cols-2">
           <div>
             <ul className="space-y-8">
               {items.map(({ I, l, v, h }) => (
                 <li key={l} className="group flex gap-6">
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border transition-all duration-500 group-hover:rotate-12 group-hover:border-accent group-hover:bg-accent"><I className="h-5 w-5" /></span>
-                  <div><p className="eyebrow text-muted-foreground">{l}</p>{h ? <a href={h} className="link-draw mt-1 inline-block font-display text-2xl">{v}</a> : <p className="mt-1 font-display text-2xl">{v}</p>}</div>
+                  <div><p className="eyebrow text-muted-foreground">{l}</p>{h ? <a href={h} className="link-draw mt-1 inline-block font-display text-3xl">{v}</a> : <p className="mt-1 font-display text-3xl">{v}</p>}</div>
                 </li>
               ))}
             </ul>

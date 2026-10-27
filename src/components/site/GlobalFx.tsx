@@ -1,3 +1,4 @@
+import logoLight from "@/assets/logo-light.svg";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -32,11 +33,8 @@ export function Loader() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div className="fixed inset-0 z-[100] flex items-center justify-center bg-primary" exit={{ y: "-100%" }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}>
-          <svg viewBox="0 0 320 60" className="w-72 text-primary-foreground" aria-label="Green Acre Designs">
-            <text x="0" y="40" fill="none" stroke="currentColor" strokeWidth="1" className="font-display" fontSize="42" fontWeight="700" letterSpacing="-1.5" strokeDasharray="600" strokeDashoffset="600" style={{ animation: "draw 1.2s ease forwards" }}>GREEN ACRE</text>
-            <motion.text x="2" y="58" fill="currentColor" className="font-display text-accent" fontSize="10" letterSpacing="6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>DESIGNS</motion.text>
-          </svg>
+        <motion.div className="fixed inset-0 z-[100] flex items-center justify-center bg-primary-deep" exit={{ y: "-100%" }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}>
+          <motion.img src={logoLight} alt="Green Acre Designs" className="w-72 md:w-96" initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }} animate={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }} />
         </motion.div>
       )}
     </AnimatePresence>
