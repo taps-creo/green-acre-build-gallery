@@ -158,28 +158,68 @@ html, body { overflow-x: clip; }
 
 .showreel-video { filter: brightness(1.08); }
 
-:root {
-  --gradient-home-desktop: linear-gradient(90deg, var(--cream) 0%, var(--cream) 40%, color-mix(in oklab, var(--cream) 94%, transparent) 44%, color-mix(in oklab, var(--cream) 24%, transparent) 50%, transparent 54%);
-  --gradient-home-phone: linear-gradient(to bottom, transparent 0px, transparent 340px, color-mix(in oklab, var(--cream) 25%, transparent) 367px, var(--cream) 405px, var(--cream) 100%);
+/* Homepage hero: clean photographic mask, no pale image overlay. */
+.home-hero {
+  --cream: #F7F5F0;
+  --accent: #C8A96A;
+  --accent-text: #9A7433;
+  --hero-charcoal: oklch(0.28 0.012 215);
+  --hero-muted: oklch(0.43 0.012 215);
+  --hero-gold-hover: oklch(0.66 0.08 80);
+  --hero-mask: linear-gradient(90deg, transparent 0%, black 22%);
+  background: var(--cream);
+  color: var(--hero-charcoal);
+  min-height: 100svh;
+  position: relative;
+  overflow: clip;
 }
-.home-hero { min-height: 800px; }
-.home-hero-photo { height: 420px; }
-.home-hero-photo img { object-position: center top; }
-.home-hero-fade { background-image: var(--gradient-home-phone); }
-.home-hero-container { padding-top: 376px; padding-bottom: 32px; }
-.home-hero-title { font-size: 44px; line-height: 1; letter-spacing: 0; }
-.home-hero-copy { max-width: 440px; }
+.home-hero-grid { max-width: 1440px; margin-inline: auto; padding: 152px 24px 72px; display: grid; align-items: center; gap: 48px; }
+.home-hero-copy { position: relative; z-index: 1; min-width: 0; }
+.home-hero-eyebrow { font: 13px var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-text); animation: hero-fade 0.6s both; }
+.home-hero-title { margin-top: 24px; font-size: 56px; line-height: 0.95; letter-spacing: 0; }
+.home-hero-line { display: block; overflow: hidden; padding: 0.12em 0.18em 0.18em; margin: -0.12em -0.18em -0.18em; }
+.home-hero-line > span { display: block; white-space: nowrap; animation: hero-line-rise 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+.home-hero-line-0 > span { animation-delay: 0.18s; }
+.home-hero-line-1 > span { animation-delay: 0.3s; }
+.home-hero-line-2 > span { animation-delay: 0.42s; }
+.home-hero-line-3 > span { animation-delay: 0.54s; }
+.home-hero-details { margin-top: 32px; animation: hero-details 0.7s 1.44s both; }
+.home-hero-body { font-size: 19px; line-height: 1.6; max-width: 44ch; color: var(--hero-muted); }
+.home-hero-actions { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+.home-hero-actions > a { height: 60px; padding: 18px 40px; justify-content: center; font-size: 13px; letter-spacing: 0; white-space: nowrap; }
+.home-hero-primary { color: var(--hero-charcoal); }
+.home-hero-primary::before { background: var(--hero-gold-hover); }
+.home-hero-primary:hover svg:first-child { transform: translateX(4px); }
+.home-hero-primary:hover svg:last-child { transform: translateX(-100%); }
+.home-hero-secondary { text-decoration: none; color: var(--hero-charcoal); }
+.home-hero-secondary > span:first-child { position: relative; }
+.home-hero-secondary > span:first-child::after { content: ""; position: absolute; bottom: -8px; left: 0; right: 0; height: 1px; background: currentColor; }
+.home-hero-secondary:hover > span:first-child::after { animation: hero-underline 0.45s ease-out; transform-origin: left; }
+.home-hero-visual { width: calc(100% + 48px); margin-left: -24px; aspect-ratio: 4 / 5; overflow: hidden; }
+.home-hero-parallax { height: 100%; width: 100%; }
+.home-hero-image { height: 100%; width: 100%; object-fit: cover; object-position: 48% 58%; animation: hero-image-settle 2.4s ease-out both; }
+.home-hero-scroll { position: absolute; bottom: 16px; left: calc(50% - 22px); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--hero-charcoal); }
+.home-hero-scroll svg { animation: hero-scroll-bob 2s ease-in-out infinite; }
 @media (min-width: 768px) {
-  .home-hero { min-height: max(660px, 88svh); }
-  .home-hero-photo { height: 100%; }
-  .home-hero-container { padding-top: 130px; padding-bottom: 48px; }
-  .home-hero-copy { width: 45%; max-width: 480px; }
-  .home-hero-title { font-size: 64px; }
-  .home-hero-photo img { object-position: 62% center; }
-  .home-hero-fade { background-image: var(--gradient-home-desktop); }
+  .home-hero-grid { min-height: 100svh; grid-template-columns: 5fr 7fr; gap: 0; padding: 152px 64px 80px; }
+  .home-hero-copy { padding-right: 20px; }
+  .home-hero-visual { margin-left: 0; width: calc(100% + 64px + max(0px, (100vw - 1440px) / 2)); height: max(680px, calc(100svh - 100px)); aspect-ratio: auto; mask-image: var(--hero-mask); }
+  .home-hero-parallax { height: 110%; margin-top: -5%; }
 }
-@media (min-width: 1280px) { .home-hero-title { font-size: 76px; } }
-@media (min-width: 1536px) { .home-hero-title { font-size: 88px; } }
+@media (min-width: 1024px) { .home-hero-title { font-size: 72px; } }
+@media (min-width: 1100px) { .home-hero-actions { flex-direction: row; } .home-hero-actions > a { padding-inline: 24px; } }
+@media (min-width: 1440px) { .home-hero-title { font-size: 88px; } .home-hero-actions > a { padding-inline: 40px; } }
+@media (min-width: 1800px) { .home-hero-title { font-size: 104px; } }
+@media (max-width: 359px) { .home-hero-title { font-size: 48px; } }
+@keyframes hero-line-rise { from { transform: translateY(115%); } to { transform: translateY(0); } }
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-details { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-image-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes hero-scroll-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@keyframes hero-underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .home-hero *, .home-hero *::after { animation: none !important; transition: none !important; }
+}
 
 :root { --silver: oklch(0.7 0.012 240); --silver-bright: oklch(0.93 0.005 240); }
 .twinkle {
