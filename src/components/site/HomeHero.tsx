@@ -86,7 +86,7 @@ export function HomeHero() {
         </div>
         <motion.div className="home-hero-fan" style={reduce || mobile ? undefined : { y: fanY }}>
           {visible.map((card) => (
-            <FanCard key={card.project.slug} card={card} index={fan.indexOf(card)} />
+            <FanCard key={card.project.slug} card={card} index={fan.indexOf(card)} reduce={!!reduce} />
           ))}
         </motion.div>
       </div>
