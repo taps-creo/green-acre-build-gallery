@@ -244,19 +244,23 @@ html, body { overflow-x: clip; }
 .home-hero-btn-secondary { background: transparent; color: var(--hero-charcoal); border: 1.5px solid var(--hero-charcoal); }
 .home-hero-btn-secondary:hover { background: var(--hero-charcoal); color: var(--hero-cream); }
 .home-hero-fan {
-  margin-top: 32px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
+  margin-top: 24px;
+  position: relative;
   width: 100%;
+  height: calc(min(220px, 22svh) + 26px);
   animation: hero-fade 0.6s 0.5s both;
 }
-.hero-fan-slot { flex: 0 0 auto; margin-inline: -34px; transform-origin: bottom center; transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1), margin 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.hero-fan-slot.is-hidden { width: 0; margin-inline: 0; }
+.hero-fan-slot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  transform-origin: bottom center;
+}
 .hero-fan-card {
   position: relative;
   display: block;
-  height: min(240px, 26svh);
+  height: min(220px, 22svh);
   aspect-ratio: 13 / 17;
   border-radius: 16px;
   overflow: hidden;
@@ -309,15 +313,14 @@ html, body { overflow-x: clip; }
 }
 .gold-rule.is-drawn { transform: scaleX(1); }
 @media (min-width: 768px) {
-  .home-hero-inner { padding: 104px 48px 32px; }
+  .home-hero-inner { padding: 88px 48px 28px; }
   .home-hero-actions { flex-direction: row; gap: 16px; width: auto; max-width: none; }
 }
 @media (max-width: 767px) {
   .home-hero-inner { padding-top: 92px; }
   .home-hero-title { font-size: clamp(36px, 10.5vw, 46px); }
   .home-hero-body { font-size: 15px; }
-  .home-hero-fan { margin-top: 28px; }
-  .hero-fan-slot { margin-inline: -24px; }
+  .home-hero-fan { margin-top: 28px; height: calc(min(170px, 22svh) + 20px); }
   .hero-fan-card { height: min(170px, 22svh); border-radius: 12px; }
   .hero-fan-name { font-size: 15px; }
   .hero-fan-label { padding: 20px 12px 10px; }

@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { homeHero, projects } from "@/lib/site-data";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const SPRING = { type: "spring", stiffness: 150, damping: 22, mass: 0.9 } as const;
 
 const fanProjects = ["segen", "ngrt", "bac", "gibela", "artmar"].map(
   (slug) => projects.find((p) => p.slug === slug)!,
@@ -25,20 +25,22 @@ function FanCard({ project, slot, reduce, desktop }: {
 }) {
   const [loaded, setLoaded] = useState(false);
   const hidden = !desktop && Math.abs(slot) > 1;
+  const spacing = desktop ? 104 : 84;
   const rotate = slot * (desktop ? 8 : 11);
   const drop = Math.abs(slot) * (desktop ? 14 : 8);
   return (
     <motion.div
-      className={hidden ? "hero-fan-slot is-hidden" : "hero-fan-slot"}
-      style={{ zIndex: hidden ? 0 : 5 - Math.abs(slot) }}
-      initial={reduce ? false : { opacity: 0, y: 80, rotate: 0 }}
+      className="hero-fan-slot"
+      style={{ zIndex: hidden ? 0 : 5 - Math.abs(slot), pointerEvents: hidden ? "none" : "auto" }}
+      initial={reduce ? false : { opacity: 0, y: 90, x: 0, rotate: 0 }}
       animate={{
         opacity: hidden ? 0 : 1,
+        x: slot * spacing,
         y: drop,
         rotate,
-        scale: hidden ? 0.85 : 1,
+        scale: hidden ? 0.8 : 1,
       }}
-      transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EASE }}
+      transition={reduce ? { duration: 0 } : SPRING}
     >
       <Link
         to="/portfolio/$slug"
@@ -72,14 +74,14 @@ export function HomeHero() {
   const reduce = useReducedMotion();
   const mobile = useIsMobile();
   const { scrollY } = useScroll();
-  // The fan drifts up slower than the text for a subtle parallax.
-  const fanY = useTransform(scrollY, [0, 700], [0, 40]);
+  // The fan drifts up slightly as the page scrolls, a subtle parallax.
+  const fanY = useTransform(scrollY, [0, 700], [0, -40]);
   const [centre, setCentre] = useState(2);
 
   // On phones the fan slowly rotates so each project takes the centre.
   useEffect(() => {
     if (!mobile || reduce) return;
-    const id = setInterval(() => setCentre((c) => (c + 1) % fanProjects.length), 3200);
+    const id = setInterval(() => setCentre((c) => (c + 1) % fanProjects.length), 3400);
     return () => clearInterval(id);
   }, [mobile, reduce]);
 
