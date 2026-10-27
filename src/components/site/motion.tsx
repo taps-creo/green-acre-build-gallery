@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Scroll reveal. Content stays visible before hydration / without JS. */
-export function Reveal({ children, className, delay = 0, blur = false, y = 32 }: { children: ReactNode; className?: string; delay?: number; blur?: boolean; y?: number }) {
+export function Reveal({ children, className, delay = 0, blur = false, y = 32, immediate = false }: { children: ReactNode; className?: string; delay?: number; blur?: boolean; y?: number; immediate?: boolean }) {
   const hydrated = useHydrated();
   const reduce = useReducedMotion();
   if (!hydrated || reduce) return <div className={className}>{children}</div>;
@@ -14,7 +14,7 @@ export function Reveal({ children, className, delay = 0, blur = false, y = 32 }:
     <motion.div
       className={className}
       initial={{ opacity: 0, y, filter: blur ? "blur(10px)" : "blur(0px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      {...(immediate ? { animate: { opacity: 1, y: 0, filter: "blur(0px)" } } : { whileInView: { opacity: 1, y: 0, filter: "blur(0px)" } })}
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ duration: 0.9, delay, ease: EASE }}
     >

@@ -52,10 +52,10 @@ function Hero() {
             <span className="block italic text-accent"><KineticText text="We Build Experiences." delay={0.6} /></span>
           </h1>
           <div className="mt-12 grid gap-8 border-t border-cream/15 pt-8 md:grid-cols-12 md:items-end">
-            <Reveal delay={1} className="md:col-span-5">
+            <Reveal immediate delay={1} className="md:col-span-5">
               <p className="max-w-md leading-relaxed text-cream/75">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
             </Reveal>
-            <Reveal delay={1.1} className="flex flex-wrap gap-3 md:col-span-4">
+            <Reveal immediate delay={1.1} className="flex flex-wrap gap-3 md:col-span-4">
               <SweepButton to="/contact" variant="gold" magnetic>Request a Quote</SweepButton>
               <SweepButton to="/portfolio" variant="outline-light">See Our Work</SweepButton>
             </Reveal>
