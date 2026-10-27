@@ -41,7 +41,7 @@ function About() {
     <>
       <PageHero label="Green Acre Designs" title="About Us" image={mood.p1}
         intro="We bring brands into real spaces, creating exhibition stands, stages and interiors that invite people to connect. From the first idea to installation, we coordinate each project around your brand, audience and event." />
-      <section className="py-24"><Container><p className="eyebrow text-primary">Exhibitions we cover</p><h2 className="mt-4 text-5xl md:text-7xl">Across South Africa.</h2><p className="mt-8 max-w-2xl text-lg text-muted-foreground">From mining and energy to tourism, healthcare and food, we cover exhibitions across South Africa. Wherever you exhibit, we help turn your brand's story into a space people remember.</p><ExhibitionCoverage /></Container></section>
+      <section className="py-24"><Container><p className="eyebrow text-primary">Exhibitions we cover</p><h2 className="mt-4 text-5xl md:text-7xl">Across South Africa.</h2><p className="mt-8 max-w-2xl text-lg text-muted-foreground">From mining and energy to tourism, healthcare, food and rail, we cover exhibitions across South Africa. Wherever you exhibit, we help turn your brand's story into a space people remember.</p><ExhibitionCoverage /></Container></section>
 
       <section className="py-24">
         <Container>
