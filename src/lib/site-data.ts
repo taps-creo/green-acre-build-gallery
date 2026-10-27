@@ -5,7 +5,6 @@ import ngrt4 from "@/assets/real/ngrt-4.jpeg.asset.json";
 import ngrt5 from "@/assets/real/ngrt-5.jpeg.asset.json";
 import segen from "@/assets/real/segen.webp.asset.json";
 import cabinet from "@/assets/real/cabinet.webp.asset.json";
-import hall from "@/assets/real/hall.webp.asset.json";
 import render1 from "@/assets/real/render-1.webp.asset.json";
 import render2 from "@/assets/real/render-2.webp.asset.json";
 import lGibela from "@/assets/clients/gibela.png.asset.json";
@@ -41,7 +40,7 @@ import detail from "@/assets/detail.jpg";
 /** Real Green Acre build photography (from greenacredesigns.co.za). */
 export const real = {
   ngrt1: ngrt1.url, ngrt2: ngrt2.url, ngrt3: ngrt3.url, ngrt4: ngrt4.url, ngrt5: ngrt5.url,
-  segen: segen.url, cabinet: cabinet.url, hall: hall.url, render1: render1.url, render2: render2.url,
+  segen: segen.url, cabinet: cabinet.url, render1: render1.url, render2: render2.url,
 };
 export const homeHero = {
   image: real.ngrt1,
@@ -119,7 +118,7 @@ export type ProjectDetails = {
   size: string; services: string; duration: string; features?: string;
 };
 export const projects: { slug: string; name: string; category: Category; img: string; gallery: string[]; brief: string; summary: string; event: string; story: string[]; details: ProjectDetails; tall?: boolean }[] = [
-  { slug: "gibela", name: "Gibela", category: "Exhibition Stands", img: real.hall, gallery: [real.hall, ...gallery("gibela")],
+  { slug: "gibela", name: "Gibela", category: "Exhibition Stands", img: gallery("gibela")[0], gallery: gallery("gibela"),
     summary: "A 56m² rail exhibition stand with branded light boxes | large-format graphics and a dedicated store-room.", event: "Sandton Convention Centre | Johannesburg",
     brief: "Gibela wanted a bold and modern exhibition stand to showcase their latest rail technologies and attract maximum visitor engagement.",
     story: ["We designed and built a 56m² stand featuring custom joinery | branded light boxes and large-format graphics. The stand was praised by the event organizers and achieved one of the highest footfalls at the exhibition."],
@@ -134,12 +133,12 @@ export const projects: { slug: string; name: string; category: Category; img: st
     brief: "Segen Solar wanted a dynamic stand to highlight their solar energy solutions and capture attention at one of the leading energy expos in Africa.",
     story: ["We created a 56m² exhibition stand designed for visibility and strong brand impact | completed within a tight turnaround."],
     details: { client: "Segen Solar", date: "2025", location: "Nasrec Expo Centre | Johannesburg (Solar & Storage Live Africa)", trade: "Exhibition Stand Design & Construction", size: "56m²", services: "Stand Design | Project Management | Installation", duration: "3 days" } },
-  { slug: "bac", name: "BAC", category: "Exhibition Stands", img: gallery("bac")[0] ?? real.hall, gallery: gallery("bac"),
+  { slug: "bac", name: "BAC", category: "Exhibition Stands", img: gallery("bac")[0], gallery: gallery("bac"),
     summary: "A clean and functional 56m² exhibition stand presenting BAC's cooling solutions from stand design through installation.", event: "Frigair Expo | Johannesburg",
     brief: "BAC required a clean and functional stand to showcase their innovative cooling solutions at Frigair Expo.",
     story: ["We delivered a 56m² exhibition stand with full design | management and installation support."],
     details: { client: "BAC", date: "June 2025", location: "Gallagher Convention Centre | Johannesburg (Frigair Expo)", trade: "Exhibition Stand Design & Construction", size: "56m²", services: "Stand Design | Project Management | Installation", duration: "3 days" } },
-  { slug: "artmar", name: "Artmar", category: "Exhibition Stands", img: real.cabinet, tall: true, gallery: [real.cabinet, ...gallery("artmar")],
+  { slug: "artmar", name: "Artmar", category: "Exhibition Stands", img: gallery("artmar")[0], tall: true, gallery: gallery("artmar").filter((u) => !u.includes("artmar-2")),
     summary: "A 30m² exhibition space presenting Artmar's premium product range with project management and installation by our team.", event: "Decorex Joburg",
     brief: "We partnered with Artmar to deliver a stylish exhibition stand that reflected their premium product range at Decorex Joburg.",
     story: ["Our team managed and installed a 30m² stand ensuring a flawless presentation and timely delivery at one of South Africa's leading design exhibitions."],
