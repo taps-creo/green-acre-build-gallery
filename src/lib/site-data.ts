@@ -144,7 +144,7 @@ export const projects: { slug: string; name: string; category: Category; img: st
     brief: "We partnered with Artmar to deliver a stylish exhibition stand that reflected their premium product range at Decorex Joburg.",
     story: ["Our team managed and installed a 30m² stand ensuring a flawless presentation and timely delivery at one of South Africa's leading design exhibitions."],
     details: { client: "Artmar", date: "July 2025", location: "Sandton Convention Centre | Johannesburg (Decorex Joburg)", trade: "Exhibition Stand & Installation", size: "30m²", services: "Project Management | Installation", duration: "3 days" } },
-  { slug: "stralt", name: "Stralt Industries & Stralt Technologies", category: "Exhibition Stands", img: gallery("stralt")[0], video: showreel.url, gallery: gallery("stralt"),
+  { slug: "stralt", name: "Stralt Industries & Stralt Technologies", category: "Exhibition Stands", img: gallery("stralt")[2], video: showreel.url, gallery: gallery("stralt"),
     summary: "A 156m² dual brand stand with red light lines | live machinery demos and a bold branded canopy.", event: "Electra Mining 2026 | Nasrec Expo Centre | Johannesburg",
     brief: "Stralt Industries and Stralt Technologies needed one commanding stand to present both brands and run live machinery demonstrations at Electra Mining 2026.",
     story: ["We delivered a 156m² build with a branded overhead canopy | LED feature walls | lit product shelving and a dedicated live demo zone."],
