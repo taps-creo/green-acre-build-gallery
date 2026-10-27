@@ -1,4 +1,5 @@
 import showreel from "@/assets/green-acre.mp4.asset.json";
+import straltCover from "@/assets/real/stralt-cover.jpg.asset.json";
 import ngrt1 from "@/assets/real/ngrt-1.jpeg.asset.json";
 import ngrt2 from "@/assets/real/ngrt-2.jpeg.asset.json";
 import ngrt3 from "@/assets/real/ngrt-3.jpeg.asset.json";
@@ -119,6 +120,16 @@ export type ProjectDetails = {
   size: string; services: string; duration?: string; features?: string;
 };
 export const projects: { slug: string; name: string; category: Category; img: string; gallery: string[]; video?: string; brief: string; summary: string; event: string; story: string[]; details: ProjectDetails; tall?: boolean }[] = [
+  { slug: "stralt", name: "Stralt Industries & Stralt Technologies", category: "Exhibition Stands", img: straltCover.url, video: showreel.url, gallery: gallery("stralt"),
+    summary: "A 156m² dual brand stand with red light lines | live machinery demos and a bold branded canopy.", event: "Electra Mining 2026 | Nasrec Expo Centre | Johannesburg",
+    brief: "Stralt Industries and Stralt Technologies needed one commanding stand to present both brands and run live machinery demonstrations at Electra Mining 2026.",
+    story: ["We delivered a 156m² build with a branded overhead canopy | LED feature walls | lit product shelving and a dedicated live demo zone."],
+    details: { client: "Stralt Industries & Stralt Technologies", date: "2026", location: "Nasrec Expo Centre | Johannesburg (Electra Mining 2026)", trade: "Exhibition Stand Design & Construction", size: "156m²", services: "Stand Design | Project Management | Installation" } },
+  { slug: "vogelsang", name: "Vogelsang | Lücke Meier & DB", category: "Exhibition Stands", img: gallery("vogelsang")[0], gallery: gallery("vogelsang"),
+    summary: "A 36m² shared rail stand uniting three brands under one suspended header.", event: "SARA Conference 2026 | Sandton Convention Centre | Johannesburg",
+    brief: "Vogelsang | Lücke Meier and Deutsche Bahn wanted a shared stand that gave each brand clear presence at SARA Conference 2026.",
+    story: ["We built a 36m² stand with a suspended branded header | large format graphics | a meeting area and branded display plinths."],
+    details: { client: "Vogelsang | Lücke Meier & DB", date: "2026", location: "Sandton Convention Centre | Johannesburg (SARA Conference 2026)", trade: "Exhibition Stand Design & Construction", size: "36m²", services: "Stand Design | Project Management | Installation" } },
   { slug: "gibela", name: "Gibela", category: "Exhibition Stands", img: gallery("gibela")[0], gallery: gallery("gibela"),
     summary: "A 56m² rail exhibition stand with branded light boxes | large-format graphics and a dedicated store-room.", event: "Sandton Convention Centre | Johannesburg",
     brief: "Gibela wanted a bold and modern exhibition stand to showcase their latest rail technologies and attract maximum visitor engagement.",
@@ -144,16 +155,6 @@ export const projects: { slug: string; name: string; category: Category; img: st
     brief: "We partnered with Artmar to deliver a stylish exhibition stand that reflected their premium product range at Decorex Joburg.",
     story: ["Our team managed and installed a 30m² stand ensuring a flawless presentation and timely delivery at one of South Africa's leading design exhibitions."],
     details: { client: "Artmar", date: "July 2025", location: "Sandton Convention Centre | Johannesburg (Decorex Joburg)", trade: "Exhibition Stand & Installation", size: "30m²", services: "Project Management | Installation", duration: "3 days" } },
-  { slug: "stralt", name: "Stralt Industries & Stralt Technologies", category: "Exhibition Stands", img: gallery("stralt")[2], video: showreel.url, gallery: gallery("stralt"),
-    summary: "A 156m² dual brand stand with red light lines | live machinery demos and a bold branded canopy.", event: "Electra Mining 2026 | Nasrec Expo Centre | Johannesburg",
-    brief: "Stralt Industries and Stralt Technologies needed one commanding stand to present both brands and run live machinery demonstrations at Electra Mining 2026.",
-    story: ["We delivered a 156m² build with a branded overhead canopy | LED feature walls | lit product shelving and a dedicated live demo zone."],
-    details: { client: "Stralt Industries & Stralt Technologies", date: "2026", location: "Nasrec Expo Centre | Johannesburg (Electra Mining 2026)", trade: "Exhibition Stand Design & Construction", size: "156m²", services: "Stand Design | Project Management | Installation" } },
-  { slug: "vogelsang", name: "Vogelsang | Lücke Meier & DB", category: "Exhibition Stands", img: gallery("vogelsang")[0], gallery: gallery("vogelsang"),
-    summary: "A 36m² shared rail stand uniting three brands under one suspended header.", event: "SARA Conference 2026 | Sandton Convention Centre | Johannesburg",
-    brief: "Vogelsang | Lücke Meier and Deutsche Bahn wanted a shared stand that gave each brand clear presence at SARA Conference 2026.",
-    story: ["We built a 36m² stand with a suspended branded header | large format graphics | a meeting area and branded display plinths."],
-    details: { client: "Vogelsang | Lücke Meier & DB", date: "2026", location: "Sandton Convention Centre | Johannesburg (SARA Conference 2026)", trade: "Exhibition Stand Design & Construction", size: "36m²", services: "Stand Design | Project Management | Installation" } },
   { slug: "neelkanth", name: "Neelkanth Cables", category: "Exhibition Stands", img: gallery("neelkanth")[0], gallery: gallery("neelkanth"), tall: true,
     summary: "A 36m² cable manufacturer's stand with bold red portal columns | product display walls and a branded reception counter.", event: "Enlit Africa 2025 | CTICC | Cape Town",
     brief: "Neelkanth Cables needed a stand at Enlit Africa 2025 that presented their full cable range clearly and gave technical buyers a comfortable place to talk.",
