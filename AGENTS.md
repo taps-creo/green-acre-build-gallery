@@ -12,4 +12,4 @@
 - Site content (services, projects, contact, image URLs) lives in src/lib/site-data.ts; pages read from it so copy changes happen in one place.
 - Real client photography lives as lovable-assets pointers in src/assets/real/ and is referenced only by project data; all other sections use generated images in src/assets/ so the two never mix.
 - Motion respects prefers-reduced-motion and reveals render visible before hydration (see src/components/site/motion.tsx).
-- Every page opens on a dark full-bleed hero (PageHero or the home hero) because the header renders light until scrolled.
+- Page heroes use the shared light image overlay with dark typography, and the header uses the dark official logo on a light surface so navigation stays legible across routes.
