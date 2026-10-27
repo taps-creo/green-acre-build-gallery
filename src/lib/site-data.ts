@@ -83,6 +83,15 @@ export const processSteps = [
   { n: "05", title: "Handover & Support", desc: "Ensuring your stand is event-ready.", img: mood.p5 },
 ];
 
+export const exhibitions = [
+  { name: "Mining Indaba", description: "Where Africa's mining companies, investors and industry leaders connect.", url: "https://miningindaba.com/" },
+  { name: "Electra Mining Africa", description: "Mining, electrical, automation, manufacturing, power and transport on one exhibition floor.", url: "https://www.electramining.co.za/about" },
+  { name: "Africa's Travel Indaba", description: "African tourism experiences showcased to local and international travel buyers.", url: "https://indaba-southafrica.co.za/" },
+  { name: "Africa Energy Indaba", description: "A meeting point for Africa's energy sector, exploring opportunities and solutions.", url: "https://africaenergyindaba.com/" },
+  { name: "World Health Expo Johannesburg", description: "Healthcare and laboratory suppliers connecting with buyers and decision-makers.", url: "https://www.africahealthexhibition.com/en.html" },
+  { name: "Anuga Select South Africa", description: "Food and beverage products, innovations and sourcing across the value chain.", url: "https://www.anuga-southafrica.com/" },
+];
+
 export type Category = "Exhibition Stands" | "Retail" | "Corporate";
 export const projects: { slug: string; name: string; category: Category; img: string; gallery: string[]; brief: string; tall?: boolean }[] = [
   { slug: "gibela", name: "Gibela", category: "Exhibition Stands", img: real.hall, gallery: [real.hall, real.render1, real.render2],
