@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Star({ className, d, small }: { className?: string; d: number; small?: boolean }) {
-  return <span aria-hidden className={`twinkle pointer-events-none absolute ${small ? "h-3 w-3" : "h-5 w-5 sm:h-7 sm:w-7"} ${className ?? ""}`} style={{ animationDelay: `${d}s` }} />;
+  return <span aria-hidden className={`twinkle pointer-events-none absolute ${small ? "h-4 w-4 sm:h-6 sm:w-6" : "h-7 w-7 sm:h-11 sm:w-11"} ${className ?? ""}`} style={{ animationDelay: `${d}s` }} />;
 }
 function Anchor({ children }: { children: ReactNode }) {
   return <span aria-hidden className="relative inline-block h-0 w-0 align-top">{children}</span>;

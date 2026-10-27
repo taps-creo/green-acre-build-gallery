@@ -155,15 +155,14 @@ html, body { overflow-x: clip; }
 
 :root { --silver: oklch(0.7 0.012 240); --silver-bright: oklch(0.93 0.005 240); }
 .twinkle {
-  background: radial-gradient(circle, var(--silver-bright) 0 12%, transparent 13%),
-    conic-gradient(from 0deg, transparent 0 10%, var(--silver) 12.5%, transparent 15% 35%, var(--silver) 37.5%, transparent 40% 60%, var(--silver) 62.5%, transparent 65% 85%, var(--silver) 87.5%, transparent 90%);
-  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
-  filter: drop-shadow(0 0 1px oklch(0.4 0.02 240)) drop-shadow(0 0 6px var(--silver));
+  background: radial-gradient(circle at 50% 50%, oklch(1 0 0) 0 18%, var(--silver-bright) 30%, var(--silver) 60%, oklch(0.55 0.015 240) 100%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 3px oklch(0.5 0.02 240 / 0.6));
   animation: twinkle 3.2s ease-in-out infinite both;
 }
 @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(0.3) rotate(0deg); } 45%,55% { opacity: 1; transform: scale(1) rotate(45deg); } }
 .shooting-star {
-  width: 5rem; height: 2px; border-radius: 999px;
+  width: 7rem; height: 3px; border-radius: 999px;
   background: linear-gradient(90deg, transparent, var(--silver), var(--silver-bright));
   filter: drop-shadow(0 0 1px oklch(0.45 0.02 240)) drop-shadow(0 0 4px var(--silver));
   transform-origin: right center;
