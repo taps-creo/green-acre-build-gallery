@@ -307,7 +307,7 @@ html, body { overflow-x: clip; }
 }
 .gold-rule.is-drawn { transform: scaleX(1); }
 @media (min-width: 768px) {
-  .home-hero-inner { padding: 104px 48px 32px; }
+  .home-hero-inner { padding: 88px 48px 28px; }
   .home-hero-actions { flex-direction: row; gap: 16px; width: auto; max-width: none; }
 }
 @media (max-width: 767px) {
