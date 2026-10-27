@@ -158,6 +158,27 @@ html, body { overflow-x: clip; }
 
 .showreel-video { filter: brightness(1.08); }
 
+:root {
+  --gradient-home-desktop: linear-gradient(90deg, var(--cream) 0%, color-mix(in oklab, var(--cream) 96%, transparent) 22%, color-mix(in oklab, var(--cream) 82%, transparent) 36%, color-mix(in oklab, var(--cream) 22%, transparent) 53%, transparent 65%);
+  --gradient-home-phone: linear-gradient(to bottom, transparent 0%, transparent 30%, color-mix(in oklab, var(--cream) 18%, transparent) 39%, color-mix(in oklab, var(--cream) 94%, transparent) 53%, var(--cream) 68%);
+}
+.home-hero { min-height: 800px; }
+.home-hero-photo img { object-position: center top; }
+.home-hero-fade { background-image: var(--gradient-home-phone); }
+.home-hero-container { padding-top: 360px; padding-bottom: 32px; }
+.home-hero-title { font-size: 44px; line-height: 1; letter-spacing: 0; }
+.home-hero-copy { max-width: 440px; }
+@media (min-width: 768px) {
+  .home-hero { min-height: max(660px, 88svh); }
+  .home-hero-container { padding-top: 130px; padding-bottom: 48px; }
+  .home-hero-copy { width: 45%; max-width: 480px; }
+  .home-hero-title { font-size: 64px; }
+  .home-hero-photo img { object-position: 62% center; }
+  .home-hero-fade { background-image: var(--gradient-home-desktop); }
+}
+@media (min-width: 1280px) { .home-hero-title { font-size: 76px; } }
+@media (min-width: 1536px) { .home-hero-title { font-size: 88px; } }
+
 :root { --silver: oklch(0.7 0.012 240); --silver-bright: oklch(0.93 0.005 240); }
 .twinkle {
   background: radial-gradient(circle at 50% 50%, oklch(1 0 0) 0 18%, var(--silver-bright) 30%, var(--silver) 60%, oklch(0.55 0.015 240) 100%);
