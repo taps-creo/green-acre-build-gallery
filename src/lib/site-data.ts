@@ -54,7 +54,7 @@ export type ServiceIconKind = "stand" | "stage" | "activation" | "joinery" | "ki
 export const services: { slug: string; title: string; icon: ServiceIconKind; desc: string; more: string; img: string }[] = [
   { slug: "exhibition-stands", icon: "stand", title: "Exhibition Stands & Trade Shows", img: mood.hero,
     desc: "We design and construct exhibition stands that attract attention and engage audiences. From small booths to large multi-level stands, every project is tailored to reflect your brand and message.",
-    more: "Every stand is engineered in-house and installed by our own crews, so the stand you sign off in 3D is the stand your visitors walk into on opening morning." },
+    more: "From initial design to installation, we coordinate the details that bring your exhibition stand to life." },
   { slug: "conference-stages", icon: "stage", title: "Conference Sets & Stages", img: mood.stage,
     desc: "We create professional and visually stunning conference sets and stages for corporate events, product launches, and keynote presentations. Every detail, from lighting to signage, is handled with precision.",
     more: "We think in sightlines, camera angles and cue sheets, building sets that look as commanding on the livestream as they do from the front row." },
@@ -63,13 +63,13 @@ export const services: { slug: string; title: string; icon: ServiceIconKind; des
     more: "Fast-turnaround, compliance-ready structures designed for high foot traffic, quick installs after hours, and a brand moment people stop to photograph." },
   { slug: "joinery-shopfitting", icon: "joinery", title: "Custom Joinery & Shopfitting", img: mood.retail,
     desc: "We craft bespoke furniture, retail displays, and interiors with precision and attention to detail, blending functionality with aesthetics.",
-    more: "From a single counter to a full store rollout, our workshop delivers furniture-grade finishes built to survive the daily realities of retail." },
+    more: "From a single counter to a full store rollout, we coordinate custom finishes and practical displays suited to your space." },
   { slug: "kitchens-bedrooms", icon: "kitchen", title: "Kitchens & Bedroom Units", img: mood.kitchen,
     desc: "Premium, durable, and stylish kitchen and bedroom installations tailored to clients' unique requirements.",
     more: "The same precision we bring to trade-show floors, applied to the rooms you live in every day, measured, made and fitted by one team." },
   { slug: "3d-cnc-printing", icon: "cnc", title: "3D Design, CNC Routing & Graphic Printing", img: mood.workshop,
     desc: "We bring ideas to life before construction begins, with realistic 3D renderings, precise CNC cutting, and high-quality graphic printing to ensure your vision is realized.",
-    more: "Design, machining and print live under one roof, which means faster revisions, tighter tolerances and colour that matches your brand guide." },
+    more: "We coordinate design, machining and print to keep the finished build aligned with your approved concept and brand guide." },
   { slug: "project-management", icon: "pm", title: "Project Management & Consultation", img: mood.p4,
     desc: "From planning to handover, we manage timelines, budgets, and resources to ensure a seamless, stress-free experience.",
     more: "One point of contact, clear milestones and honest reporting, so you can focus on your event while we handle venues, logistics and crews." },
@@ -78,7 +78,7 @@ export const services: { slug: string; title: string; icon: ServiceIconKind; des
 export const processSteps = [
   { n: "01", title: "Consult & Concept", desc: "Understanding your goals, brand, and audience.", img: mood.p1 },
   { n: "02", title: "3D Design & Rendering", desc: "Realistic visuals before construction begins.", img: mood.p2 },
-  { n: "03", title: "Precision Build", desc: "In-house joinery, CNC routing, and finishing.", img: mood.p3 },
+  { n: "03", title: "Precision Build", desc: "Coordinating fabrication, materials and finishing.", img: mood.p3 },
   { n: "04", title: "On-Site Installation", desc: "Seamless assembly, teardown, and logistics.", img: mood.p4 },
   { n: "05", title: "Handover & Support", desc: "Ensuring your stand is event-ready.", img: mood.p5 },
 ];
@@ -105,7 +105,6 @@ export const contact = {
   email: "info@greenacredesigns.co.za",
   address: "Prism Business Park, Ruby Close, Fourways, Johannesburg, 2191",
   hours: "Mon – Fri / 9:00 AM – 6:00 PM",
-  linkedin: "https://www.linkedin.com/company/green-acre-designs/",
-  facebook: "https://www.facebook.com/share/1Kw86qFtTt/",
-  instagram: "#", // TODO: client to supply Instagram URL
+  linkedin: "https://www.linkedin.com/company/green-acre-designs/home",
+  capeTownAddress: "",
 };

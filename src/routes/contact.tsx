@@ -15,6 +15,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Call +27 65 909 3371 or request a quote for your exhibition stand, stage or retail build. Prism Business Park, Fourways, Johannesburg." },
       { property: "og:title", content: "Keep in touch | Green Acre Designs" },
       { property: "og:description", content: "Request a quote for your next exhibition stand, stage or retail space." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Contact,

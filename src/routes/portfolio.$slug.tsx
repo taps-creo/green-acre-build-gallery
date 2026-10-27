@@ -17,6 +17,12 @@ export const Route = createFileRoute("/portfolio/$slug")({
           { name: "description", content: loaderData.project.brief.slice(0, 155) },
           { property: "og:title", content: `${loaderData.project.name} | Green Acre Designs` },
           { property: "og:description", content: loaderData.project.brief.slice(0, 155) },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
+          ...(loaderData.project.img.startsWith("https://") ? [
+            { property: "og:image", content: loaderData.project.img },
+            { name: "twitter:image", content: loaderData.project.img },
+          ] : []),
         ]
       : [{ title: "Project unavailable" }, { name: "robots", content: "noindex" }],
   }),
