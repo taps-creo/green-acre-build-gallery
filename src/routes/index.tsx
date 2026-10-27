@@ -69,7 +69,6 @@ function Hero() {
       <div className="absolute inset-x-0 bottom-0 h-[62%] bg-hero-base md:h-[58%]" aria-hidden />
 
       <motion.div style={reduce ? {} : { y: textY, opacity: fade }} className="relative flex flex-1 flex-col">
-        <div className="pointer-events-none absolute inset-x-[-2rem] bottom-[-2rem] top-[42%] bg-cream/45 blur-3xl md:hidden" aria-hidden />
         <Container className="flex w-full flex-1 flex-col justify-end pb-8 pt-28 md:pb-10 md:pt-36">
           <SectionLabel n="EST.">Since 2012</SectionLabel>
           <h1 className="mt-6 text-[2.75rem] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[9.5rem]">
@@ -80,15 +79,16 @@ function Hero() {
             <span className="block italic text-accent-text">
               <KineticText text="We Build" delay={0.6} />{" "}<span className="relative inline-block"><KineticText text="Experiences." delay={0.81} /></span></span>
           </h1>
-          <div className="mt-8 grid gap-6 border-t border-ink/15 pt-6 md:mt-12 md:gap-8 md:pt-8 md:grid-cols-12 md:items-end">
-            <Reveal immediate delay={1} className="md:col-span-5">
+          <div className="relative mt-8 grid gap-6 border-t border-ink/15 pt-6 md:mt-12 md:gap-8 md:pt-8 md:grid-cols-12 md:items-end">
+            <div className="pointer-events-none absolute -inset-x-8 -bottom-8 top-[3px] bg-cream/85 [mask-image:linear-gradient(to_bottom,black,black_70%,transparent)] md:hidden" aria-hidden />
+            <Reveal immediate delay={1} className="relative md:col-span-5">
               <p className="max-w-md text-[0.95rem] leading-relaxed text-muted-foreground md:text-base">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
             </Reveal>
-            <Reveal immediate delay={1.1} className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 md:col-span-4 [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-3 [&_a]:tracking-[0.1em] sm:[&_a]:w-auto sm:[&_a]:gap-4 sm:[&_a]:px-7 sm:[&_a]:tracking-[0.16em]">
+            <Reveal immediate delay={1.1} className="relative grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 md:col-span-4 [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-3 [&_a]:tracking-[0.1em] sm:[&_a]:w-auto sm:[&_a]:gap-4 sm:[&_a]:px-7 sm:[&_a]:tracking-[0.16em]">
               <SweepButton to="/contact" variant="gold" magnetic={!isMobile}>Request a Quote</SweepButton>
               <SweepButton to="/portfolio" variant="outline">See Our Work</SweepButton>
             </Reveal>
-            <dl className="grid grid-cols-3 gap-4 md:col-span-3">
+            <dl className="relative grid grid-cols-3 gap-4 md:col-span-3">
               {[{ n: 13, l: "Years" }, { n: 2, l: "Offices" }, { n: 7, l: "Services" }].map((s) => (
                 <div key={s.l} className="flex flex-col-reverse">
                   <dt className="eyebrow text-muted-foreground">{s.l}</dt>
