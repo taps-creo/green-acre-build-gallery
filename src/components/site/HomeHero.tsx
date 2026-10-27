@@ -66,7 +66,7 @@ export function HomeHero() {
             <span>Stages | Retail</span>
           </div>
           <div className="home-hero-meta home-hero-meta-br">
-            <span>SA | Botswana | Namibia</span>
+            <span>South Africa | Botswana | Namibia</span>
             <span>Eswatini | Zimbabwe</span>
           </div>
         </div>
