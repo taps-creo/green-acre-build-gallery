@@ -60,8 +60,8 @@ function Hero() {
             <Reveal immediate delay={1} className="md:col-span-5">
               <p className="max-w-md text-[0.95rem] leading-relaxed text-muted-foreground md:text-base">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
             </Reveal>
-            <Reveal immediate delay={1.1} className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 md:col-span-4 [&>*]:justify-center [&>*]:px-3 sm:[&>*]:px-7">
-              <SweepButton to="/contact" variant="gold" magnetic>Request a Quote</SweepButton>
+            <Reveal immediate delay={1.1} className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 md:col-span-4 [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-3 [&_a]:tracking-[0.1em] sm:[&_a]:w-auto sm:[&_a]:gap-4 sm:[&_a]:px-7 sm:[&_a]:tracking-[0.16em]">
+              <SweepButton to="/contact" variant="gold" magnetic={!isMobile}>Request a Quote</SweepButton>
               <SweepButton to="/portfolio" variant="outline">See Our Work</SweepButton>
             </Reveal>
             <dl className="grid grid-cols-3 gap-4 md:col-span-3">
