@@ -84,18 +84,10 @@ function Hero() {
             <Reveal immediate delay={1} className="relative md:col-span-5">
               <p className="max-w-md text-[0.95rem] leading-relaxed text-muted-foreground md:text-base">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
             </Reveal>
-            <Reveal immediate delay={1.1} className="relative grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 md:col-span-4 [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-3 [&_a]:tracking-[0.1em] sm:[&_a]:w-auto sm:[&_a]:gap-4 sm:[&_a]:px-7 sm:[&_a]:tracking-[0.16em]">
+            <Reveal immediate delay={1.1} className="relative grid grid-cols-2 gap-2 sm:flex sm:flex-nowrap sm:gap-3 md:col-span-7 md:justify-end [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-3 [&_a]:tracking-[0.1em] sm:[&_a]:w-auto sm:[&_a]:gap-4 sm:[&_a]:px-7 sm:[&_a]:tracking-[0.16em]">
               <SweepButton to="/contact" variant="gold" magnetic={!isMobile}>Request a Quote</SweepButton>
               <SweepButton to="/portfolio" variant="outline">See Our Work</SweepButton>
             </Reveal>
-            <dl className="relative grid grid-cols-3 gap-4 md:col-span-3">
-              {[{ n: 13, l: "Years" }, { n: 2, l: "Offices" }, { n: 7, l: "Services" }].map((s) => (
-                <div key={s.l} className="flex flex-col-reverse">
-                  <dt className="eyebrow text-muted-foreground">{s.l}</dt>
-                  <dd className="font-display text-4xl text-foreground md:text-5xl"><CountUp to={s.n} /></dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </Container>
       </motion.div>

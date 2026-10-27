@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import servicesHero from "@/assets/services-hero.jpg";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { services, mood } from "@/lib/site-data";
@@ -28,7 +29,7 @@ function Services() {
   }, []);
   return (
     <>
-      <PageHero label="What we do" title="Our Services" image={mood.p3} intro="Design, fabrication, print and installation, coordinated around your stand, stage or space from the first concept to handover." />
+      <PageHero label="What we do" title="Our Services" image={servicesHero} intro="Design, fabrication, print and installation, coordinated around your stand, stage or space from the first concept to handover." />
       <Container className="grid gap-12 py-28 lg:grid-cols-12">
         <nav aria-label="Services" className="hidden lg:col-span-3 lg:block">
           <ul className="sticky top-32 border-l border-ink/15">

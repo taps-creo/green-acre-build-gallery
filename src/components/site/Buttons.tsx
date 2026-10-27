@@ -8,7 +8,7 @@ type Variant = "gold" | "ink" | "outline" | "outline-light";
 const styles: Record<Variant, string> = {
   gold: "bg-accent text-accent-foreground before:bg-cream",
   ink: "bg-ink text-cream before:bg-accent hover:text-ink",
-  outline: "border border-ink/30 text-ink before:bg-ink hover:text-cream",
+  outline: "border-2 border-ink bg-cream/80 text-ink shadow-sm backdrop-blur-sm before:bg-ink hover:text-cream",
   "outline-light": "border border-cream/35 text-cream before:bg-cream hover:text-ink",
 };
 
