@@ -180,7 +180,7 @@ export function ProjectGrid({ limit }: { limit?: number }) {
   }, [box, list.length]);
 
   // Asymmetric editorial layout: alternate wide + narrow tiles.
-  const spans = ["md:col-span-7", "md:col-span-5 md:mt-32", "md:col-span-5", "md:col-span-7 md:-mt-24", "md:col-span-6", "md:col-span-6 md:mt-24"];
+  const spans = ["md:col-span-7", "md:col-span-5 md:mt-32", "md:col-span-5", "md:col-span-7 md:mt-16", "md:col-span-6", "md:col-span-6 md:mt-24"];
 
   return (
     <>
