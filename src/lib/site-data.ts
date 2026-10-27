@@ -67,7 +67,7 @@ export const services: { slug: string; title: string; icon: ServiceIconKind; des
   { slug: "kitchens-bedrooms", icon: "kitchen", title: "Kitchens & Bedroom Units", img: mood.kitchen,
     desc: "Premium, durable, and stylish kitchen and bedroom installations tailored to clients' unique requirements.",
     more: "The same precision we bring to trade-show floors, applied to the rooms you live in every day, measured, made and fitted by one team." },
-  { slug: "3d-cnc-printing", icon: "cnc", title: "3D Design, CNC Routing & Graphic Printing", img: mood.p2,
+  { slug: "3d-cnc-printing", icon: "cnc", title: "3D Design, CNC Routing & Graphic Printing", img: mood.workshop,
     desc: "We bring ideas to life before construction begins, with realistic 3D renderings, precise CNC cutting, and high-quality graphic printing to ensure your vision is realized.",
     more: "Design, machining and print live under one roof, which means faster revisions, tighter tolerances and colour that matches your brand guide." },
   { slug: "project-management", icon: "pm", title: "Project Management & Consultation", img: mood.p4,

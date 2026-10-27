@@ -12,9 +12,9 @@ import { SweepButton } from "@/components/site/Buttons";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Request a Quote — Green Acre Designs" },
+      { title: "Request a Quote | Green Acre Designs" },
       { name: "description", content: "Call +27 65 909 3371 or request a quote for your exhibition stand, stage or retail build. Prism Business Park, Fourways, Johannesburg." },
-      { property: "og:title", content: "Keep in touch — Green Acre Designs" },
+      { property: "og:title", content: "Keep in touch | Green Acre Designs" },
       { property: "og:description", content: "Request a quote for your next exhibition stand, stage or retail space." },
     ],
   }),
@@ -35,7 +35,7 @@ const step3 = z.object({
 });
 type Data = Record<string, string>;
 
-/** Placeholder submit handler — connect the client's email service here (e.g. a server function that sends to info@greenacredesigns.co.za). */
+/** Placeholder submit handler, connect the client's email service here (e.g. a server function that sends to info@greenacredesigns.co.za). */
 async function submitQuote(_data: Data) {
   await new Promise((r) => setTimeout(r, 1400));
   return { ok: true };
@@ -118,7 +118,7 @@ function QuoteForm() {
                 <motion.circle cx="26" cy="26" r="24" fill="none" className="stroke-accent" strokeWidth="2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7 }} />
                 <motion.path d="M15 27l7 7 15-15" fill="none" className="stroke-primary" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.6, duration: 0.5 }} />
               </svg>
-              <h3 className="mt-8 text-4xl font-bold">Thank you, {data.name?.split(" ")[0]}.</h3>
+              <h3 className="mt-8 text-4xl">Thank you, {data.name?.split(" ")[0]}.</h3>
               <p className="mt-3 text-muted-foreground">Your request is in. Our team will be in touch within one business day.</p>
             </div>
           )}
@@ -147,7 +147,7 @@ function Contact() {
     <>
       <Container className="pb-24 pt-40 md:pt-52">
         <p className="eyebrow text-primary">Contact</p>
-        <h1 className="mt-6 text-6xl font-bold md:text-8xl lg:text-[9rem]"><KineticText text="Keep in touch" /></h1>
+        <h1 className="mt-6 text-6xl md:text-8xl lg:text-[9rem]"><KineticText text="Keep in touch" /></h1>
         <div className="mt-20 grid gap-14 lg:grid-cols-2">
           <div>
             <ul className="space-y-8">
@@ -158,7 +158,7 @@ function Contact() {
                 </li>
               ))}
             </ul>
-            <div className="relative mt-14 aspect-[16/10] overflow-hidden rounded-sm bg-secondary" aria-label="Map placeholder — Prism Business Park, Fourways">
+            <div className="relative mt-14 aspect-[16/10] overflow-hidden rounded-sm bg-secondary" aria-label="Map placeholder, Prism Business Park, Fourways">
               <svg className="absolute inset-0 h-full w-full text-border" aria-hidden><defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="currentColor" /></pattern></defs><rect width="100%" height="100%" fill="url(#g)" /><path d="M0 160 Q200 120 400 200 T900 180" className="stroke-accent/50" strokeWidth="8" fill="none" /></svg>
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <span className="pulse-ring absolute inset-0 rounded-full bg-primary" /><span className="relative block h-5 w-5 rounded-full border-4 border-cream bg-primary" />
