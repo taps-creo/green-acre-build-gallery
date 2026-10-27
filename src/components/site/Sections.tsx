@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { clientLogos, mood, processSteps, projects, services } from "@/lib/site-data";
 import { KineticText, Reveal, RevealImage } from "./motion";
 import { SweepButton } from "./Buttons";
+import ctaHero from "@/assets/cta-hero.jpg";
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("mx-auto max-w-[1680px] px-5 md:px-10", className)}>{children}</div>;
@@ -216,7 +217,7 @@ export function ClientMarquee() {
 export function CtaBand() {
   return (
     <section className="grain relative overflow-hidden bg-background text-foreground">
-      <RevealImage src={mood.p5} alt="" className="absolute inset-0" />
+      <RevealImage src={ctaHero} alt="Open exhibition stand with oak slat screens, a reception counter and a backlit landscape wall in a bright hall" className="absolute inset-0" />
       <div className="absolute inset-0 bg-hero-light" aria-hidden />
       <Container className="relative py-32 md:py-48">
         <div className="pointer-events-none absolute -inset-x-10 inset-y-[-1.5rem] bg-cream/70 [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_84%,transparent)]" aria-hidden />
