@@ -9,3 +9,4 @@
 - [x] Remove big footer "Green Acre" lettering.
 - [x] Full project details and galleries on each project page.
 - [x] Remove home About photo pair section.
+- [ ] Tighten spacing on screenshot area and place uploaded video there.
