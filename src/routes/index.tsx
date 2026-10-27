@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { CountUp, KineticText, Reveal, RevealImage } from "@/components/site/motion";
+import { CountUp, KineticText, Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
 import { ClientMarquee, Container, CtaBand, ProcessScrolly, ProjectGrid, SectionLabel, ServicesList } from "@/components/site/Sections";
 import { mood } from "@/lib/site-data";
+import showreel from "@/assets/green-acre.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -93,7 +94,7 @@ function Home() {
       <Hero />
 
       {/* ABOUT */}
-      <section className="bg-cream py-28 md:py-40">
+      <section className="bg-cream pt-28 pb-12 md:pt-40 md:pb-16">
         <Container className="grid gap-16 md:grid-cols-12">
           <div className="md:col-span-5">
             <SectionLabel n="02">About</SectionLabel>
@@ -105,6 +106,11 @@ function Home() {
             <Reveal delay={0.1}><p className="mt-8 leading-relaxed text-muted-foreground">We strive in ensuring clients not only get the best customer service, but also experience their stands a masterpiece in real life. We believe in sustainability, collaboration and aim to spark conversations and encourage exploration at your stand.</p></Reveal>
             <Reveal delay={0.2} className="mt-10"><SweepButton to="/about" variant="outline">Read More</SweepButton></Reveal>
           </div>
+        </Container>
+        <Container className="mt-16 md:mt-20">
+          <Reveal>
+            <video src={showreel.url} className="aspect-video w-full rounded-sm bg-stone object-cover" autoPlay muted loop playsInline controls preload="metadata" aria-label="Green Acre Designs showreel" />
+          </Reveal>
         </Container>
       </section>
 

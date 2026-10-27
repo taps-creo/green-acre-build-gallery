@@ -17,6 +17,12 @@ import lArtmar from "@/assets/real/logo-artmar.webp.asset.json";
 import lDyna from "@/assets/real/logo-dynamesh.webp.asset.json";
 import lStar from "@/assets/real/logo-starsil.webp.asset.json";
 import lCelox from "@/assets/real/logo-celox.webp.asset.json";
+import lStT from "@/assets/real/logo-stralt-tech.png.asset.json";
+import lStI from "@/assets/real/logo-stralt-ind.png.asset.json";
+import lTrade from "@/assets/real/logo-tradestream.png.asset.json";
+import lVog from "@/assets/real/logo-vogelsang.svg.asset.json";
+import lDb from "@/assets/real/logo-db.svg.asset.json";
+import lAff from "@/assets/real/logo-affluence.png.asset.json";
 import stage from "@/assets/stage.jpg";
 import retail from "@/assets/retail.jpg";
 import workshop from "@/assets/workshop.jpg";
@@ -46,6 +52,9 @@ export const clientLogos = [
   { name: "SMH Rail", src: lSmh.url },
   { name: "Baltimore Aircoil Company", src: lBac.url }, { name: "Artmar", src: lArtmar.url },
   { name: "DynaMesh", src: lDyna.url }, { name: "Starsil", src: lStar.url }, { name: "Celox PPH", src: lCelox.url },
+  { name: "STRALT Technologies", src: lStT.url }, { name: "STRALT Industries", src: lStI.url },
+  { name: "Tradestream Project Logistics", src: lTrade.url }, { name: "Vogelsang", src: lVog.url },
+  { name: "Deutsche Bahn", src: lDb.url }, { name: "Affluence", src: lAff.url },
 ];
 
 export type ServiceIconKind = "stand" | "stage" | "activation" | "joinery" | "kitchen" | "cnc" | "pm";
