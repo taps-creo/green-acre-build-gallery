@@ -8,3 +8,4 @@
 - [x] Remove Prinpak and Harvest logos from client strip.
 - [x] Remove big footer "Green Acre" lettering.
 - [x] Full project details and galleries on each project page.
+- [x] Remove home About photo pair section.
