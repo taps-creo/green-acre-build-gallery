@@ -11,8 +11,6 @@ import render2 from "@/assets/real/render-2.webp.asset.json";
 import lGibela from "@/assets/real/logo-gibela.webp.asset.json";
 import lDahl from "@/assets/real/logo-dahlhausen.webp.asset.json";
 import lSegen from "@/assets/real/logo-segen-solar.webp.asset.json";
-import lPrinpak from "@/assets/real/logo-prinpak.webp.asset.json";
-import lHarvest from "@/assets/real/logo-harvest.webp.asset.json";
 import lSmh from "@/assets/real/logo-smh-rail.webp.asset.json";
 import lBac from "@/assets/real/logo-bac.webp.asset.json";
 import lArtmar from "@/assets/real/logo-artmar.webp.asset.json";
@@ -44,8 +42,8 @@ export const mood = { stage, retail, workshop, kitchen, install, activation, sta
 
 export const clientLogos = [
   { name: "Gibela", src: lGibela.url }, { name: "Dahlhausen", src: lDahl.url },
-  { name: "Segen Solar", src: lSegen.url }, { name: "Prinpak", src: lPrinpak.url },
-  { name: "Harvest Group", src: lHarvest.url }, { name: "SMH Rail", src: lSmh.url },
+  { name: "Segen Solar", src: lSegen.url }, 
+  { name: "SMH Rail", src: lSmh.url },
   { name: "Baltimore Aircoil Company", src: lBac.url }, { name: "Artmar", src: lArtmar.url },
   { name: "DynaMesh", src: lDyna.url }, { name: "Starsil", src: lStar.url }, { name: "Celox PPH", src: lCelox.url },
 ];
@@ -119,7 +117,7 @@ export const projects: { slug: string; name: string; category: Category; img: st
     brief: "Segen Solar wanted a dynamic stand to highlight their solar energy solutions and capture attention at one of the leading energy expos in Africa.",
     story: ["We created a 56m² exhibition stand, designed for visibility and strong brand impact, completed within a tight turnaround."],
     details: { client: "Segen Solar", date: "2025", location: "Nasrec Expo Centre, Johannesburg (Solar & Storage Live Africa)", trade: "Exhibition Stand Design & Construction", size: "56m²", services: "Stand Design, Project Management, Installation", duration: "3 days" } },
-  { slug: "bac", name: "BAC", category: "Exhibition Stands", img: real.ngrt4, gallery: gallery("bac"),
+  { slug: "bac", name: "BAC", category: "Exhibition Stands", img: gallery("bac")[0]!, gallery: gallery("bac"),
     brief: "BAC required a clean and functional stand to showcase their innovative cooling solutions at Frigair Expo.",
     story: ["We delivered a 56m² exhibition stand with full design, management, and installation support."],
     details: { client: "BAC", date: "June 2025", location: "Gallagher Convention Centre, Johannesburg (Frigair Expo)", trade: "Exhibition Stand Design & Construction", size: "56m²", services: "Stand Design, Project Management, Installation", duration: "3 days" } },
