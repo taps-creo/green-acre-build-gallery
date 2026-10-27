@@ -15,7 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { BackToTop, Cursor, Loader, PageTransition, SmoothScroll } from "@/components/site/GlobalFx";
+import { BackToTop, Cursor, PageTransition, SmoothScroll } from "@/components/site/GlobalFx";
 import { contact } from "@/lib/site-data";
 
 function NotFoundComponent() {
@@ -121,7 +121,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-accent focus:px-4 focus:py-2">Skip to content</a>
       <SmoothScroll />
-      <Loader />
       <Cursor />
       <Header />
       <main id="main">
