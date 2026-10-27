@@ -37,6 +37,7 @@ function Project() {
         <ParallaxImage src={project.img} alt={`${project.name} ${project.category}`} className="absolute inset-0" speed={0.6} eager />
         <div className="absolute inset-0 bg-hero-light" />
         <div className="absolute inset-0 bg-hero-base" />
+        <div className="absolute inset-0 bg-hero-mobile md:hidden" />
         <Container className="relative flex h-full flex-col justify-end pb-16 text-foreground">
           <p className="eyebrow text-accent-text">{project.category}</p>
           <h1 className="mt-4 max-w-4xl text-5xl leading-tight sm:text-6xl md:text-8xl"><KineticText text={project.name} /></h1>
