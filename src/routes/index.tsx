@@ -106,6 +106,11 @@ function Home() {
             <Reveal delay={0.2} className="mt-10"><SweepButton to="/about" variant="outline">Read More</SweepButton></Reveal>
           </div>
         </Container>
+        <Container className="mt-16 md:mt-20">
+          <Reveal>
+            <video src={showreel.url} className="aspect-video w-full rounded-sm bg-stone object-cover" autoPlay muted loop playsInline controls preload="metadata" aria-label="Green Acre Designs showreel" />
+          </Reveal>
+        </Container>
       </section>
 
       <ServicesList />
