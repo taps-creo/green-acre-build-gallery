@@ -4,12 +4,13 @@ import { useState, type MouseEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Magnetic } from "./motion";
 
-type Variant = "gold" | "ink" | "outline" | "outline-light";
+type Variant = "gold" | "ink" | "outline" | "outline-light" | "text";
 const styles: Record<Variant, string> = {
   gold: "bg-accent text-accent-foreground before:bg-cream",
   ink: "bg-ink text-cream before:bg-accent hover:text-ink",
   outline: "border-2 border-ink bg-cream/80 text-ink shadow-sm backdrop-blur-sm before:bg-ink hover:text-cream",
   "outline-light": "border border-cream/35 text-cream before:bg-cream hover:text-ink",
+  text: "text-ink before:hidden hover:text-accent-text underline underline-offset-8 decoration-ink/30 hover:decoration-accent-text",
 };
 
 export function SweepButton({ to, children, variant = "ink", magnetic = false, className, type, onClick, disabled }: {
