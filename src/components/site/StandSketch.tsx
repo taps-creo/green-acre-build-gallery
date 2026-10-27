@@ -19,6 +19,7 @@ export function StandSketch({ reduce }: { reduce: boolean }) {
             key={i}
             d={d}
             pathLength={1}
+            fill="none"
             style={{ animationDelay: `${0.3 + (i / total) * 3.6}s, 4.6s` }}
           />
         ))}
