@@ -244,7 +244,7 @@ html, body { overflow-x: clip; }
 .home-hero-btn-secondary { background: transparent; color: var(--hero-charcoal); border: 1.5px solid var(--hero-charcoal); }
 .home-hero-btn-secondary:hover { background: var(--hero-charcoal); color: var(--hero-cream); }
 .home-hero-fan {
-  margin-top: 40px;
+  margin-top: 32px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -256,7 +256,7 @@ html, body { overflow-x: clip; }
 .hero-fan-card {
   position: relative;
   display: block;
-  height: min(250px, 28svh);
+  height: min(240px, 26svh);
   aspect-ratio: 13 / 17;
   border-radius: 16px;
   overflow: hidden;
@@ -309,7 +309,7 @@ html, body { overflow-x: clip; }
 }
 .gold-rule.is-drawn { transform: scaleX(1); }
 @media (min-width: 768px) {
-  .home-hero-inner { padding: 120px 48px 40px; }
+  .home-hero-inner { padding: 104px 48px 32px; }
   .home-hero-actions { flex-direction: row; gap: 16px; width: auto; max-width: none; }
 }
 @media (max-width: 767px) {
