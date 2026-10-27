@@ -15,4 +15,5 @@
 - Page heroes use the shared light image overlay with dark typography, and the header uses the dark official logo on a light surface so navigation stays legible across routes.
 - Project listings link directly to individual project pages and read their summaries and exhibition labels from site data, so every project has one consistent source of wording.
 - Client-strip raster logos use background-cleaned asset pointers in src/assets/clients; original assets remain untouched to preserve previous deployments.
-- The homepage hero lives in its own component: a centred editorial layout with a pill tagline, word-by-word headline reveals, and an infinite CSS marquee band of real project photos along the bottom (tilted cards, top mask fade); the marquee pauses under reduced motion and the hero must fit 100svh on mobile and desktop.
+- The homepage hero lives in its own component: a centred editorial layout with a pill tagline, word-by-word headline reveals, and an infinite CSS marquee band of real project photos in normal flow below the text (tilted cards, top mask fade); the marquee pauses under reduced motion and the hero must fit 100svh on mobile and desktop.
+- Marquee photos are small eager-loaded webp copies in src/assets/hero-strip/, because lazy-loading full-size gallery photos left blank gaps in the moving strip on phones.
