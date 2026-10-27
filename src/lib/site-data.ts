@@ -93,20 +93,44 @@ export const exhibitions = [
   { name: "Anuga Select South Africa", description: "Food and beverage products, innovations and sourcing across the value chain.", url: "https://www.anuga-southafrica.com/" },
 ];
 
+const galleryFiles = import.meta.glob<{ url: string }>("@/assets/real/gallery/*.asset.json", { eager: true, import: "default" });
+function gallery(prefix: string): string[] {
+  return Object.entries(galleryFiles)
+    .filter(([path]) => path.split("/").pop()!.startsWith(`${prefix}-`))
+    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+    .map(([, v]) => v.url);
+}
+
 export type Category = "Exhibition Stands" | "Retail" | "Corporate";
-export const projects: { slug: string; name: string; category: Category; img: string; gallery: string[]; brief: string; tall?: boolean }[] = [
-  { slug: "gibela", name: "Gibela", category: "Exhibition Stands", img: real.hall, gallery: [real.hall, real.render1, real.render2],
-    brief: "A clean, gallery-like exhibition presence for rail manufacturer Gibela. [Client to supply final project photos and brief.]" },
-  { slug: "ngrt", name: "NGRT", category: "Exhibition Stands", img: real.ngrt2, tall: true, gallery: [real.ngrt2, real.ngrt1, real.ngrt3, real.ngrt4, real.ngrt5],
-    brief: "A sculpted orange pavilion with a curved, illuminated canopy and an open lounge, designed to be spotted from across the hall and built to invite long conversations." },
-  { slug: "segen", name: "Segen", category: "Exhibition Stands", img: real.segen, gallery: [real.segen, real.cabinet],
-    brief: "A bright solar-industry stand with a suspended branded header, backlit display towers and product showcase zones." },
-  { slug: "bac", name: "BAC", category: "Exhibition Stands", img: real.ngrt4, gallery: [real.ngrt4, real.ngrt5],
-    brief: "Exhibition stand for Baltimore Aircoil Company. [Client to supply final project photos and brief.]" },
-  { slug: "artmar", name: "Artmar", category: "Retail", img: real.cabinet, tall: true, gallery: [real.cabinet, mood.retail],
-    brief: "Bespoke retail display joinery with integrated lighting. [Client to supply final project photos and brief.]" },
-  { slug: "prinpak-harvest-bags", name: "Prinpak / Harvest Bags", category: "Retail", img: real.ngrt5, gallery: [real.ngrt5, mood.activation],
-    brief: "Retail and exhibition presence for Prinpak and Harvest Bags. [Client to supply final project photos and brief.]" },
+export type ProjectDetails = {
+  client: string; date: string; location: string; trade: string;
+  size: string; services: string; duration: string; features?: string;
+};
+export const projects: { slug: string; name: string; category: Category; img: string; gallery: string[]; brief: string; story: string[]; details: ProjectDetails; tall?: boolean }[] = [
+  { slug: "gibela", name: "Gibela", category: "Exhibition Stands", img: real.hall, gallery: [real.hall, ...gallery("gibela")],
+    brief: "Gibela wanted a bold and modern exhibition stand to showcase their latest rail technologies and attract maximum visitor engagement.",
+    story: ["We designed and built a 56m² stand featuring custom joinery, branded light boxes, and large-format graphics. The stand was praised by the event organizers and achieved one of the highest footfalls at the exhibition."],
+    details: { client: "Gibela", date: "August 2025", location: "Sandton Convention Centre, Johannesburg", trade: "Exhibition Stand Design & Construction", size: "56m² custom build", features: "Graphic light boxes, wall structures, store-room, custom joinery", services: "Design, Fabrication, Project Management, Installation", duration: "2 days" } },
+  { slug: "ngrt", name: "NGRT", category: "Exhibition Stands", img: real.ngrt2, tall: true, gallery: [real.ngrt2, ...gallery("ngrt")],
+    brief: "NGRT required a spacious and striking stand to demonstrate the future of rail technologies, with an engaging platform for discussions with stakeholders while showcasing technical models and branded messaging.",
+    story: ["We delivered a 72m² exhibition stand, with a focus on open flow design and impactful branding."],
+    details: { client: "NGRT", date: "August 2025", location: "Sandton Convention Centre, Johannesburg (SARA Conference)", trade: "Exhibition Stand Design & Construction", size: "72m²", services: "Design, Project Management, Installation", duration: "2 days" } },
+  { slug: "segen", name: "Segen", category: "Exhibition Stands", img: real.segen, gallery: [real.segen, ...gallery("segen")],
+    brief: "Segen Solar wanted a dynamic stand to highlight their solar energy solutions and capture attention at one of the leading energy expos in Africa.",
+    story: ["We created a 56m² exhibition stand, designed for visibility and strong brand impact, completed within a tight turnaround."],
+    details: { client: "Segen Solar", date: "2025", location: "Nasrec Expo Centre, Johannesburg (Solar & Storage Live Africa)", trade: "Exhibition Stand Design & Construction", size: "56m²", services: "Stand Design, Project Management, Installation", duration: "3 days" } },
+  { slug: "bac", name: "BAC", category: "Exhibition Stands", img: real.ngrt4, gallery: gallery("bac"),
+    brief: "BAC required a clean and functional stand to showcase their innovative cooling solutions at Frigair Expo.",
+    story: ["We delivered a 56m² exhibition stand with full design, management, and installation support."],
+    details: { client: "BAC", date: "June 2025", location: "Gallagher Convention Centre, Johannesburg (Frigair Expo)", trade: "Exhibition Stand Design & Construction", size: "56m²", services: "Stand Design, Project Management, Installation", duration: "3 days" } },
+  { slug: "artmar", name: "Artmar", category: "Exhibition Stands", img: real.cabinet, tall: true, gallery: [real.cabinet, ...gallery("artmar")],
+    brief: "We partnered with Artmar to deliver a stylish exhibition stand that reflected their premium product range at Decorex Joburg.",
+    story: ["Our team managed and installed a 30m² stand, ensuring a flawless presentation and timely delivery at one of South Africa's leading design exhibitions."],
+    details: { client: "Artmar", date: "July 2025", location: "Sandton Convention Centre, Johannesburg (Decorex Joburg)", trade: "Exhibition Stand & Installation", size: "30m²", services: "Project Management, Installation", duration: "3 days" } },
+  { slug: "prinpak-harvest-bags", name: "Prinpak / Harvest Bags", category: "Exhibition Stands", img: real.ngrt5, gallery: [real.ngrt5],
+    brief: "We partnered with Prinpak / Harvest Bags to deliver a practical yet engaging exhibition stand for Propak Africa, where they showcased their packaging solutions.",
+    story: ["The 30m² stand was delivered end to end, from design to installation, with a focus on professional presentation and brand consistency."],
+    details: { client: "Prinpak / Harvest Bags", date: "2025", location: "Nasrec Expo Centre, Johannesburg (Propak Africa)", trade: "Exhibition Stand Design & Construction", size: "30m²", services: "Stand Design, Project Management, Installation", duration: "3 days" } },
 ];
 
 export const contact = {
