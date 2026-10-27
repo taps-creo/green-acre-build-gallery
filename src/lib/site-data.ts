@@ -154,6 +154,16 @@ export const projects: { slug: string; name: string; category: Category; img: st
     brief: "Vogelsang | Lücke Meier and Deutsche Bahn wanted a shared stand that gave each brand clear presence at SARA Conference 2026.",
     story: ["We built a 36m² stand with a suspended branded header | large format graphics | a meeting area and branded display plinths."],
     details: { client: "Vogelsang | Lücke Meier & DB", date: "2026", location: "Sandton Convention Centre | Johannesburg (SARA Conference 2026)", trade: "Exhibition Stand Design & Construction", size: "36m²", services: "Stand Design | Project Management | Installation" } },
+  { slug: "neelkanth", name: "Neelkanth Cables", category: "Exhibition Stands", img: gallery("neelkanth")[0], gallery: gallery("neelkanth"), tall: true,
+    summary: "A 36m² cable manufacturer's stand with bold red portal columns | product display walls and a branded reception counter.", event: "Enlit Africa 2025 | CTICC | Cape Town",
+    brief: "Neelkanth Cables needed a stand at Enlit Africa 2025 that presented their full cable range clearly and gave technical buyers a comfortable place to talk.",
+    story: ["We built a 36m² corner stand with red architectural framing | a sweeping white overhead fascia | cable cross-section displays and a hospitality counter."],
+    details: { client: "Neelkanth Cables", date: "2025", location: "CTICC | Cape Town (Enlit Africa 2025)", trade: "Exhibition Stand Design & Construction", size: "36m²", services: "Stand Design | Project Management | Installation" } },
+  { slug: "tradestream", name: "Tradestream Project Logistics", category: "Exhibition Stands", img: gallery("tradestream")[0], gallery: gallery("tradestream"),
+    summary: "A compact 9m² stand carrying full-height graphic walls | a branded counter and warm timber finishes.", event: "Electra Mining 2026 | Nasrec Expo Centre | Johannesburg",
+    brief: "Tradestream Project Logistics wanted a small stand that still communicated the scale of their operation at Electra Mining 2026.",
+    story: ["We delivered a 9m² stand with graphic walls showing heavy-lift project cargo | a branded reception counter and a clean timber finish."],
+    details: { client: "Tradestream Project Logistics", date: "2026", location: "Nasrec Expo Centre | Johannesburg (Electra Mining 2026)", trade: "Exhibition Stand Design & Construction", size: "9m²", services: "Stand Design | Project Management | Installation" } },
 ];
 
 export const contact = {
