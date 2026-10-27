@@ -160,9 +160,10 @@ html, body { overflow-x: clip; }
 
 :root {
   --gradient-home-desktop: linear-gradient(90deg, var(--cream) 0%, var(--cream) 39%, color-mix(in oklab, var(--cream) 96%, transparent) 44%, color-mix(in oklab, var(--cream) 48%, transparent) 51%, transparent 60%);
-  --gradient-home-phone: linear-gradient(to bottom, transparent 0%, transparent 32%, color-mix(in oklab, var(--cream) 30%, transparent) 40%, var(--cream) 48%, var(--cream) 100%);
+  --gradient-home-phone: linear-gradient(to bottom, transparent 0px, transparent 310px, color-mix(in oklab, var(--cream) 30%, transparent) 350px, var(--cream) 405px, var(--cream) 100%);
 }
 .home-hero { min-height: 800px; }
+.home-hero-photo { height: 420px; }
 .home-hero-photo img { object-position: center top; }
 .home-hero-fade { background-image: var(--gradient-home-phone); }
 .home-hero-container { padding-top: 376px; padding-bottom: 32px; }
@@ -170,6 +171,7 @@ html, body { overflow-x: clip; }
 .home-hero-copy { max-width: 440px; }
 @media (min-width: 768px) {
   .home-hero { min-height: max(660px, 88svh); }
+  .home-hero-photo { height: 100%; }
   .home-hero-container { padding-top: 130px; padding-bottom: 48px; }
   .home-hero-copy { width: 45%; max-width: 480px; }
   .home-hero-title { font-size: 64px; }
