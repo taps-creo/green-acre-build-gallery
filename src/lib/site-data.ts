@@ -150,7 +150,7 @@ export const projects: { slug: string; name: string; category: Category; img: st
     brief: "BAC required a clean and functional stand to showcase their innovative cooling solutions at Frigair Expo.",
     story: ["We delivered a 56m² exhibition stand with full design | management and installation support."],
     details: { client: "BAC", date: "June 2025", location: "Gallagher Convention Centre | Johannesburg (Frigair Expo)", trade: "Exhibition Stand Design & Construction", size: "56m²", services: "Stand Design | Project Management | Installation", duration: "3 days" } },
-  { slug: "artmar", name: "Artmar", category: "Exhibition Stands", img: gallery("artmar")[0], tall: true, gallery: gallery("artmar").filter((u) => !u.includes("artmar-2")),
+  { slug: "artmar", name: "Artmar", category: "Exhibition Stands", img: gallery("artmar")[3], tall: true, gallery: gallery("artmar").filter((u) => !u.includes("artmar-2")),
     summary: "A 30m² exhibition space presenting Artmar's premium product range with project management and installation by our team.", event: "Decorex Joburg",
     brief: "We partnered with Artmar to deliver a stylish exhibition stand that reflected their premium product range at Decorex Joburg.",
     story: ["Our team managed and installed a 30m² stand ensuring a flawless presentation and timely delivery at one of South Africa's leading design exhibitions."],
