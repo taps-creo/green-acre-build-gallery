@@ -293,10 +293,10 @@ html, body { overflow-x: clip; }
 }
 .gold-rule.is-drawn { transform: scaleX(1); }
 @media (min-width: 768px) {
-  .home-hero-inner { padding: 76px 48px calc(min(38svh, 280px) + 20px); }
+  .home-hero-inner { padding: 100px 48px calc(min(38svh, 256px) + 20px); }
   .home-hero-actions { flex-direction: row; gap: 16px; width: auto; max-width: none; }
-  .home-hero-marquee { height: min(38svh, 280px); }
-  .home-hero-marquee-card { height: min(256px, 28svh); }
+  .home-hero-marquee { height: min(38svh, 256px); }
+  .home-hero-marquee-card { height: min(248px, 28svh); }
 }
 @media (max-width: 767px) {
   .home-hero-inner { padding-top: 92px; }
