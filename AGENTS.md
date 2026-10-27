@@ -15,4 +15,4 @@
 - Page heroes use the shared light image overlay with dark typography, and the header uses the dark official logo on a light surface so navigation stays legible across routes.
 - Project listings link directly to individual project pages and read their summaries and exhibition labels from site data, so every project has one consistent source of wording.
 - Client-strip raster logos use background-cleaned asset pointers in src/assets/clients; original assets remain untouched to preserve previous deployments.
-- The homepage hero lives in its own component: a centred editorial layout with line-level headline reveals and a fanned stack of real project photo cards (5 on desktop, 3 on mobile) that link to project pages; parallax and fan motion are desktop-only and disabled under reduced motion to prevent jitter.
+- The homepage hero lives in its own component: a centred editorial layout with a pill tagline, word-by-word headline reveals, and an infinite CSS marquee band of real project photos along the bottom (tilted cards, top mask fade); the marquee pauses under reduced motion and the hero must fit 100svh on mobile and desktop.
