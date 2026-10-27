@@ -1,10 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { CountUp, KineticText, Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
-import { ClientMarquee, Container, CtaBand, ProcessScrolly, ProjectGrid, SectionLabel, ServicesList } from "@/components/site/Sections";
+import { ClientMarquee, Container, CtaBand, ProcessScrolly, SectionLabel, ServicesList } from "@/components/site/Sections";
 import { mood } from "@/lib/site-data";
 import showreel from "@/assets/green-acre.mp4.asset.json";
 
@@ -37,7 +37,7 @@ function Showreel() {
     io.observe(v);
     return () => io.disconnect();
   }, []);
-  return <video ref={ref} src={showreel.url} className="aspect-video w-full rounded-sm bg-stone object-cover" loop playsInline controls preload="metadata" aria-label="Green Acre Designs showreel" />;
+  return <video ref={ref} src={showreel.url} className="showreel-video aspect-video w-full rounded-sm bg-stone object-cover" loop playsInline controls preload="metadata" aria-label="Green Acre Designs showreel" />;
 }
 
 function Hero() {
@@ -163,17 +163,6 @@ function Home() {
               </Reveal>
             ))}
           </ul>
-        </Container>
-      </section>
-
-      {/* WORK, real project photos */}
-      <section className="bg-background py-28 text-foreground md:py-40">
-        <Container>
-          <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div><SectionLabel n="06">Recent Work</SectionLabel><h2 className="mt-8 text-6xl md:text-8xl">Awesome <em className="text-accent-text">Portfolio</em></h2></div>
-            <Link to="/portfolio" className="link-draw eyebrow">View all projects</Link>
-          </div>
-          <ProjectGrid />
         </Container>
       </section>
 
