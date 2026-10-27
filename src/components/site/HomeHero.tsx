@@ -29,7 +29,7 @@ function FanCard({ project, slot, reduce, desktop }: {
   const drop = Math.abs(slot) * (desktop ? 14 : 8);
   return (
     <motion.div
-      className="hero-fan-slot"
+      className={hidden ? "hero-fan-slot is-hidden" : "hero-fan-slot"}
       style={{ zIndex: hidden ? 0 : 5 - Math.abs(slot) }}
       initial={reduce ? false : { opacity: 0, y: 80, rotate: 0 }}
       animate={{
