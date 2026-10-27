@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { CountUp, KineticText, Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
 import { ClientMarquee, Container, CtaBand, ProcessScrolly, ProjectGrid, SectionLabel, ServicesList } from "@/components/site/Sections";
@@ -23,7 +24,9 @@ export const Route = createFileRoute("/")({
 
 function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  const isMobile = useIsMobile();
+  const reduce = prefersReduced || isMobile;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
@@ -34,7 +37,7 @@ function Hero() {
   return (
     <section
       ref={ref}
-      className="grain relative flex min-h-[92svh] flex-col overflow-hidden bg-background text-foreground"
+      className="grain relative flex min-h-[100svh] md:min-h-[92svh] flex-col overflow-hidden bg-background text-foreground"
       onMouseMove={(e) => {
         if (reduce) return;
         mx.set((e.clientX / window.innerWidth - 0.5) * -24);
@@ -47,25 +50,25 @@ function Hero() {
       <div className="absolute inset-0 bg-hero-light" aria-hidden />
 
       <motion.div style={reduce ? {} : { y: textY, opacity: fade }} className="relative flex flex-1 flex-col">
-        <Container className="flex w-full flex-1 flex-col justify-end pb-10 pt-36">
+        <Container className="flex w-full flex-1 flex-col justify-end pb-8 pt-28 md:pb-10 md:pt-36">
           <SectionLabel n="EST.">Since 2012</SectionLabel>
-          <h1 className="mt-8 text-[3.4rem] leading-[0.92] sm:text-7xl md:text-8xl xl:text-[9.5rem]">
+          <h1 className="mt-6 text-[2.75rem] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[9.5rem]">
             <span className="block"><KineticText text="We Don't Just Build Stands." /></span>
             <span className="block italic text-accent-text"><KineticText text="We Build Experiences." delay={0.6} /></span>
           </h1>
-          <div className="mt-12 grid gap-8 border-t border-ink/15 pt-8 md:grid-cols-12 md:items-end">
+          <div className="mt-8 grid gap-6 border-t border-ink/15 pt-6 md:mt-12 md:gap-8 md:pt-8 md:grid-cols-12 md:items-end">
             <Reveal immediate delay={1} className="md:col-span-5">
-              <p className="max-w-md leading-relaxed text-muted-foreground">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
+              <p className="max-w-md text-[0.95rem] leading-relaxed text-muted-foreground md:text-base">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
             </Reveal>
-            <Reveal immediate delay={1.1} className="flex flex-wrap gap-3 md:col-span-4">
-              <SweepButton to="/contact" variant="gold" magnetic>Request a Quote</SweepButton>
+            <Reveal immediate delay={1.1} className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 md:col-span-4 [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-3 [&_a]:tracking-[0.1em] sm:[&_a]:w-auto sm:[&_a]:gap-4 sm:[&_a]:px-7 sm:[&_a]:tracking-[0.16em]">
+              <SweepButton to="/contact" variant="gold" magnetic={!isMobile}>Request a Quote</SweepButton>
               <SweepButton to="/portfolio" variant="outline">See Our Work</SweepButton>
             </Reveal>
             <dl className="grid grid-cols-3 gap-4 md:col-span-3">
               {[{ n: 13, l: "Years" }, { n: 2, l: "Offices" }, { n: 7, l: "Services" }].map((s) => (
                 <div key={s.l} className="flex flex-col-reverse">
                   <dt className="eyebrow text-muted-foreground">{s.l}</dt>
-                  <dd className="font-display text-5xl text-foreground"><CountUp to={s.n} /></dd>
+                  <dd className="font-display text-4xl text-foreground md:text-5xl"><CountUp to={s.n} /></dd>
                 </div>
               ))}
             </dl>
@@ -100,6 +103,10 @@ function Home() {
             <SectionLabel n="02">About</SectionLabel>
             <Reveal><h2 className="mt-8 text-6xl md:text-7xl xl:text-8xl">Best Designers and <em className="text-accent-text">Stand Constructors.</em></h2></Reveal>
             <div className="mt-10 flex gap-2">{["Design", "Architecture"].map((t) => <span key={t} className="eyebrow border border-ink/20 px-3 py-1.5">{t}</span>)}</div>
+            <Reveal delay={0.1} className="mt-10 border-t border-ink/15 pt-6">
+              <p className="eyebrow text-accent-text">Where we work</p>
+              <p className="mt-3 font-display text-2xl leading-snug md:text-3xl">Present in South Africa, Swaziland, Botswana, Namibia and Zimbabwe.</p>
+            </Reveal>
           </div>
           <div className="md:col-span-6 md:col-start-7 md:pt-24">
             <Reveal><p className="font-display text-3xl leading-[1.15] md:text-4xl">With over 13 years in business, Green Acre Designs is the master in projects planning and executions with offices in both Johannesburg and Capetown.</p></Reveal>
