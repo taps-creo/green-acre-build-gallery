@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
+import { ArrowDown } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { KineticText, Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
 import { ClientMarquee, Container, CtaBand, ProcessScrolly, SectionLabel, ServicesList } from "@/components/site/Sections";
-import heroDesktop from "@/assets/home-reference-wide.webp";
-import heroMobile from "@/assets/home-reference-tall.webp";
+import heroDesktop from "@/assets/home-branded-wide.webp";
+import heroMobile from "@/assets/home-branded-mobile.webp";
 import showreel from "@/assets/green-acre.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -52,7 +53,7 @@ function Hero() {
       <div className="home-hero-photo absolute inset-0">
         <picture>
           <source media="(max-width: 767px)" srcSet={heroMobile} />
-          <img src={heroDesktop} alt="White custom exhibition stand with oak details, reception counter and display panels in a trade fair hall" width={1376} height={768} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
+          <img src={heroDesktop} alt="Green Acre branded exhibition stand concept with oak details and architectural wall graphics" width={1376} height={768} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
         </picture>
       </div>
       <div className="home-hero-fade absolute inset-0" aria-hidden />
@@ -67,18 +68,19 @@ function Hero() {
             <span className="block italic text-accent-text"><KineticText text="We Build" delay={0.4} /></span>
             <span className="block italic text-accent-text"><KineticText text="Experiences." delay={0.6} /></span>
           </h1>
-          <div className="relative mt-4 grid gap-4">
+          <div className="relative mt-4 grid gap-3">
                         <Reveal immediate delay={0.8}>
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:text-[0.95rem]">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
             </Reveal>
             <Reveal immediate delay={0.9} className="relative grid grid-cols-2 gap-2 [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-2 [&_a]:tracking-[0.08em]">
               <SweepButton to="/contact" variant="gold" magnetic={!isMobile}>Request a Quote</SweepButton>
-              <SweepButton to="/portfolio" variant="text">See Our Work</SweepButton>
+              <SweepButton to="/portfolio" variant="text" className="text-[0.8rem] md:text-sm">See Our Work</SweepButton>
             </Reveal>
           </div>
           </div>
         </Container>
       </div>
+      <a href="#home-about" aria-label="Scroll to About Green Acre" className="absolute bottom-4 right-6 inline-flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-accent-text md:right-10"><ArrowDown className="h-5 w-5" strokeWidth={1.5} /></a>
     </section>
   );
 }
@@ -97,7 +99,7 @@ function Home() {
       <Hero />
 
       {/* ABOUT */}
-      <section className="bg-cream pt-28 pb-12 md:pt-40 md:pb-16">
+      <section id="home-about" className="scroll-mt-24 bg-cream pt-28 pb-12 md:pt-40 md:pb-16">
         <Container className="grid gap-16 md:grid-cols-12">
           <div className="md:col-span-5">
             <SectionLabel n="02">About</SectionLabel>
