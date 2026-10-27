@@ -50,7 +50,7 @@ export function ServicesList() {
   const y = useSpring(useMotionValue(0), { stiffness: 180, damping: 22 });
   const ref = useRef<HTMLDivElement>(null);
   return (
-    <section className="bg-cream py-28 md:py-40">
+    <section className="bg-cream pt-12 pb-28 md:pt-16 md:pb-40">
       <Container>
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">

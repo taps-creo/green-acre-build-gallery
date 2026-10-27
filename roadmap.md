@@ -4,9 +4,9 @@
 - [x] Remove inaccurate in-house production claims and verify affected pages.
 - [x] Lighten pages and reduce green surfaces.
 - [x] Replace people-heavy generated imagery with people-free views.
-- [x] Display client logos in their original colors and verify pages.- [ ] Add approved client logos (Stralt Technologies, Stralt Industries, Tradestream, Lucke Meir, Vogelsang, Deutsche Bahn, Affluence) after user approves each. Blocked on approval; Lucke Meir website unknown.
+- [x] Display client logos in their original colors and verify pages.- [x] Add client logos found (Lucke Meir pending: not found online).
 - [x] Remove Prinpak and Harvest logos from client strip.
 - [x] Remove big footer "Green Acre" lettering.
 - [x] Full project details and galleries on each project page.
 - [x] Remove home About photo pair section.
-- [ ] Tighten spacing on screenshot area and place uploaded video there.
+- [x] Tighten spacing on screenshot area and place uploaded video there.
