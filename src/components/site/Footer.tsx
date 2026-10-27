@@ -40,7 +40,6 @@ export function Footer() {
             <p className="mt-6 text-sm text-muted-foreground">{contact.hours}</p>
           </div>
         </div>
-        <p aria-hidden className="select-none py-6 text-center font-display text-[17vw] leading-[0.8] text-ink/[0.06]">Green Acre</p>
         <div className="flex flex-col gap-4 border-t border-border py-6 text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p className="eyebrow">© 2026 Green Acre Designs. All rights reserved.</p>
           <div className="eyebrow flex flex-wrap gap-6">
