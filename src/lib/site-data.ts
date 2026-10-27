@@ -8,21 +8,21 @@ import cabinet from "@/assets/real/cabinet.webp.asset.json";
 import hall from "@/assets/real/hall.webp.asset.json";
 import render1 from "@/assets/real/render-1.webp.asset.json";
 import render2 from "@/assets/real/render-2.webp.asset.json";
-import lGibela from "@/assets/real/logo-gibela.webp.asset.json";
-import lDahl from "@/assets/real/logo-dahlhausen.webp.asset.json";
-import lSegen from "@/assets/real/logo-segen-solar.webp.asset.json";
-import lSmh from "@/assets/real/logo-smh-rail.webp.asset.json";
-import lBac from "@/assets/real/logo-bac.webp.asset.json";
-import lArtmar from "@/assets/real/logo-artmar.webp.asset.json";
-import lDyna from "@/assets/real/logo-dynamesh.webp.asset.json";
-import lStar from "@/assets/real/logo-starsil.webp.asset.json";
-import lCelox from "@/assets/real/logo-celox.webp.asset.json";
-import lStT from "@/assets/real/logo-stralt-tech.png.asset.json";
-import lStI from "@/assets/real/logo-stralt-ind.png.asset.json";
-import lTrade from "@/assets/real/logo-tradestream.png.asset.json";
-import lVog from "@/assets/real/logo-vogelsang.svg.asset.json";
-import lDb from "@/assets/real/logo-db.svg.asset.json";
-import lAff from "@/assets/real/logo-affluence.png.asset.json";
+import lGibela from "@/assets/clients/gibela.png.asset.json";
+import lDahl from "@/assets/clients/dahlhausen.png.asset.json";
+import lSegen from "@/assets/clients/segen-solar.png.asset.json";
+import lSmh from "@/assets/clients/smh-rail.png.asset.json";
+import lBac from "@/assets/clients/bac.png.asset.json";
+import lArtmar from "@/assets/clients/artmar.png.asset.json";
+import lDyna from "@/assets/clients/dynamesh.png.asset.json";
+import lStar from "@/assets/clients/starsil.png.asset.json";
+import lCelox from "@/assets/clients/celox.png.asset.json";
+import lStT from "@/assets/clients/stralt-tech.png.asset.json";
+import lStI from "@/assets/clients/stralt-ind.png.asset.json";
+import lTrade from "@/assets/clients/tradestream.png.asset.json";
+import lVog from "@/assets/clients/vogelsang.svg.asset.json";
+import lDb from "@/assets/clients/db.svg.asset.json";
+import lAff from "@/assets/clients/affluence.png.asset.json";
 import stage from "@/assets/stage.jpg";
 import retail from "@/assets/retail.jpg";
 import workshop from "@/assets/workshop.jpg";
@@ -103,7 +103,7 @@ export const exhibitions = [
 const galleryFiles = import.meta.glob<{ url: string }>("@/assets/real/gallery/*.asset.json", { eager: true, import: "default" });
 function gallery(prefix: string): string[] {
   return Object.entries(galleryFiles)
-    .filter(([path]) => path.split("/").pop()!.startsWith(`${prefix}-`))
+    .filter(([path]) => (path.split("/").pop() ?? "").startsWith(`${prefix}-`))
     .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
     .map(([, v]) => v.url);
 }
@@ -129,7 +129,7 @@ export const projects: { slug: string; name: string; category: Category; img: st
     brief: "Segen Solar wanted a dynamic stand to highlight their solar energy solutions and capture attention at one of the leading energy expos in Africa.",
     story: ["We created a 56m² exhibition stand, designed for visibility and strong brand impact, completed within a tight turnaround."],
     details: { client: "Segen Solar", date: "2025", location: "Nasrec Expo Centre, Johannesburg (Solar & Storage Live Africa)", trade: "Exhibition Stand Design & Construction", size: "56m²", services: "Stand Design, Project Management, Installation", duration: "3 days" } },
-  { slug: "bac", name: "BAC", category: "Exhibition Stands", img: gallery("bac")[0]!, gallery: gallery("bac"),
+  { slug: "bac", name: "BAC", category: "Exhibition Stands", img: gallery("bac")[0] ?? real.hall, gallery: gallery("bac"),
     summary: "A clean, functional 56m² exhibition stand presenting BAC's cooling solutions, from stand design through installation.", event: "Frigair Expo, Johannesburg",
     brief: "BAC required a clean and functional stand to showcase their innovative cooling solutions at Frigair Expo.",
     story: ["We delivered a 56m² exhibition stand with full design, management, and installation support."],
