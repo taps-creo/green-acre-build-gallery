@@ -20,6 +20,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [
+      { rel: "preload", as: "image", href: heroMobile, media: "(max-width: 767px)", fetchPriority: "high" },
+      { rel: "preload", as: "image", href: heroDesktop, media: "(min-width: 768px)", fetchPriority: "high" },
+    ],
   }),
   component: Home,
 });
