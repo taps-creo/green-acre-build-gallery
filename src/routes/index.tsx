@@ -66,6 +66,7 @@ function Hero() {
         <img src={mood.hero} alt="White and timber exhibition stand in an empty exhibition hall" className="kenburns h-full w-full object-cover" fetchPriority="high" />
       </motion.div>
       <div className="absolute inset-0 bg-hero-light" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-[58%] bg-hero-base" aria-hidden />
 
       <motion.div style={reduce ? {} : { y: textY, opacity: fade }} className="relative flex flex-1 flex-col">
         <Container className="flex w-full flex-1 flex-col justify-end pb-8 pt-28 md:pb-10 md:pt-36">

@@ -69,6 +69,7 @@
   --gradient-rise: linear-gradient(to top, color-mix(in oklab, var(--primary-deep) 92%, transparent) 0%, color-mix(in oklab, var(--primary-deep) 40%, transparent) 45%, transparent 75%);
   --gradient-hero: linear-gradient(100deg, color-mix(in oklab, var(--primary-deep) 92%, transparent) 0%, color-mix(in oklab, var(--primary-deep) 55%, transparent) 45%, transparent 80%);
   --gradient-hero-light: linear-gradient(100deg, color-mix(in oklab, var(--cream) 76%, transparent) 0%, color-mix(in oklab, var(--cream) 50%, transparent) 42%, color-mix(in oklab, var(--cream) 4%, transparent) 100%);
+  --gradient-hero-base: linear-gradient(to top, color-mix(in oklab, var(--cream) 80%, transparent) 0%, color-mix(in oklab, var(--cream) 52%, transparent) 28%, transparent 62%);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -113,6 +114,7 @@
 @utility bg-rise { background-image: var(--gradient-rise); }
 @utility bg-hero { background-image: var(--gradient-hero); }
 @utility bg-hero-light { background-image: var(--gradient-hero-light); }
+@utility bg-hero-base { background-image: var(--gradient-hero-base); }
 
 @utility grain {
   &::after {
