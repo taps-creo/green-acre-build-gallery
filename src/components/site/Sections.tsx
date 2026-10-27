@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { AnimatePresence, LayoutGroup, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { clientLogos, mood, processSteps, projects, services } from "@/lib/site-data";
@@ -163,75 +163,32 @@ export function ProcessScrolly() {
 }
 
 export function ProjectGrid({ limit }: { limit?: number }) {
-  const [box, setBox] = useState<number | null>(null);
-  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
   const list = projects.slice(0, limit);
-
-  useEffect(() => {
-    if (box === null) return;
-    const on = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setBox(null);
-      if (e.key === "ArrowRight") setBox((b) => b === null ? null : (b + 1) % list.length);
-      if (e.key === "ArrowLeft") setBox((b) => b === null ? null : (b - 1 + list.length) % list.length);
-    };
-    window.addEventListener("keydown", on);
-    return () => window.removeEventListener("keydown", on);
-  }, [box, list.length]);
-
-  // Asymmetric editorial layout: alternate wide + narrow tiles.
-  const spans = ["md:col-span-7", "md:col-span-5 md:mt-32", "md:col-span-5", "md:col-span-7 md:mt-16", "md:col-span-6", "md:col-span-6 md:mt-24"];
-
   return (
-    <>
-      <LayoutGroup>
-        <motion.ul layout className="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-12">
-          <AnimatePresence mode="popLayout">
-            {list.map((p, i) => (
-              <motion.li key={p.slug} layout initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className={spans[i % spans.length]}>
-                <button data-cursor="view" onClick={() => setBox(i)} aria-label={`Open ${p.name} project`} className="group block w-full text-left">
-                  <div className={cn("relative overflow-hidden bg-ink", i % 3 === 1 ? "aspect-[4/5]" : "aspect-[5/4]")}>
-                    {!loaded[p.slug] && <div className="shimmer absolute inset-0" aria-hidden />}
-                    <img src={p.img} alt={`${p.name}, ${p.category} by Green Acre Designs`} loading="lazy" onLoad={() => setLoaded((l) => ({ ...l, [p.slug]: true }))}
-                      className="relative h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]" />
-                    <div className="absolute inset-0 translate-y-full bg-rise transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
-                    <span className="eyebrow absolute bottom-6 left-6 translate-y-4 text-cream opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100">View project</span>
-                  </div>
-                  <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-current/15 pb-5">
-                    <div className="flex items-baseline gap-5">
-                      <span className="eyebrow text-accent-text">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="font-display text-4xl md:text-5xl">{p.name}</span>
-                    </div>
-                    <span className="eyebrow opacity-60">{p.category}</span>
-                  </div>
-                </button>
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
-      </LayoutGroup>
-      <AnimatePresence>
-        {box !== null && list[box] && (
-          <motion.div role="dialog" aria-modal aria-label={list[box].name} className="fixed inset-0 z-[70] flex flex-col bg-primary-deep/97 p-5 text-cream backdrop-blur md:p-10"
-            initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}>
-            <div className="flex items-center justify-between">
-              <div><p className="eyebrow text-accent-text">{list[box].category}</p><p className="mt-1 font-display text-4xl">{list[box].name}</p></div>
-              <button onClick={() => setBox(null)} aria-label="Close" className="flex h-12 w-12 items-center justify-center border border-cream/25 transition-colors hover:bg-cream hover:text-ink"><X /></button>
+    <ul className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 md:gap-y-20">
+      {list.map((project, i) => (
+        <li key={project.slug} className="min-w-0">
+          <Link to="/portfolio/$slug" params={{ slug: project.slug }} aria-label={`View ${project.name} project`} className="group block focus-visible:outline-offset-8">
+            <div className="aspect-[4/3] overflow-hidden bg-secondary">
+              <img src={project.img} alt={`${project.name} exhibition stand`} loading={i < 2 ? "eager" : "lazy"} className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.035]" />
             </div>
-            <div className="relative mt-6 flex flex-1 items-center justify-center overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.img key={list[box].slug} src={list[box].img} alt={list[box].name} className="max-h-full max-w-full object-contain" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} />
-              </AnimatePresence>
+            <div className="mt-6 flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <p className="eyebrow text-accent-text">{project.details.date} · {project.details.size}</p>
+                <h2 className="mt-3 text-4xl leading-tight md:text-5xl">{project.name}</h2>
+              </div>
+              <ArrowUpRight aria-hidden className="mt-2 h-7 w-7 shrink-0 text-accent-text transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
             </div>
-            <div className="mt-6 flex items-center justify-between">
-              <button onClick={() => setBox((box - 1 + list.length) % list.length)} aria-label="Previous" className="flex h-12 w-12 items-center justify-center border border-cream/25 hover:bg-cream hover:text-ink"><ArrowLeft /></button>
-              <span className="eyebrow text-cream/60">{box + 1} / {list.length}</span>
-              <Link to="/portfolio/$slug" params={{ slug: list[box].slug }} className="link-draw eyebrow">Open case study</Link>
-              <button onClick={() => setBox((box + 1) % list.length)} aria-label="Next" className="flex h-12 w-12 items-center justify-center border border-cream/25 hover:bg-cream hover:text-ink"><ArrowRight /></button>
+            <p className="mt-3 text-sm font-medium text-foreground">{project.details.trade}</p>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">{project.summary}</p>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+              <p className="text-xs leading-relaxed text-muted-foreground">{project.event}</p>
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground">View project <ArrowRight aria-hidden className="h-4 w-4" /></span>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

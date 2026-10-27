@@ -38,13 +38,14 @@ function Project() {
         <div className="absolute inset-0 bg-hero-light" />
         <Container className="relative flex h-full flex-col justify-end pb-16 text-foreground">
           <p className="eyebrow text-accent">{project.category}</p>
-          <h1 className="mt-4 text-6xl md:text-9xl"><KineticText text={project.name} /></h1>
+          <h1 className="mt-4 max-w-5xl text-5xl leading-tight sm:text-6xl md:text-8xl"><KineticText text={project.name} /></h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{project.summary}</p>
         </Container>
       </section>
       <Container className="grid gap-10 py-24 md:grid-cols-12">
         <p className="eyebrow text-primary md:col-span-3">Project information</p>
         <div className="md:col-span-8">
-          <Reveal><p className="font-display text-2xl leading-snug tracking-tight md:text-4xl">{project.brief}</p></Reveal>
+          <Reveal><p className="font-display text-2xl leading-snug md:text-4xl">{project.brief}</p></Reveal>
           {project.story.map((s) => <Reveal key={s} delay={0.1}><p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">{s}</p></Reveal>)}
           <dl className="mt-12 grid border-t border-ink/15 sm:grid-cols-2">
             {([
@@ -64,14 +65,14 @@ function Project() {
       </Container>
       <div className="flex snap-x gap-5 overflow-x-auto px-5 pb-24 md:px-10" aria-label="Gallery">
         {project.gallery.map((g, i) => (
-          <img key={i} src={g} alt={`${project.name} gallery image ${i + 1}`} loading="lazy" className="h-[60vh] w-auto shrink-0 snap-center rounded-sm object-cover" />
+          <img key={i} src={g} alt={`${project.name} gallery image ${i + 1}`} loading="lazy" className="h-64 w-auto max-w-[85vw] shrink-0 snap-center rounded-sm object-contain md:h-[60vh]" />
         ))}
       </div>
       <Link to="/portfolio/$slug" params={{ slug: next.slug }} className="group relative block overflow-hidden bg-secondary text-foreground">
         <img src={next.img} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-1000 group-hover:scale-100 group-hover:opacity-30" />
         <Container className="relative flex items-center justify-between py-20">
-          <div><p className="eyebrow text-accent">Next project</p><p className="mt-3 font-display text-5xl md:text-8xl">{next.name}</p></div>
-          <ArrowRight className="h-12 w-12 transition-transform duration-500 group-hover:translate-x-3" />
+          <div className="min-w-0"><p className="eyebrow text-accent-text">Next project</p><p className="mt-3 font-display text-4xl leading-tight md:text-7xl">{next.name}</p></div>
+          <ArrowRight className="ml-5 h-8 w-8 shrink-0 transition-transform duration-500 group-hover:translate-x-3 md:h-12 md:w-12" />
         </Container>
       </Link>
       <CtaBand />
