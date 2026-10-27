@@ -320,8 +320,7 @@ html, body { overflow-x: clip; }
   .home-hero-inner { padding-top: 92px; }
   .home-hero-title { font-size: clamp(36px, 10.5vw, 46px); }
   .home-hero-body { font-size: 15px; }
-  .home-hero-fan { margin-top: 28px; }
-  .hero-fan-slot { margin-inline: -24px; }
+  .home-hero-fan { margin-top: 28px; height: calc(min(170px, 22svh) + 20px); }
   .hero-fan-card { height: min(170px, 22svh); border-radius: 12px; }
   .hero-fan-name { font-size: 15px; }
   .hero-fan-label { padding: 20px 12px 10px; }
