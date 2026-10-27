@@ -42,8 +42,25 @@ function Project() {
         </Container>
       </section>
       <Container className="grid gap-10 py-24 md:grid-cols-12">
-        <p className="eyebrow text-primary md:col-span-3">Project brief</p>
-        <Reveal className="md:col-span-8"><p className="font-display text-2xl leading-snug tracking-tight md:text-4xl">{project.brief}</p></Reveal>
+        <p className="eyebrow text-primary md:col-span-3">Project information</p>
+        <div className="md:col-span-8">
+          <Reveal><p className="font-display text-2xl leading-snug tracking-tight md:text-4xl">{project.brief}</p></Reveal>
+          {project.story.map((s) => <Reveal key={s} delay={0.1}><p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">{s}</p></Reveal>)}
+          <dl className="mt-12 grid border-t border-ink/15 sm:grid-cols-2">
+            {([
+              ["Client", project.details.client], ["Date", project.details.date],
+              ["Location", project.details.location], ["Trade / Category", project.details.trade],
+              ["Stand size", project.details.size], ["Duration", project.details.duration],
+              ["Services delivered", project.details.services],
+              ...(project.details.features ? [["Key features", project.details.features]] : []),
+            ] as [string, string][]).map(([k, v]) => (
+              <div key={k} className="border-b border-ink/15 py-5 sm:pr-8">
+                <dt className="eyebrow text-muted-foreground">{k}</dt>
+                <dd className="mt-2 text-lg">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </Container>
       <div className="flex snap-x gap-5 overflow-x-auto px-5 pb-24 md:px-10" aria-label="Gallery">
         {project.gallery.map((g, i) => (
