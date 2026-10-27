@@ -26,7 +26,7 @@ function Services() {
   }, []);
   return (
     <>
-      <PageHero label="What we do" title="Our Services" image={mood.stage} intro="Seven disciplines under one roof, so the stand, stage or space you approve in 3D is exactly what gets built, installed and handed over." />
+      <PageHero label="What we do" title="Our Services" image={mood.p3} intro="Seven disciplines under one roof, so the stand, stage or space you approve in 3D is exactly what gets built, installed and handed over." />
       <Container className="grid gap-12 py-28 lg:grid-cols-12">
         <nav aria-label="Services" className="hidden lg:col-span-3 lg:block">
           <ul className="sticky top-32 border-l border-ink/15">

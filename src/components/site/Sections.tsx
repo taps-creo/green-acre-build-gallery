@@ -205,7 +205,7 @@ export function ProjectGrid({ limit }: { limit?: number }) {
                   <div className={cn("relative overflow-hidden bg-ink", i % 3 === 1 ? "aspect-[4/5]" : "aspect-[5/4]")}>
                     {!loaded[p.slug] && <div className="shimmer absolute inset-0" aria-hidden />}
                     <img src={p.img} alt={`${p.name}, ${p.category} by Green Acre Designs`} loading="lazy" onLoad={() => setLoaded((l) => ({ ...l, [p.slug]: true }))}
-                      className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]" />
+                      className="relative h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]" />
                     <div className="absolute inset-0 translate-y-full bg-rise transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
                     <span className="eyebrow absolute bottom-6 left-6 translate-y-4 text-cream opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100">View project</span>
                   </div>
