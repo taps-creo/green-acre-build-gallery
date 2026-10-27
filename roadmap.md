@@ -1,4 +1,4 @@
-- [ ] Update LinkedIn placement and styling, remove other social icons.
-- [ ] Remove project category filters and counts.
-- [ ] Replace invented milestones with verified exhibition descriptions and leave Cape Town address blank.
-- [ ] Remove inaccurate in-house production claims and verify affected pages.
+- [x] Update LinkedIn placement and styling, remove other social icons.
+- [x] Remove project category filters and counts.
+- [x] Replace invented milestones with verified exhibition descriptions and leave Cape Town address blank.
+- [x] Remove inaccurate in-house production claims and verify affected pages.
