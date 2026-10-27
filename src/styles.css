@@ -360,7 +360,7 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .twinkle, .shooting-star { animation: none; opacity: 0.8; } .shooting-star { display: none; } }
 
 /* Self-drawing stand sketch in the homepage hero */
-.stand-sketch { position: relative; z-index: 1; width: 100%; height: 100%; display: block; }
+.stand-sketch { position: relative; z-index: 1; width: 100%; height: 100%; display: block; will-change: transform; transform-origin: 50% 60%; }
 .stand-sketch path {
   fill: none;
   stroke: var(--foreground); stroke-width: 9; stroke-opacity: 1;
