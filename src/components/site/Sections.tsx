@@ -3,127 +3,159 @@ import { AnimatePresence, LayoutGroup, motion, useMotionValue, useReducedMotion,
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { clientLogos, processSteps, projects, services, type Category } from "@/lib/site-data";
-import { KineticText, Reveal } from "./motion";
-import { ServiceIcon } from "./ServiceIcon";
+import { clientLogos, mood, processSteps, projects, services, type Category } from "@/lib/site-data";
+import { KineticText, Reveal, RevealImage } from "./motion";
 import { SweepButton } from "./Buttons";
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto max-w-[1600px] px-5 md:px-10", className)}>{children}</div>;
+  return <div className={cn("mx-auto max-w-[1680px] px-5 md:px-10", className)}>{children}</div>;
 }
 
-export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; title: string; intro?: string; image?: string }) {
+export function SectionLabel({ n, children, light }: { n: string; children: ReactNode; light?: boolean }) {
+  return (
+    <div className={cn("flex items-center gap-4", light ? "text-cream/60" : "text-muted-foreground")}>
+      <span className="eyebrow text-accent">{n}</span>
+      <span className={cn("h-px w-10", light ? "bg-cream/25" : "bg-ink/20")} />
+      <span className="eyebrow">{children}</span>
+    </div>
+  );
+}
+
+/** Dark page hero with full-bleed image. */
+export function PageHero({ label, title, intro, image }: { label: string; title: string; intro?: string; image: string }) {
   const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
-  const reduce = useReducedMotion();
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   return (
-    <section ref={ref} className="relative overflow-hidden pb-16 pt-40 md:pb-24 md:pt-52">
-      {image && (
-        <motion.div style={reduce ? undefined : { y }} className="absolute inset-0 -z-10">
-          <img src={image} alt="" className="h-full w-full object-cover opacity-[0.12]" />
-        </motion.div>
-      )}
-      <Container>
-        <p className="eyebrow text-primary">{eyebrow}</p>
-        <h1 className="mt-6 text-6xl font-bold text-foreground md:text-8xl lg:text-[10rem]"><KineticText text={title} /></h1>
-        {intro && <Reveal delay={0.3}><p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">{intro}</p></Reveal>}
+    <section ref={ref} className="grain relative flex min-h-[78svh] items-end overflow-hidden bg-primary-deep text-cream">
+      <motion.div style={reduce ? {} : { y }} className="absolute inset-0">
+        <img src={image} alt="" className="kenburns h-full w-full object-cover" />
+      </motion.div>
+      <div className="absolute inset-0 bg-rise" aria-hidden />
+      <div className="absolute inset-0 bg-hero opacity-70" aria-hidden />
+      <Container className="relative w-full pb-16 pt-40 md:pb-24">
+        <SectionLabel n="GA" light>{label}</SectionLabel>
+        <h1 className="mt-8 text-[4.2rem] sm:text-8xl lg:text-[11rem]"><KineticText text={title} /></h1>
+        {intro && <Reveal delay={0.3}><p className="mt-8 max-w-2xl text-lg leading-relaxed text-cream/75">{intro}</p></Reveal>}
       </Container>
     </section>
   );
 }
 
-function TiltCard({ children, className }: { children: ReactNode; className?: string }) {
+/** Editorial list of services; an image follows the cursor on hover. */
+export function ServicesList() {
+  const [hover, setHover] = useState<number | null>(null);
   const reduce = useReducedMotion();
-  const rx = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
-  const ry = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
+  const x = useSpring(useMotionValue(0), { stiffness: 180, damping: 22 });
+  const y = useSpring(useMotionValue(0), { stiffness: 180, damping: 22 });
+  const ref = useRef<HTMLDivElement>(null);
   return (
-    <motion.div
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      onMouseMove={(e) => {
-        if (reduce) return;
-        const r = e.currentTarget.getBoundingClientRect();
-        ry.set(((e.clientX - r.left) / r.width - 0.5) * 8);
-        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 8);
-      }}
-      onMouseLeave={() => { rx.set(0); ry.set(0); }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export function ServicesGrid() {
-  return (
-    <section className="py-24 md:py-36">
+    <section className="bg-cream py-28 md:py-40">
       <Container>
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="eyebrow text-primary">What We Do</p>
-            <h2 className="mt-4 text-5xl font-bold md:text-7xl">Our Services</h2>
+        <div className="grid gap-10 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <SectionLabel n="03">What We Do</SectionLabel>
+            <h2 className="mt-8 text-6xl md:text-8xl">Our <em className="text-accent">Services</em></h2>
           </div>
-          <SweepButton to="/services" variant="ghost">All services</SweepButton>
+          <p className="text-muted-foreground md:col-span-4 md:col-start-9">Seven disciplines, one in-house team. Design, joinery, print and installation under one roof, so nothing is lost between drawing and build.</p>
         </div>
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          ref={ref}
+          className="relative mt-20 border-t border-ink/15"
+          onMouseMove={(e) => {
+            const r = ref.current?.getBoundingClientRect();
+            if (!r) return;
+            x.set(e.clientX - r.left); y.set(e.clientY - r.top);
+          }}
+          onMouseLeave={() => setHover(null)}
+        >
           {services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 4) * 0.08} blur className={i === 0 ? "lg:col-span-2" : ""}>
-              <TiltCard className="h-full">
-                <Link to="/services" hash={s.slug} className="group relative flex h-full flex-col rounded-sm bg-card p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
-                  <span aria-hidden className="pointer-events-none absolute inset-0 rounded-sm border border-border" />
-                  <span aria-hidden className="pointer-events-none absolute inset-0 rounded-sm border border-accent [clip-path:inset(0_100%_100%_0)] transition-[clip-path] duration-700 group-hover:[clip-path:inset(0_0_0_0)]" />
-                  <div className="transition-transform duration-500 group-hover:scale-105"><ServiceIcon kind={s.icon} /></div>
-                  <h3 className="mt-10 text-2xl font-semibold leading-tight">{s.title}</h3>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                  <span className="mt-8 flex items-center gap-2 font-display text-sm text-primary">
-                    <span className="opacity-0 transition-all duration-500 -translate-x-3 group-hover:translate-x-0 group-hover:opacity-100">Explore</span>
-                    <ArrowRight className="h-4 w-4 -translate-x-16 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100" />
-                  </span>
-                </Link>
-              </TiltCard>
-            </Reveal>
+            <Link key={s.slug} to="/services" hash={s.slug} onMouseEnter={() => setHover(i)}
+              className="group relative grid grid-cols-12 items-center gap-4 border-b border-ink/15 py-8 transition-colors duration-500 md:py-10">
+              <span className="eyebrow col-span-2 text-muted-foreground md:col-span-1">0{i + 1}</span>
+              <h3 className="col-span-10 text-3xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-4 md:col-span-6 md:text-5xl">{s.title}</h3>
+              <p className="col-span-12 hidden text-sm leading-relaxed text-muted-foreground md:col-span-4 md:block">{s.desc}</p>
+              <span className="col-span-1 hidden justify-self-end md:block">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/20 transition-all duration-500 group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent"><ArrowUpRight className="h-4 w-4" /></span>
+              </span>
+              <img src={s.img} alt="" loading="lazy" className="col-span-12 aspect-[16/9] w-full object-cover md:hidden" />
+            </Link>
           ))}
+          {!reduce && (
+            <motion.div aria-hidden style={{ x, y }} className="pointer-events-none absolute left-0 top-0 z-10 hidden md:block">
+              <AnimatePresence>
+                {hover !== null && (
+                  <motion.div key="frame" initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.7 }} transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative -ml-[160px] -mt-[200px] h-[400px] w-[320px] overflow-hidden shadow-lift">
+                    {services.map((s, i) => (
+                      <motion.img key={s.slug} src={s.img} alt="" className="absolute inset-0 h-full w-full object-cover" animate={{ opacity: hover === i ? 1 : 0, scale: hover === i ? 1 : 1.15 }} transition={{ duration: 0.6 }} />
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          )}
         </div>
       </Container>
     </section>
   );
 }
 
-/** Pinned scrollytelling via sticky + scroll progress. */
+/** Pinned process: steps on the left, a large image frame on the right that wipes between steps. */
 export function ProcessScrolly() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [active, setActive] = useState(0);
   const line = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  useEffect(() => scrollYProgress.on("change", (v) => setActive(Math.min(processSteps.length - 1, Math.floor(v * processSteps.length)))), [scrollYProgress]);
+  useEffect(() => scrollYProgress.on("change", (v) => setActive(Math.min(processSteps.length - 1, Math.max(0, Math.floor(v * processSteps.length))))), [scrollYProgress]);
 
   return (
-    <section ref={ref} className="relative bg-ink text-cream" style={{ height: reduce ? "auto" : `${processSteps.length * 80 + 40}vh` }}>
-      <div className={cn("flex min-h-screen flex-col overflow-hidden", !reduce && "sticky top-0 h-screen")}>
-        {processSteps.map((s, i) => (
-          <motion.img key={s.n} src={s.img} alt="" loading="lazy" aria-hidden
-            className="absolute inset-0 h-full w-full object-cover"
-            animate={{ opacity: i === active ? 0.35 : 0, scale: i === active ? 1 : 1.12 }} transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }} />
-        ))}
-        <div className="absolute inset-0 bg-rise" aria-hidden />
-        <Container className="relative flex flex-1 flex-col justify-center py-24">
-          <p className="eyebrow text-accent">Process</p>
-          <h2 className="mt-4 max-w-4xl text-5xl font-bold md:text-7xl">From Concept to Completion</h2>
-          <p className="mt-6 max-w-lg text-lg opacity-75">Every standout project follows a process that guarantees results.</p>
-          <div className="relative mt-16">
-            <div className="absolute left-0 right-0 top-3 hidden h-px bg-cream/20 md:block" />
-            <motion.div className="absolute left-0 right-0 top-3 hidden h-px origin-left bg-accent md:block" style={{ scaleX: reduce ? 1 : line }} />
-            <ol className="grid gap-8 md:grid-cols-5">
+    <section ref={ref} className="relative bg-primary-deep text-cream" style={{ height: reduce ? "auto" : `${processSteps.length * 70 + 60}vh` }}>
+      <div className={cn("grain flex min-h-screen items-center overflow-hidden", !reduce && "sticky top-0 h-screen")}>
+        <Container className="grid w-full gap-10 py-24 lg:grid-cols-12 lg:gap-16">
+          <div className="flex flex-col lg:col-span-6">
+            <SectionLabel n="04" light>Process</SectionLabel>
+            <h2 className="mt-8 text-5xl md:text-7xl xl:text-8xl">From Concept <br />to <em className="text-accent">Completion</em></h2>
+            <p className="mt-6 max-w-md text-cream/65">Every standout project follows a process that guarantees results.</p>
+            <div className="relative mt-12 flex gap-8">
+              <div className="relative w-px shrink-0 bg-cream/15">
+                <motion.div className="absolute inset-x-0 top-0 h-full origin-top bg-accent" style={{ scaleY: reduce ? 1 : line }} />
+              </div>
+              <ol className="flex-1 space-y-1">
+                {processSteps.map((s, i) => {
+                  const on = reduce || i === active;
+                  return (
+                    <li key={s.n} className={cn("grid grid-cols-[3rem_1fr] items-baseline py-3 transition-all duration-700", on ? "opacity-100" : "opacity-30")}>
+                      <span className="eyebrow text-accent">{s.n}</span>
+                      <div>
+                        <h3 className="text-3xl md:text-4xl">{s.title}</h3>
+                        <motion.p initial={false} animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }} className="overflow-hidden text-sm text-cream/65">
+                          <span className="block pt-2">{s.desc}</span>
+                        </motion.p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </div>
+          <div className="relative hidden lg:col-span-6 lg:block">
+            <div className="relative ml-auto aspect-[4/5] max-h-[78vh] overflow-hidden">
               {processSteps.map((s, i) => (
-                <li key={s.n} className={cn("relative transition-opacity duration-700", reduce || i <= active ? "opacity-100" : "opacity-35")}>
-                  <span className={cn("block h-6 w-6 rounded-full border-2 transition-colors duration-500", reduce || i <= active ? "border-accent bg-accent" : "border-cream/40 bg-ink")} />
-                  <p className="mt-6 font-display text-sm text-accent">{s.n}</p>
-                  <h3 className="mt-2 text-2xl font-semibold">{s.title}</h3>
-                  <p className="mt-3 text-sm opacity-75">{s.desc}</p>
-                </li>
+                <motion.img key={s.n} src={s.img} alt={`${s.title}: ${s.desc}`} loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
+                  initial={false}
+                  animate={{ clipPath: i <= active ? "inset(0% 0 0 0)" : "inset(100% 0 0 0)", scale: i === active ? 1 : 1.15 }}
+                  style={{ zIndex: i }}
+                  transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }} />
               ))}
-            </ol>
+              <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between bg-rise p-6">
+                <span className="font-display text-8xl leading-none text-cream">{processSteps[active].n}</span>
+                <span className="eyebrow text-cream/70">{processSteps[active].title}</span>
+              </div>
+            </div>
           </div>
         </Container>
       </div>
@@ -150,47 +182,54 @@ export function ProjectGrid({ limit }: { limit?: number }) {
     return () => window.removeEventListener("keydown", on);
   }, [box, list.length]);
 
+  // Asymmetric editorial layout: alternate wide + narrow tiles.
+  const spans = ["md:col-span-7", "md:col-span-5 md:mt-32", "md:col-span-5", "md:col-span-7 md:-mt-24", "md:col-span-6", "md:col-span-6 md:mt-24"];
+
   return (
     <>
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+      <div className="flex flex-wrap gap-x-8 gap-y-3" role="tablist" aria-label="Filter projects">
         {filters.map((f) => (
           <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
-            className={cn("relative rounded-full px-5 py-2.5 font-display text-sm transition-colors", filter === f ? "text-primary-foreground" : "text-foreground hover:bg-secondary")}>
-            {filter === f && <motion.span layoutId="pill" className="absolute inset-0 -z-0 rounded-full bg-primary" transition={{ type: "spring", stiffness: 400, damping: 35 }} />}
-            <span className="relative">{f}</span>
+            className={cn("eyebrow relative pb-2 transition-colors", filter === f ? "text-current" : "opacity-50 hover:opacity-100")}>
+            {f} <sup className="ml-0.5 text-accent">{f === "All" ? projects.length : projects.filter((p) => p.category === f).length}</sup>
+            {filter === f && <motion.span layoutId="pill" className="absolute inset-x-0 bottom-0 h-px bg-accent" />}
           </button>
         ))}
       </div>
       <LayoutGroup>
-        <motion.ul layout className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
+        <motion.ul layout className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-12">
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => (
-              <motion.li key={p.slug} layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.5 }} className="mb-5 break-inside-avoid">
-                <button data-cursor="view" onClick={() => setBox(i)} aria-label={`Open ${p.name} project`} className={cn("group relative block w-full overflow-hidden rounded-sm", p.tall ? "aspect-[3/4]" : "aspect-[4/3]")}>
-                  {!loaded[p.slug] && <div className="shimmer absolute inset-0" aria-hidden />}
-                  <img src={p.img} alt={`${p.name} — ${p.category} by Green Acre Designs`} loading="lazy" onLoad={() => setLoaded((l) => ({ ...l, [p.slug]: true }))} className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" />
-                  <div className="absolute inset-0 translate-y-1/3 bg-rise opacity-60 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100" />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-left text-cream">
-                    <div className="translate-y-3 transition-transform duration-500 group-hover:translate-y-0">
-                      <p className="eyebrow text-accent">{p.category}</p>
-                      <p className="mt-2 font-display text-3xl font-semibold tracking-tight">{p.name}</p>
+              <motion.li key={p.slug} layout initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className={spans[i % spans.length]}>
+                <button data-cursor="view" onClick={() => setBox(i)} aria-label={`Open ${p.name} project`} className="group block w-full text-left">
+                  <div className={cn("relative overflow-hidden bg-ink", i % 3 === 1 ? "aspect-[4/5]" : "aspect-[5/4]")}>
+                    {!loaded[p.slug] && <div className="shimmer absolute inset-0" aria-hidden />}
+                    <img src={p.img} alt={`${p.name}, ${p.category} by Green Acre Designs`} loading="lazy" onLoad={() => setLoaded((l) => ({ ...l, [p.slug]: true }))}
+                      className="relative h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]" />
+                    <div className="absolute inset-0 translate-y-full bg-rise transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
+                    <span className="eyebrow absolute bottom-6 left-6 translate-y-4 text-cream opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100">View project</span>
+                  </div>
+                  <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-current/15 pb-5">
+                    <div className="flex items-baseline gap-5">
+                      <span className="eyebrow text-accent">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-display text-4xl md:text-5xl">{p.name}</span>
                     </div>
-                    <ArrowUpRight className="h-6 w-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                    <span className="eyebrow opacity-60">{p.category}</span>
                   </div>
                 </button>
               </motion.li>
             ))}
           </AnimatePresence>
         </motion.ul>
-        {list.length === 0 && <p className="text-muted-foreground">Corporate projects coming soon.</p>}
+        {list.length === 0 && <p className="mt-10 opacity-60">Corporate projects coming soon.</p>}
       </LayoutGroup>
       <AnimatePresence>
         {box !== null && list[box] && (
-          <motion.div role="dialog" aria-modal aria-label={list[box].name} className="fixed inset-0 z-[70] flex flex-col bg-ink/95 p-5 text-cream backdrop-blur md:p-10"
-            initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.div role="dialog" aria-modal aria-label={list[box].name} className="fixed inset-0 z-[70] flex flex-col bg-primary-deep/97 p-5 text-cream backdrop-blur md:p-10"
+            initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}>
             <div className="flex items-center justify-between">
-              <div><p className="eyebrow text-accent">{list[box].category}</p><p className="font-display text-3xl font-semibold">{list[box].name}</p></div>
-              <button onClick={() => setBox(null)} aria-label="Close" className="flex h-12 w-12 items-center justify-center rounded-full border border-cream/30 hover:bg-cream hover:text-ink"><X /></button>
+              <div><p className="eyebrow text-accent">{list[box].category}</p><p className="mt-1 font-display text-4xl">{list[box].name}</p></div>
+              <button onClick={() => setBox(null)} aria-label="Close" className="flex h-12 w-12 items-center justify-center border border-cream/25 transition-colors hover:bg-cream hover:text-ink"><X /></button>
             </div>
             <div className="relative mt-6 flex flex-1 items-center justify-center overflow-hidden">
               <AnimatePresence mode="wait">
@@ -198,9 +237,10 @@ export function ProjectGrid({ limit }: { limit?: number }) {
               </AnimatePresence>
             </div>
             <div className="mt-6 flex items-center justify-between">
-              <button onClick={() => setBox((box - 1 + list.length) % list.length)} aria-label="Previous" className="flex h-12 w-12 items-center justify-center rounded-full border border-cream/30 hover:bg-cream hover:text-ink"><ArrowLeft /></button>
-              <Link to="/portfolio/$slug" params={{ slug: list[box].slug }} className="link-draw font-display text-sm">View project</Link>
-              <button onClick={() => setBox((box + 1) % list.length)} aria-label="Next" className="flex h-12 w-12 items-center justify-center rounded-full border border-cream/30 hover:bg-cream hover:text-ink"><ArrowRight /></button>
+              <button onClick={() => setBox((box - 1 + list.length) % list.length)} aria-label="Previous" className="flex h-12 w-12 items-center justify-center border border-cream/25 hover:bg-cream hover:text-ink"><ArrowLeft /></button>
+              <span className="eyebrow text-cream/60">{box + 1} / {list.length}</span>
+              <Link to="/portfolio/$slug" params={{ slug: list[box].slug }} className="link-draw eyebrow">Open case study</Link>
+              <button onClick={() => setBox((box + 1) % list.length)} aria-label="Next" className="flex h-12 w-12 items-center justify-center border border-cream/25 hover:bg-cream hover:text-ink"><ArrowRight /></button>
             </div>
           </motion.div>
         )}
@@ -212,15 +252,16 @@ export function ProjectGrid({ limit }: { limit?: number }) {
 export function ClientMarquee() {
   const row = [...clientLogos, ...clientLogos];
   return (
-    <section className="overflow-hidden border-y py-24">
-      <Container>
-        <Reveal><p className="max-w-4xl font-display text-2xl leading-snug tracking-tight md:text-4xl">We genuinely believe that a seamless execution, process and excellent service delivery is the ultimate empowering tool when it comes to the commercial success of a construction project.</p></Reveal>
+    <section className="overflow-hidden bg-cream py-28 md:py-36">
+      <Container className="grid gap-10 md:grid-cols-12">
+        <div className="md:col-span-3"><SectionLabel n="07">Clients</SectionLabel></div>
+        <Reveal className="md:col-span-9"><p className="font-display text-3xl leading-[1.1] md:text-5xl">We genuinely believe that a seamless execution, process and excellent service delivery is the ultimate <em className="text-accent">empowering tool</em> when it comes to the commercial success of a construction project.</p></Reveal>
       </Container>
-      <div className="relative mt-16 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
-        <ul className="marquee flex w-max gap-6 hover:[animation-play-state:paused]">
+      <div className="relative mt-20 border-y border-ink/10 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+        <ul className="marquee flex w-max hover:[animation-play-state:paused]">
           {row.map((l, i) => (
-            <li key={i} className="flex h-24 w-52 shrink-0 items-center justify-center rounded-sm bg-card px-6 grayscale transition duration-500 hover:grayscale-0" aria-hidden={i >= clientLogos.length}>
-              <img src={l.src} alt={l.name} loading="lazy" className="max-h-14 w-auto object-contain opacity-70 transition-opacity hover:opacity-100" />
+            <li key={i} className="flex h-32 w-64 shrink-0 items-center justify-center border-r border-ink/10 px-10 grayscale transition duration-500 hover:grayscale-0" aria-hidden={i >= clientLogos.length}>
+              <img src={l.src} alt={l.name} loading="lazy" className="max-h-12 w-auto object-contain opacity-60 mix-blend-multiply transition-opacity hover:opacity-100" />
             </li>
           ))}
         </ul>
@@ -229,33 +270,18 @@ export function ClientMarquee() {
   );
 }
 
-function AssemblingStand() {
-  const reduce = useReducedMotion();
-  const pieces = [
-    { x: 10, y: 70, w: 100, h: 8 }, { x: 14, y: 20, w: 6, h: 50 }, { x: 100, y: 20, w: 6, h: 50 },
-    { x: 10, y: 12, w: 100, h: 10 }, { x: 30, y: 34, w: 40, h: 28 }, { x: 78, y: 48, w: 18, h: 22 },
-  ];
-  return (
-    <svg viewBox="0 0 120 84" className="w-full max-w-sm" aria-hidden>
-      {pieces.map((p, i) => (
-        <motion.rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx="1"
-          className={i === 3 ? "fill-accent" : i === 4 ? "fill-cream/20 stroke-cream" : "fill-cream"} strokeWidth="0.5"
-          initial={reduce ? false : { opacity: 0, y: -30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }}
-          transition={{ delay: i * 0.25, duration: 0.6, ease: [0.16, 1, 0.3, 1], repeat: reduce ? 0 : Infinity, repeatDelay: 3, repeatType: "reverse" }} />
-      ))}
-    </svg>
-  );
-}
-
 export function CtaBand() {
   return (
-    <section className="bg-primary text-primary-foreground">
-      <Container className="grid items-center gap-12 py-24 md:grid-cols-2 md:py-32">
-        <div>
-          <h2 className="text-5xl font-bold md:text-7xl">Let's build something <span className="text-accent">unforgettable.</span></h2>
-          <div className="mt-10"><SweepButton to="/contact" variant="gold" magnetic>Request a Quote</SweepButton></div>
+    <section className="grain relative overflow-hidden bg-primary-deep text-cream">
+      <RevealImage src={mood.p5} alt="" className="absolute inset-0 opacity-45" />
+      <div className="absolute inset-0 bg-hero" aria-hidden />
+      <Container className="relative py-32 md:py-48">
+        <SectionLabel n="08" light>Start a project</SectionLabel>
+        <h2 className="mt-8 max-w-5xl text-6xl md:text-8xl xl:text-9xl">Let's build something <em className="text-accent">unforgettable.</em></h2>
+        <div className="mt-12 flex flex-wrap gap-3">
+          <SweepButton to="/contact" variant="gold" magnetic>Request a Quote</SweepButton>
+          <SweepButton to="/portfolio" variant="outline-light">See Our Work</SweepButton>
         </div>
-        <div className="flex justify-center md:justify-end"><AssemblingStand /></div>
       </Container>
     </section>
   );

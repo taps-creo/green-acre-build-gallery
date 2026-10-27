@@ -10,5 +10,6 @@
 <!-- LOVABLE:END -->
 
 - Site content (services, projects, contact, image URLs) lives in src/lib/site-data.ts; pages read from it so copy changes happen in one place.
-- Real client photography is stored as lovable-assets pointers in src/assets/real/; generated mood images only fill gaps where no real photo exists.
+- Real client photography lives as lovable-assets pointers in src/assets/real/ and is referenced only by project data; all other sections use generated images in src/assets/ so the two never mix.
 - Motion respects prefers-reduced-motion and reveals render visible before hydration (see src/components/site/motion.tsx).
+- Every page opens on a dark full-bleed hero (PageHero or the home hero) because the header renders light until scrolled.

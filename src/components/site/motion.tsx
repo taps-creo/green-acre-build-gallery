@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Scroll reveal. Content stays visible before hydration / without JS. */
-export function Reveal({ children, className, delay = 0, blur = false, y = 32 }: { children: ReactNode; className?: string; delay?: number; blur?: boolean; y?: number }) {
+export function Reveal({ children, className, delay = 0, blur = false, y = 32, immediate = false }: { children: ReactNode; className?: string; delay?: number; blur?: boolean; y?: number; immediate?: boolean }) {
   const hydrated = useHydrated();
   const reduce = useReducedMotion();
   if (!hydrated || reduce) return <div className={className}>{children}</div>;
@@ -14,7 +14,7 @@ export function Reveal({ children, className, delay = 0, blur = false, y = 32 }:
     <motion.div
       className={className}
       initial={{ opacity: 0, y, filter: blur ? "blur(10px)" : "blur(0px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      {...(immediate ? { animate: { opacity: 1, y: 0, filter: "blur(0px)" } } : { whileInView: { opacity: 1, y: 0, filter: "blur(0px)" } })}
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ duration: 0.9, delay, ease: EASE }}
     >
@@ -82,7 +82,7 @@ export function ParallaxImage({ src, alt, className, speed = 0.8, eager = false 
         src={src}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
-        style={reduce ? undefined : { y, scale: 1 + range / 100 }}
+        style={reduce ? {} : { y, scale: 1 + range / 100 }}
         className="absolute inset-0 h-full w-full object-cover"
       />
     </div>
@@ -115,4 +115,28 @@ export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; s
 
 export function SkeletonBlock({ className }: { className?: string }) {
   return <div className={cn("shimmer rounded-sm", className)} aria-hidden />;
+}
+
+/** Image that wipes up into view (clip-path) with a gentle scale settle and parallax. */
+export function RevealImage({ src, alt, className, caption, eager = false }: { src: string; alt: string; className?: string; caption?: string; eager?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const hydrated = useHydrated();
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const animated = hydrated && !reduce;
+  return (
+    <figure ref={ref} className={cn("relative overflow-hidden", className)}>
+      <motion.div
+        className="absolute inset-0"
+        initial={animated ? { clipPath: "inset(100% 0 0 0)" } : false}
+        whileInView={{ clipPath: "inset(0% 0 0 0)" }}
+        viewport={{ once: true, margin: "-10% 0px" }}
+        transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
+      >
+        <motion.img src={src} alt={alt} loading={eager ? "eager" : "lazy"} style={animated ? { y, scale: 1.14 } : {}} className="h-full w-full object-cover" />
+      </motion.div>
+      {caption && <figcaption className="eyebrow absolute bottom-4 left-4 bg-cream/90 px-3 py-1.5 text-ink">{caption}</figcaption>}
+    </figure>
+  );
 }

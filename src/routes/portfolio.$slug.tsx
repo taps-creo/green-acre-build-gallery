@@ -13,9 +13,9 @@ export const Route = createFileRoute("/portfolio/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.project.name} — Green Acre Designs` },
+          { title: `${loaderData.project.name} | Green Acre Designs` },
           { name: "description", content: loaderData.project.brief.slice(0, 155) },
-          { property: "og:title", content: `${loaderData.project.name} — Green Acre Designs` },
+          { property: "og:title", content: `${loaderData.project.name} | Green Acre Designs` },
           { property: "og:description", content: loaderData.project.brief.slice(0, 155) },
         ]
       : [{ title: "Project unavailable" }, { name: "robots", content: "noindex" }],
@@ -32,7 +32,7 @@ function Project() {
         <div className="absolute inset-0 bg-rise" />
         <Container className="relative flex h-full flex-col justify-end pb-16 text-cream">
           <p className="eyebrow text-accent">{project.category}</p>
-          <h1 className="mt-4 text-6xl font-bold md:text-9xl"><KineticText text={project.name} /></h1>
+          <h1 className="mt-4 text-6xl md:text-9xl"><KineticText text={project.name} /></h1>
         </Container>
       </section>
       <Container className="grid gap-10 py-24 md:grid-cols-12">
@@ -47,7 +47,7 @@ function Project() {
       <Link to="/portfolio/$slug" params={{ slug: next.slug }} className="group relative block overflow-hidden bg-primary text-primary-foreground">
         <img src={next.img} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-1000 group-hover:scale-100 group-hover:opacity-30" />
         <Container className="relative flex items-center justify-between py-20">
-          <div><p className="eyebrow text-accent">Next project</p><p className="mt-3 font-display text-5xl font-bold md:text-8xl">{next.name}</p></div>
+          <div><p className="eyebrow text-accent">Next project</p><p className="mt-3 font-display text-5xl md:text-8xl">{next.name}</p></div>
           <ArrowRight className="h-12 w-12 transition-transform duration-500 group-hover:translate-x-3" />
         </Container>
       </Link>
