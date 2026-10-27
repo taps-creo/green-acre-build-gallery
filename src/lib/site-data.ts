@@ -89,6 +89,7 @@ export const exhibitions = [
   { name: "Africa's Travel Indaba", description: "African tourism experiences showcased to local and international travel buyers.", url: "https://indaba-southafrica.co.za/" },
   { name: "Africa Energy Indaba", description: "A meeting point for Africa's energy sector, exploring opportunities and solutions.", url: "https://africaenergyindaba.com/" },
   { name: "World Health Expo Johannesburg", description: "Healthcare and laboratory suppliers connecting with buyers and decision-makers.", url: "https://www.africahealthexhibition.com/en.html" },
+  { name: "SARA Rail Conference & Exhibition", description: "Southern Africa's railway industry event, hosted by rail operators at the Sandton Convention Centre.", url: "https://www.sararailconference.com/" },
   { name: "Anuga Select South Africa", description: "Food and beverage products, innovations and sourcing across the value chain.", url: "https://www.anuga-southafrica.com/" },
 ];
 
