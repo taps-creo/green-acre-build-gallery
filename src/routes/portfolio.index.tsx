@@ -5,9 +5,9 @@ export const Route = createFileRoute("/portfolio/")({
   head: () => ({
     meta: [
       { title: "Projects | Green Acre Designs" },
-      { name: "description", content: "Explore Green Acre Designs exhibition stands for Gibela, NGRT, Segen Solar, BAC, Artmar and Prinpak / Harvest Bags, with project details and galleries." },
+      { name: "description", content: "Explore Green Acre Designs exhibition stands for Gibela | NGRT | Segen Solar | BAC | Artmar and Prinpak / Harvest Bags with project details and galleries." },
       { property: "og:title", content: "Projects | Green Acre Designs" },
-      { property: "og:description", content: "Real exhibition builds, from rail and solar energy to cooling, interiors and packaging. Explore each stand and its project details." },
+      { property: "og:description", content: "Real exhibition builds from rail and solar energy to cooling | interiors and packaging. Explore each stand and its project details." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

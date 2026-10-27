@@ -9,10 +9,10 @@ import showreel from "@/assets/green-acre.mp4.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Green Acre Designs | Exhibition Stands, Stages & Retail Spaces" },
-      { name: "description", content: "Immersive exhibition stands, corporate stages and retail spaces designed and built by Green Acre Designs in Johannesburg and Cape Town since 2012." },
+      { title: "Green Acre Designs | Exhibition Stands | Stages & Retail Spaces" },
+      { name: "description", content: "Immersive exhibition stands | corporate stages and retail spaces designed and built by Green Acre Designs in Johannesburg and Cape Town since 2012." },
       { property: "og:title", content: "Green Acre Designs | We Build Experiences" },
-      { property: "og:description", content: "Exhibition stands, conference stages and retail spaces. Johannesburg and Cape Town." },
+      { property: "og:description", content: "Exhibition stands | conference stages and retail spaces. Johannesburg and Cape Town." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -55,8 +55,8 @@ function Showreel() {
 const why = [
   { t: "13+ Years of Experience", d: "Hundreds of projects delivered nationwide." },
   { t: "Nationwide Teams", d: "Offices in Johannesburg & Cape Town." },
-  { t: "Full Service", d: "Design, construction, logistics, installation." },
-  { t: "Sustainability Focus", d: "Smart, responsible material sourcing." },
+  { t: "Full Service", d: "Design | construction | logistics | installation." },
+  { t: "Sustainability Focus", d: "Smart and responsible material sourcing." },
   { t: "On-Time Guarantee", d: "Every project delivered on schedule." },
 ];
 

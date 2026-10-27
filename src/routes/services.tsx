@@ -10,9 +10,9 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: "Services | Green Acre Designs" },
-      { name: "description", content: "Exhibition stands, conference stages, mall activations, shopfitting, kitchens, 3D design, CNC routing, printing and project management." },
+      { name: "description", content: "Exhibition stands | conference stages | mall activations | shopfitting | kitchens | 3D design | CNC routing | printing and project management." },
       { property: "og:title", content: "Services | Green Acre Designs" },
-      { property: "og:description", content: "Design, fabrication, print and project coordination, from concept to on-site installation." },
+      { property: "og:description", content: "Design | fabrication | print and project coordination from concept to on-site installation." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -29,7 +29,7 @@ function Services() {
   }, []);
   return (
     <>
-      <PageHero label="What we do" title="Our Services" image={servicesHero} intro="Design, fabrication, print and installation, coordinated around your stand, stage or space from the first concept to handover." />
+      <PageHero label="What we do" title="Our Services" image={servicesHero} intro="Design | fabrication | print and installation coordinated around your stand | stage or space from the first concept to handover." />
       <Container className="grid gap-12 py-28 lg:grid-cols-12">
         <nav aria-label="Services" className="hidden lg:col-span-3 lg:block">
           <ul className="sticky top-32 border-l border-ink/15">
