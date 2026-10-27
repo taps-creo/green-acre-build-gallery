@@ -2,3 +2,6 @@
 - [x] Remove project category filters and counts.
 - [x] Replace invented milestones with verified exhibition descriptions and leave Cape Town address blank.
 - [x] Remove inaccurate in-house production claims and verify affected pages.
+- [ ] Lighten pages and reduce green surfaces.
+- [ ] Replace people-heavy generated imagery with people-free views.
+- [ ] Display client logos in their original colors and verify pages.
