@@ -4,7 +4,6 @@ import { Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
 import { ClientMarquee, Container, CtaBand, ProcessScrolly, SectionLabel, ServicesList } from "@/components/site/Sections";
 import { HomeHero } from "@/components/site/HomeHero";
-import { homeHero } from "@/lib/site-data";
 import showreel from "@/assets/green-acre.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -17,12 +16,23 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [
-      { rel: "preload", as: "image", href: homeHero.image, fetchPriority: "high" },
-    ],
   }),
   component: Home,
 });
+
+function GoldRule() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.add("is-drawn"); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className="gold-rule" aria-hidden="true" />;
+}
 
 function Showreel() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -57,6 +67,7 @@ function Home() {
 
       {/* ABOUT */}
       <section id="home-about" className="scroll-mt-24 bg-cream pt-28 pb-12 md:pt-40 md:pb-16">
+        <Container className="mb-16 md:mb-20"><GoldRule /></Container>
         <Container className="grid gap-16 md:grid-cols-12">
           <div className="md:col-span-5">
             <SectionLabel n="02">About</SectionLabel>
