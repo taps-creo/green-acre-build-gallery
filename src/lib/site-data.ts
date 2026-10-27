@@ -21,7 +21,7 @@ import lStT from "@/assets/clients/stralt-tech.png.asset.json";
 import lStI from "@/assets/clients/stralt-ind.png.asset.json";
 import lTrade from "@/assets/clients/tradestream.png.asset.json";
 import lVog from "@/assets/clients/vogelsang.svg.asset.json";
-import lDb from "@/assets/clients/db.svg.asset.json";
+import lDb from "@/assets/real/logo-db.svg.asset.json";
 import lAff from "@/assets/clients/affluence.png.asset.json";
 import stage from "@/assets/stage.jpg";
 import retail from "@/assets/retail.jpg";
