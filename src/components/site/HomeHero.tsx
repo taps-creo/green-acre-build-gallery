@@ -43,6 +43,7 @@ function FanCard({ card, index, reduce }: { card: (typeof fan)[number]; index: n
           loading="lazy"
           decoding="async"
           onLoad={() => setLoaded(true)}
+          ref={(img) => { if (img?.complete && img.naturalWidth > 0) setLoaded(true); }}
           className={loaded ? "is-loaded" : ""}
         />
         <span className="hero-fan-label">
