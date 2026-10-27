@@ -93,9 +93,9 @@ export function BackToTop() {
 }
 
 /** Route transition: green panel wipe + content rise. */
-export function PageTransition({ children, k }: { children: React.ReactNode; k: string }) {
+export function PageTransition({ children, k, skip }: { children: React.ReactNode; k: string; skip?: boolean }) {
   const reduce = useReducedMotion();
-  if (reduce) return <>{children}</>;
+  if (reduce || skip) return <div key={k}>{children}</div>;
   return (
     <div key={k}>
       <motion.div aria-hidden className="pointer-events-none fixed inset-0 z-[80] origin-right bg-primary" initial={{ scaleX: 1 }} animate={{ scaleX: 0 }} transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }} />
