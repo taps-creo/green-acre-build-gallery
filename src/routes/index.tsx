@@ -73,12 +73,12 @@ function Hero() {
           <SectionLabel n="EST.">Since 2012</SectionLabel>
           <h1 className="mt-6 text-[2.75rem] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[9.5rem]">
             <span className="block">
-              <span className="relative inline-block"><Star className="-top-[0.35em] left-[1.05em]" d={1.2} /><Star className="-top-[0.12em] left-[1.75em]" d={2.6} small /><Shoot className="-top-[0.3em] left-[0.6em]" d={2.2} /></span>
+              <span className="relative inline-block"><Star className="-top-[0.85em] left-[1.1em]" d={1.2} /><Star className="-top-[0.6em] left-[1.9em]" d={2.6} small /><Shoot className="-top-[0.75em] left-[0.5em]" d={2.2} /></span>
               <KineticText text="We Don't Just Build" />{" "}
               <span className="relative inline-block"><KineticText text="Stands." delay={0.48} /><Star className="top-[0.05em] -right-[0.45em]" d={1.8} /><Shoot className="top-[0.1em] -right-[0.9em]" d={4.4} /></span>
             </span>
             <span className="block italic text-accent-text">
-              <KineticText text="We Build" delay={0.6} />{" "}<span className="relative inline-block"><KineticText text="Experiences." delay={0.81} /><Star className="-top-[0.3em] right-[0.4em]" d={3.2} /><Star className="bottom-[0.05em] -right-[0.35em]" d={0.6} small /><Shoot className="-top-[0.2em] right-[1.2em]" d={6.6} /></span></span>
+              <KineticText text="We Build" delay={0.6} />{" "}<span className="relative inline-block"><KineticText text="Experiences." delay={0.81} /><Star className="-top-[0.15em] right-[0.6em]" d={3.2} /><Star className="bottom-[0.05em] -right-[0.35em]" d={0.6} small /><Shoot className="-top-[0.2em] right-[1.2em]" d={6.6} /></span></span>
           </h1>
           <div className="mt-8 grid gap-6 border-t border-ink/15 pt-6 md:mt-12 md:gap-8 md:pt-8 md:grid-cols-12 md:items-end">
             <Reveal immediate delay={1} className="md:col-span-5">
