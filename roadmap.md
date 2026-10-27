@@ -10,3 +10,6 @@
 - [x] Full project details and galleries on each project page.
 - [x] Remove home About photo pair section.
 - [x] Tighten spacing on screenshot area and place uploaded video there.
+- [ ] Make client logo backgrounds transparent and add Luck Meier after DB.
+- [ ] Remove homepage portfolio and refresh Projects with clear project wording.
+- [ ] Slightly brighten the showreel and verify desktop and mobile.
