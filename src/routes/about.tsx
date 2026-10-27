@@ -8,10 +8,10 @@ import { Container, CtaBand, PageHero } from "@/components/site/Sections";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us, Green Acre Designs" },
-      { name: "description", content: "Green Acre Designs creates exhibition stands, stages and interiors, with exhibition support across South Africa." },
+      { title: "About Us | Green Acre Designs" },
+      { name: "description", content: "Green Acre Designs creates exhibition stands | stages and interiors with exhibition support across South Africa." },
       { property: "og:title", content: "About Green Acre Designs" },
-      { property: "og:description", content: "Exhibition stand design and delivery across South Africa, from mining and energy to travel and healthcare." },
+      { property: "og:description", content: "Exhibition stand design and delivery across South Africa from mining and energy to travel and healthcare." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,9 +20,9 @@ export const Route = createFileRoute("/about")({
 });
 
 const values = [
-  { I: Leaf, t: "Sustainability", d: "Responsible material sourcing, reusable systems and builds designed to live more than one show." },
-  { I: Handshake, t: "Collaboration", d: "We work as an extension of your team, open, responsive and invested in your result." },
-  { I: Ruler, t: "Craft", d: "Furniture-grade finishes, precise engineering and an obsession with the details visitors touch." },
+  { I: Leaf, t: "Sustainability", d: "Responsible material sourcing | reusable systems and builds designed to live more than one show." },
+  { I: Handshake, t: "Collaboration", d: "We work as an extension of your team. Open | responsive and invested in your result." },
+  { I: Ruler, t: "Craft", d: "Furniture-grade finishes | precise engineering and an obsession with the details visitors touch." },
 ];
 
 function ExhibitionCoverage() {
@@ -41,8 +41,8 @@ function About() {
   return (
     <>
       <PageHero label="Green Acre Designs" title="About Us" image={aboutHero}
-        intro="We bring brands into real spaces, creating exhibition stands, stages and interiors that invite people to connect. From the first idea to installation, we coordinate each project around your brand, audience and event." />
-      <section className="py-24"><Container><p className="eyebrow text-primary">Exhibitions we cover</p><h2 className="mt-4 text-5xl md:text-7xl">Across South Africa.</h2><p className="mt-8 max-w-2xl text-lg text-muted-foreground">From mining and energy to tourism, healthcare, food and rail, we cover exhibitions across South Africa. Wherever you exhibit, we help turn your brand's story into a space people remember.</p><ExhibitionCoverage /></Container></section>
+        intro="We bring brands into real spaces | creating exhibition stands | stages and interiors that invite people to connect. From the first idea to installation we coordinate each project around your brand | audience and event." />
+      <section className="py-24"><Container><p className="eyebrow text-primary">Exhibitions we cover</p><h2 className="mt-4 text-5xl md:text-7xl">Across South Africa.</h2><p className="mt-8 max-w-2xl text-lg text-muted-foreground">From mining and energy to tourism | healthcare | food and rail we cover exhibitions across South Africa. Wherever you exhibit we help turn your brand's story into a space people remember.</p><ExhibitionCoverage /></Container></section>
 
       <section className="py-24">
         <Container>

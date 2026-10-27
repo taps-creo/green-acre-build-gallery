@@ -58,7 +58,7 @@ export function ServicesList() {
             <SectionLabel n="03">What We Do</SectionLabel>
             <h2 className="mt-8 text-6xl md:text-8xl">Our <em className="text-accent-text">Services</em></h2>
           </div>
-          <p className="text-muted-foreground md:col-span-4 md:col-start-9">From design and fabrication to print and installation, we coordinate the services your stand, stage or space needs.</p>
+          <p className="text-muted-foreground md:col-span-4 md:col-start-9">From design and fabrication to print and installation we coordinate the services your stand | stage or space needs.</p>
         </div>
         <div
           ref={ref}
@@ -199,7 +199,7 @@ export function ClientMarquee() {
     <section className="overflow-hidden bg-cream py-28 md:py-36">
       <Container className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-3"><SectionLabel n="07">Clients</SectionLabel></div>
-        <Reveal className="md:col-span-9"><p className="font-display text-3xl leading-[1.1] md:text-5xl">We genuinely believe that a seamless execution, process and excellent service delivery is the ultimate <em className="text-accent-text">empowering tool</em> when it comes to the commercial success of a construction project.</p></Reveal>
+        <Reveal className="md:col-span-9"><p className="font-display text-3xl leading-[1.1] md:text-5xl">We genuinely believe that a seamless execution | process and excellent service delivery is the ultimate <em className="text-accent-text">empowering tool</em> when it comes to the commercial success of a construction project.</p></Reveal>
       </Container>
       <div className="relative mt-20 border-y border-ink/10 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
         <ul className="marquee flex w-max hover:[animation-play-state:paused]">
@@ -217,7 +217,7 @@ export function ClientMarquee() {
 export function CtaBand() {
   return (
     <section className="grain relative overflow-hidden bg-background text-foreground">
-      <RevealImage src={ctaHero} alt="Open exhibition stand with oak slat screens, a reception counter and a backlit landscape wall in a bright hall" className="absolute inset-0" />
+      <RevealImage src={ctaHero} alt="Open exhibition stand with oak slat screens | a reception counter and a backlit landscape wall in a bright hall" className="absolute inset-0" />
       <div className="absolute inset-0 bg-hero-light" aria-hidden />
       <Container className="relative py-32 md:py-48">
         <div className="pointer-events-none absolute -inset-x-10 inset-y-[-1.5rem] bg-cream/40 [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_84%,transparent)]" aria-hidden />

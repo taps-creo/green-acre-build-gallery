@@ -12,9 +12,9 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Request a Quote | Green Acre Designs" },
-      { name: "description", content: "Call +27 65 909 3371 or request a quote for your exhibition stand, stage or retail build. Prism Business Park, Fourways, Johannesburg." },
+      { name: "description", content: "Call +27 65 909 3371 or request a quote for your exhibition stand | stage or retail build. Prism Business Park | Fourways | Johannesburg." },
       { property: "og:title", content: "Keep in touch | Green Acre Designs" },
-      { property: "og:description", content: "Request a quote for your next exhibition stand, stage or retail space." },
+      { property: "og:description", content: "Request a quote for your next exhibition stand | stage or retail space." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -146,7 +146,7 @@ function Contact() {
   ];
   return (
     <>
-      <PageHero label="Contact" title="Keep in touch" image={mood.p2} intro="Tell us about your next show, launch or space. We reply within one business day." />
+      <PageHero label="Contact" title="Keep in touch" image={mood.p2} intro="Tell us about your next show | launch or space. We reply within one business day." />
       <Container className="py-24 md:py-32">
         <div className="grid gap-14 lg:grid-cols-2">
           <div>
@@ -158,7 +158,7 @@ function Contact() {
                 </li>
               ))}
             </ul>
-            <div className="relative mt-14 aspect-[16/10] overflow-hidden rounded-sm bg-secondary" aria-label="Map placeholder, Prism Business Park, Fourways">
+            <div className="relative mt-14 aspect-[16/10] overflow-hidden rounded-sm bg-secondary" aria-label="Map placeholder | Prism Business Park | Fourways">
               <svg className="absolute inset-0 h-full w-full text-border" aria-hidden><defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="currentColor" /></pattern></defs><rect width="100%" height="100%" fill="url(#g)" /><path d="M0 160 Q200 120 400 200 T900 180" className="stroke-accent/50" strokeWidth="8" fill="none" /></svg>
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <span className="pulse-ring absolute inset-0 rounded-full bg-primary" /><span className="relative block h-5 w-5 rounded-full border-4 border-cream bg-primary" />
