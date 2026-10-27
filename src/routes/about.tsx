@@ -26,11 +26,6 @@ const milestones = [
   { y: "2021", t: "Cape Town office opens", d: "[Milestone placeholder, client to edit]" },
   { y: "2026", t: "13+ years, hundreds of builds", d: "[Milestone placeholder, client to edit]" },
 ];
-const team = [
-  { r: "Founder", n: "[Name to be supplied]" },
-  { r: "Johannesburg Office Lead", n: "[Name to be supplied]" },
-  { r: "Cape Town Office Lead", n: "[Name to be supplied]" },
-];
 const values = [
   { I: Leaf, t: "Sustainability", d: "Responsible material sourcing, reusable systems and builds designed to live more than one show." },
   { I: Handshake, t: "Collaboration", d: "We work as an extension of your team, open, responsive and invested in your result." },
@@ -61,28 +56,6 @@ function About() {
       <PageHero label="Since 2012" title="About Us" image={mood.p1}
         intro="For over 13 years, Green Acre Designs has planned and delivered exhibition stands, stages and interiors from offices in Johannesburg and Cape Town. We lead with sustainability, collaboration and craft, and measure success by how your visitors feel when they step onto your stand." />
       <section className="py-24"><Container><p className="eyebrow text-primary">Our story</p><h2 className="mt-4 text-5xl md:text-7xl">Thirteen years, built by hand.</h2><Timeline /></Container></section>
-
-      <section className="bg-secondary py-24">
-        <Container>
-          <h2 className="text-5xl md:text-7xl">The team</h2>
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {team.map((p) => (
-              <div key={p.r} className="group aspect-[3/4] [perspective:1200px]">
-                <div tabIndex={0} className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)]">
-                  <div className="absolute inset-0 flex flex-col justify-end bg-card p-8 [backface-visibility:hidden]">
-                    <div className="mb-auto flex aspect-square w-full items-center justify-center border border-dashed text-xs text-muted-foreground">Photo slot, client to supply</div>
-                    <p className="eyebrow text-accent">{p.r}</p><p className="mt-2 font-display text-2xl">{p.n}</p>
-                  </div>
-                  <div className="absolute inset-0 flex flex-col justify-center bg-primary p-8 text-primary-foreground [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                    <p className="eyebrow text-accent">{p.r}</p>
-                    <p className="mt-4 leading-relaxed opacity-90">[Short bio placeholder, client to supply a two or three sentence introduction.]</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
 
       <section className="py-24">
         <Container>
