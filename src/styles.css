@@ -363,11 +363,11 @@ html, body { overflow-x: clip; }
 .stand-sketch { position: relative; z-index: 1; width: 100%; height: 100%; display: block; }
 .stand-sketch path {
   fill: none;
-  stroke: var(--foreground); stroke-width: 7; stroke-opacity: 0.85;
+  stroke: var(--foreground); stroke-width: 9; stroke-opacity: 1;
   stroke-dasharray: 1; stroke-dashoffset: 1;
   animation: sketch-draw 1.4s cubic-bezier(.45,.05,.3,1) forwards, sketch-ink 1.2s ease-out forwards;
 }
-.stand-sketch-final { mix-blend-mode: multiply; opacity: 0; animation: sketch-final 1.2s ease-out 4.4s forwards; }
+.stand-sketch-final { opacity: 0; animation: sketch-final 1.2s ease-out 4.4s forwards; }
 .stand-sketch.is-static .stand-sketch-final { animation: none; opacity: 1; }
 @keyframes sketch-final { to { opacity: 1; } }
 .stand-sketch.is-static path { display: none; }
