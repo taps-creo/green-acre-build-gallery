@@ -75,12 +75,12 @@ function Home() {
             <div className="mt-10 flex gap-2">{["Design", "Architecture"].map((t) => <span key={t} className="eyebrow border border-ink/20 px-3 py-1.5">{t}</span>)}</div>
             <Reveal delay={0.1} className="mt-10 border-t border-ink/15 pt-6">
               <p className="eyebrow text-accent-text">Where we work</p>
-              <p className="mt-3 font-display text-2xl leading-snug md:text-3xl">Present in South Africa, Swaziland, Botswana, Namibia and Zimbabwe.</p>
+              <p className="mt-3 font-display text-2xl leading-snug md:text-3xl">Present in South Africa | Swaziland | Botswana | Namibia and Zimbabwe.</p>
             </Reveal>
           </div>
           <div className="md:col-span-6 md:col-start-7 md:pt-24">
-            <Reveal><p className="font-display text-3xl leading-[1.15] md:text-4xl">With over 13 years in business, Green Acre Designs is the master in projects planning and executions with offices in both Johannesburg and Capetown.</p></Reveal>
-            <Reveal delay={0.1}><p className="mt-8 leading-relaxed text-muted-foreground">We strive in ensuring clients not only get the best customer service, but also experience their stands a masterpiece in real life. We believe in sustainability, collaboration and aim to spark conversations and encourage exploration at your stand.</p></Reveal>
+            <Reveal><p className="font-display text-3xl leading-[1.15] md:text-4xl">With over 13 years in business Green Acre Designs is the master in projects planning and executions with offices in both Johannesburg and Capetown.</p></Reveal>
+            <Reveal delay={0.1}><p className="mt-8 leading-relaxed text-muted-foreground">We strive in ensuring clients not only get the best customer service but also experience their stands a masterpiece in real life. We believe in sustainability | collaboration and aim to spark conversations and encourage exploration at your stand.</p></Reveal>
             <Reveal delay={0.2} className="mt-10"><SweepButton to="/about" variant="outline">Read More</SweepButton></Reveal>
           </div>
         </Container>
