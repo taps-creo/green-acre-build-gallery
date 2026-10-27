@@ -35,17 +35,18 @@
   --color-ink: var(--ink);
   --color-cream: var(--cream);
   --color-stone: var(--stone);
+  --color-accent-text: var(--accent-text);
 }
 
 :root {
   --radius: 2px;
   /* From the logo: ink teal #16282c, gold #ce9e51 */
   --ink: oklch(0.255 0.025 215);
-  --cream: oklch(0.955 0.012 85);
-  --stone: oklch(0.905 0.016 80);
+  --cream: oklch(0.985 0.004 85);
+  --stone: oklch(0.952 0.005 85);
   --background: var(--cream);
   --foreground: var(--ink);
-  --card: oklch(0.975 0.008 85);
+  --card: oklch(1 0 0);
   --card-foreground: var(--ink);
   --popover: var(--card);
   --popover-foreground: var(--ink);
@@ -57,6 +58,7 @@
   --muted: var(--stone);
   --muted-foreground: oklch(0.47 0.02 215);
   --accent: oklch(0.72 0.11 75);
+  --accent-text: oklch(0.53 0.095 75);
   --accent-foreground: var(--ink);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: var(--cream);
@@ -66,6 +68,7 @@
   --shadow-lift: 0 40px 80px -40px color-mix(in oklab, var(--ink) 55%, transparent);
   --gradient-rise: linear-gradient(to top, color-mix(in oklab, var(--primary-deep) 92%, transparent) 0%, color-mix(in oklab, var(--primary-deep) 40%, transparent) 45%, transparent 75%);
   --gradient-hero: linear-gradient(100deg, color-mix(in oklab, var(--primary-deep) 92%, transparent) 0%, color-mix(in oklab, var(--primary-deep) 55%, transparent) 45%, transparent 80%);
+  --gradient-hero-light: linear-gradient(100deg, color-mix(in oklab, var(--cream) 98%, transparent) 0%, color-mix(in oklab, var(--cream) 90%, transparent) 42%, color-mix(in oklab, var(--cream) 25%, transparent) 100%);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -109,6 +112,7 @@
 @utility shadow-lift { box-shadow: var(--shadow-lift); }
 @utility bg-rise { background-image: var(--gradient-rise); }
 @utility bg-hero { background-image: var(--gradient-hero); }
+@utility bg-hero-light { background-image: var(--gradient-hero-light); }
 
 @utility grain {
   &::after {
