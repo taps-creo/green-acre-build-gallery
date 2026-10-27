@@ -13,6 +13,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Immersive exhibition stands, corporate stages and retail spaces designed and built by Green Acre Designs in Johannesburg and Cape Town since 2012." },
       { property: "og:title", content: "Green Acre Designs | We Build Experiences" },
       { property: "og:description", content: "Exhibition stands, conference stages and retail spaces. Johannesburg and Cape Town." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -106,10 +108,10 @@ function Home() {
           </div>
         </Container>
         <Container className="mt-24 grid gap-6 md:grid-cols-12">
-          <RevealImage src={mood.p3} alt="Craftsman sanding a curved oak panel in the Green Acre workshop" caption="In-house joinery" className="aspect-[4/5] md:col-span-5" />
+          <RevealImage src={mood.p3} alt="Craftsman finishing an exhibition panel" caption="Build & finishing" className="aspect-[4/5] md:col-span-5" />
           <RevealImage src={mood.detail} alt="Oak joinery corner with brass inlay and teal lacquered panel" caption="Detail, oak and brass" className="aspect-[4/5] md:col-span-4 md:col-start-7 md:mt-40" />
           <div className="hidden md:col-span-2 md:flex md:items-end">
-            <p className="eyebrow text-muted-foreground">Every surface visitors touch is made by hand, in our own workshop.</p>
+            <p className="eyebrow text-muted-foreground">Careful detailing, from the first concept to the finished space.</p>
           </div>
         </Container>
       </section>

@@ -11,7 +11,9 @@ export const Route = createFileRoute("/services")({
       { title: "Services | Green Acre Designs" },
       { name: "description", content: "Exhibition stands, conference stages, mall activations, shopfitting, kitchens, 3D design, CNC routing, printing and project management." },
       { property: "og:title", content: "Services | Green Acre Designs" },
-      { property: "og:description", content: "Seven core services, one in-house team, from 3D concept to on-site installation." },
+      { property: "og:description", content: "Design, fabrication, print and project coordination, from concept to on-site installation." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Services,
@@ -26,7 +28,7 @@ function Services() {
   }, []);
   return (
     <>
-      <PageHero label="What we do" title="Our Services" image={mood.p3} intro="Seven disciplines under one roof, so the stand, stage or space you approve in 3D is exactly what gets built, installed and handed over." />
+      <PageHero label="What we do" title="Our Services" image={mood.p3} intro="Design, fabrication, print and installation, coordinated around your stand, stage or space from the first concept to handover." />
       <Container className="grid gap-12 py-28 lg:grid-cols-12">
         <nav aria-label="Services" className="hidden lg:col-span-3 lg:block">
           <ul className="sticky top-32 border-l border-ink/15">

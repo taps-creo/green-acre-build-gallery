@@ -3,7 +3,7 @@ import { AnimatePresence, LayoutGroup, motion, useMotionValue, useReducedMotion,
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { clientLogos, mood, processSteps, projects, services, type Category } from "@/lib/site-data";
+import { clientLogos, mood, processSteps, projects, services } from "@/lib/site-data";
 import { KineticText, Reveal, RevealImage } from "./motion";
 import { SweepButton } from "./Buttons";
 
@@ -58,7 +58,7 @@ export function ServicesList() {
             <SectionLabel n="03">What We Do</SectionLabel>
             <h2 className="mt-8 text-6xl md:text-8xl">Our <em className="text-accent">Services</em></h2>
           </div>
-          <p className="text-muted-foreground md:col-span-4 md:col-start-9">Seven disciplines, one in-house team. Design, joinery, print and installation under one roof, so nothing is lost between drawing and build.</p>
+          <p className="text-muted-foreground md:col-span-4 md:col-start-9">From design and fabrication to print and installation, we coordinate the services your stand, stage or space needs.</p>
         </div>
         <div
           ref={ref}
@@ -163,20 +163,17 @@ export function ProcessScrolly() {
   );
 }
 
-const filters: ("All" | Category)[] = ["All", "Exhibition Stands", "Retail", "Corporate"];
-
 export function ProjectGrid({ limit }: { limit?: number }) {
-  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
   const [box, setBox] = useState<number | null>(null);
   const [loaded, setLoaded] = useState<Record<string, boolean>>({});
-  const list = projects.filter((p) => filter === "All" || p.category === filter).slice(0, limit);
+  const list = projects.slice(0, limit);
 
   useEffect(() => {
     if (box === null) return;
     const on = (e: KeyboardEvent) => {
       if (e.key === "Escape") setBox(null);
-      if (e.key === "ArrowRight") setBox((b) => (b! + 1) % list.length);
-      if (e.key === "ArrowLeft") setBox((b) => (b! - 1 + list.length) % list.length);
+      if (e.key === "ArrowRight") setBox((b) => b === null ? null : (b + 1) % list.length);
+      if (e.key === "ArrowLeft") setBox((b) => b === null ? null : (b - 1 + list.length) % list.length);
     };
     window.addEventListener("keydown", on);
     return () => window.removeEventListener("keydown", on);
@@ -187,17 +184,8 @@ export function ProjectGrid({ limit }: { limit?: number }) {
 
   return (
     <>
-      <div className="flex flex-wrap gap-x-8 gap-y-3" role="tablist" aria-label="Filter projects">
-        {filters.map((f) => (
-          <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
-            className={cn("eyebrow relative pb-2 transition-colors", filter === f ? "text-current" : "opacity-50 hover:opacity-100")}>
-            {f} <sup className="ml-0.5 text-accent">{f === "All" ? projects.length : projects.filter((p) => p.category === f).length}</sup>
-            {filter === f && <motion.span layoutId="pill" className="absolute inset-x-0 bottom-0 h-px bg-accent" />}
-          </button>
-        ))}
-      </div>
       <LayoutGroup>
-        <motion.ul layout className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-12">
+        <motion.ul layout className="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-12">
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => (
               <motion.li key={p.slug} layout initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className={spans[i % spans.length]}>
@@ -221,7 +209,6 @@ export function ProjectGrid({ limit }: { limit?: number }) {
             ))}
           </AnimatePresence>
         </motion.ul>
-        {list.length === 0 && <p className="mt-10 opacity-60">Corporate projects coming soon.</p>}
       </LayoutGroup>
       <AnimatePresence>
         {box !== null && list[box] && (

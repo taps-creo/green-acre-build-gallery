@@ -68,7 +68,7 @@ const jsonLd = {
     { "@type": "Place", name: "Johannesburg office", address: { "@type": "PostalAddress", streetAddress: "Prism Business Park, Ruby Close, Fourways", addressLocality: "Johannesburg", postalCode: "2191", addressCountry: "ZA" } },
     { "@type": "Place", name: "Cape Town office", address: { "@type": "PostalAddress", addressLocality: "Cape Town", addressCountry: "ZA" } },
   ],
-  sameAs: [contact.linkedin, contact.facebook],
+  sameAs: [contact.linkedin],
 };
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({

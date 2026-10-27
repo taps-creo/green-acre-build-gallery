@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { useRef } from "react";
 import { Handshake, Leaf, Ruler, MapPin } from "lucide-react";
-import { contact, mood } from "@/lib/site-data";
+import { contact, exhibitions, mood } from "@/lib/site-data";
 import { Reveal } from "@/components/site/motion";
 import { Container, CtaBand, PageHero } from "@/components/site/Sections";
 
@@ -10,52 +8,40 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About Us, Green Acre Designs" },
-      { name: "description", content: "13 years of exhibition and interior builds, with offices in Johannesburg and Cape Town. Built on sustainability, collaboration and craft." },
+      { name: "description", content: "Green Acre Designs creates exhibition stands, stages and interiors, with exhibition support across South Africa." },
       { property: "og:title", content: "About Green Acre Designs" },
-      { property: "og:description", content: "Since 2012: stand designers and constructors in Johannesburg and Cape Town." },
+      { property: "og:description", content: "Exhibition stand design and delivery across South Africa, from mining and energy to travel and healthcare." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: About,
 });
 
-// Placeholder milestones, client to edit.
-const milestones = [
-  { y: "2012", t: "Green Acre Designs founded", d: "[Milestone placeholder, client to edit]" },
-  { y: "2015", t: "In-house joinery workshop", d: "[Milestone placeholder, client to edit]" },
-  { y: "2018", t: "CNC routing & print added", d: "[Milestone placeholder, client to edit]" },
-  { y: "2021", t: "Cape Town office opens", d: "[Milestone placeholder, client to edit]" },
-  { y: "2026", t: "13+ years, hundreds of builds", d: "[Milestone placeholder, client to edit]" },
-];
 const values = [
   { I: Leaf, t: "Sustainability", d: "Responsible material sourcing, reusable systems and builds designed to live more than one show." },
   { I: Handshake, t: "Collaboration", d: "We work as an extension of your team, open, responsive and invested in your result." },
   { I: Ruler, t: "Craft", d: "Furniture-grade finishes, precise engineering and an obsession with the details visitors touch." },
 ];
 
-function Timeline() {
-  const ref = useRef<HTMLOListElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 50%"] });
-  const h = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+function ExhibitionCoverage() {
   return (
-    <ol ref={ref} className="relative ml-3 mt-16 space-y-16 border-l border-border pl-10 md:ml-[50%] md:pl-14">
-      <motion.span aria-hidden className="absolute -left-px top-0 w-0.5 bg-accent" style={{ height: reduce ? "100%" : h }} />
-      {milestones.map((m) => (
-        <li key={m.y} className="relative">
-          <motion.span aria-hidden className="absolute -left-[2.95rem] top-2 h-4 w-4 rounded-full border-2 border-accent bg-background md:-left-[4.2rem]" initial={reduce ? false : { scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} />
-          <Reveal><p className="font-display text-5xl text-primary">{m.y}</p><h3 className="mt-2 text-2xl">{m.t}</h3><p className="mt-1 text-sm text-muted-foreground">{m.d}</p></Reveal>
+    <ul className="mt-14 grid gap-x-16 md:grid-cols-2">
+      {exhibitions.map((exhibition) => (
+        <li key={exhibition.name} className="border-t border-border py-8">
+          <Reveal><h3 className="text-3xl text-primary md:text-4xl">{exhibition.name}</h3><p className="mt-4 max-w-lg text-muted-foreground">{exhibition.description}</p></Reveal>
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }
 
 function About() {
   return (
     <>
-      <PageHero label="Since 2012" title="About Us" image={mood.p1}
-        intro="For over 13 years, Green Acre Designs has planned and delivered exhibition stands, stages and interiors from offices in Johannesburg and Cape Town. We lead with sustainability, collaboration and craft, and measure success by how your visitors feel when they step onto your stand." />
-      <section className="py-24"><Container><p className="eyebrow text-primary">Our story</p><h2 className="mt-4 text-5xl md:text-7xl">Thirteen years, built by hand.</h2><Timeline /></Container></section>
+      <PageHero label="Green Acre Designs" title="About Us" image={mood.p1}
+        intro="We bring brands into real spaces, creating exhibition stands, stages and interiors that invite people to connect. From the first idea to installation, we coordinate each project around your brand, audience and event." />
+      <section className="py-24"><Container><p className="eyebrow text-primary">Exhibitions we cover</p><h2 className="mt-4 text-5xl md:text-7xl">Across South Africa.</h2><p className="mt-8 max-w-2xl text-lg text-muted-foreground">From mining and energy to tourism, healthcare and food, we cover exhibitions across South Africa. Wherever you exhibit, we help turn your brand's story into a space people remember.</p><ExhibitionCoverage /></Container></section>
 
       <section className="py-24">
         <Container>
@@ -75,9 +61,9 @@ function About() {
 
       <section className="bg-secondary py-24">
         <Container className="grid gap-5 md:grid-cols-2">
-          {[{ c: "Johannesburg", a: contact.address }, { c: "Cape Town", a: "Address to be confirmed" }].map((o) => (
+          {[{ c: "Johannesburg", a: contact.address }, { c: "Cape Town", a: contact.capeTownAddress }].map((o) => (
             <div key={o.c} className="bg-card p-10">
-              <MapPin className="h-6 w-6 text-accent" /><h3 className="mt-6 text-4xl">{o.c}</h3><p className="mt-3 text-muted-foreground">{o.a}</p>
+              <MapPin className="h-6 w-6 text-accent" /><h3 className="mt-6 text-4xl">{o.c}</h3>{o.a && <p className="mt-3 text-muted-foreground">{o.a}</p>}
             </div>
           ))}
         </Container>
