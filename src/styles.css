@@ -152,3 +152,27 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 html, body { overflow-x: clip; }
+
+:root { --silver: oklch(0.86 0.01 240); --silver-bright: oklch(0.98 0.005 240); }
+.twinkle {
+  background: radial-gradient(circle, var(--silver-bright) 0 12%, transparent 13%),
+    conic-gradient(from 0deg, transparent 0 10%, var(--silver) 12.5%, transparent 15% 35%, var(--silver) 37.5%, transparent 40% 60%, var(--silver) 62.5%, transparent 65% 85%, var(--silver) 87.5%, transparent 90%);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  filter: drop-shadow(0 0 6px var(--silver));
+  animation: twinkle 3.2s ease-in-out infinite both;
+}
+@keyframes twinkle { 0%,100% { opacity: 0; transform: scale(0.3) rotate(0deg); } 45%,55% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.shooting-star {
+  width: 5rem; height: 2px; border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--silver), var(--silver-bright));
+  filter: drop-shadow(0 0 4px var(--silver));
+  transform-origin: right center;
+  animation: shoot 7s ease-out infinite both;
+}
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(-3rem, -1.5rem) rotate(25deg) scaleX(0.2); }
+  4% { opacity: 1; }
+  12% { opacity: 0; transform: translate(3rem, 1.5rem) rotate(25deg) scaleX(1); }
+  100% { opacity: 0; transform: translate(3rem, 1.5rem) rotate(25deg) scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) { .twinkle, .shooting-star { animation: none; opacity: 0.8; } .shooting-star { display: none; } }

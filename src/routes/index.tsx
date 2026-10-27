@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { CountUp, KineticText, Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
@@ -21,6 +21,25 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
+
+function Star({ className, d, small }: { className?: string; d: number; small?: boolean }) {
+  return <span aria-hidden className={`twinkle pointer-events-none absolute ${small ? "h-3 w-3" : "h-5 w-5 sm:h-7 sm:w-7"} ${className ?? ""}`} style={{ animationDelay: `${d}s` }} />;
+}
+function Shoot({ className, d }: { className?: string; d: number }) {
+  return <span aria-hidden className={`shooting-star pointer-events-none absolute ${className ?? ""}`} style={{ animationDelay: `${d}s` }} />;
+}
+
+function Showreel() {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    v.volume = 1;
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  }, []);
+  return <video ref={ref} src={showreel.url} className="aspect-video w-full rounded-sm bg-stone object-cover" autoPlay loop playsInline controls preload="metadata" aria-label="Green Acre Designs showreel" />;
+}
 
 function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -53,8 +72,19 @@ function Hero() {
         <Container className="flex w-full flex-1 flex-col justify-end pb-8 pt-28 md:pb-10 md:pt-36">
           <SectionLabel n="EST.">Since 2012</SectionLabel>
           <h1 className="mt-6 text-[2.75rem] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[9.5rem]">
-            <span className="block"><KineticText text="We Don't Just Build Stands." /></span>
-            <span className="block italic text-accent-text"><KineticText text="We Build Experiences." delay={0.6} /></span>
+            <span className="relative block">
+              <Star className="-top-6 left-[1.2em] sm:-top-8" d={1.2} />
+              <Star className="top-0 left-[3.4em]" d={2.6} small />
+              <Shoot className="-top-2 left-[2em]" d={2.2} />
+              <KineticText text="We Don't Just Build Stands." />
+              <Star className="bottom-[0.15em] right-[-0.2em] sm:right-auto sm:left-[100%]" d={1.8} />
+              <Shoot className="bottom-[0.4em] right-[-0.4em] sm:right-auto sm:left-[96%]" d={4.4} />
+            </span>
+            <span className="relative block italic text-accent-text">
+              <Star className="-top-3 right-[8%]" d={3.2} />
+              <Star className="-bottom-4 left-[38%]" d={0.6} small />
+              <Shoot className="top-[0.1em] right-[12%]" d={6.6} />
+              <KineticText text="We Build Experiences." delay={0.6} /></span>
           </h1>
           <div className="mt-8 grid gap-6 border-t border-ink/15 pt-6 md:mt-12 md:gap-8 md:pt-8 md:grid-cols-12 md:items-end">
             <Reveal immediate delay={1} className="md:col-span-5">
@@ -115,8 +145,8 @@ function Home() {
           </div>
         </Container>
         <Container className="mt-16 md:mt-20">
-          <Reveal>
-            <video src={showreel.url} className="aspect-video w-full rounded-sm bg-stone object-cover" autoPlay muted loop playsInline controls preload="metadata" aria-label="Green Acre Designs showreel" />
+          <Reveal className="mx-auto w-full max-w-4xl">
+            <Showreel />
           </Reveal>
         </Container>
       </section>
