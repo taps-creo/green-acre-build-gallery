@@ -175,11 +175,12 @@ html, body { overflow-x: clip; }
   position: relative;
   overflow: clip;
   display: flex;
+  flex-direction: column;
 }
 .home-hero-inner {
   max-width: 1200px;
   margin-inline: auto;
-  padding: 76px 24px calc(min(34svh, 240px) + 20px);
+  padding: 76px 24px 8px;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -247,10 +248,9 @@ html, body { overflow-x: clip; }
 .home-hero-btn-secondary { background: transparent; color: var(--hero-charcoal); border: 1.5px solid var(--hero-charcoal); }
 .home-hero-btn-secondary:hover { background: var(--hero-charcoal); color: var(--hero-cream); }
 .home-hero-marquee {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
   height: min(34svh, 240px);
   mask-image: linear-gradient(to bottom, transparent, black 30%);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%);
@@ -293,15 +293,21 @@ html, body { overflow-x: clip; }
 }
 .gold-rule.is-drawn { transform: scaleX(1); }
 @media (min-width: 768px) {
-  .home-hero-inner { padding: 100px 48px calc(min(38svh, 238px) + 20px); }
+  .home-hero-inner { padding: 100px 48px 8px; }
   .home-hero-actions { flex-direction: row; gap: 16px; width: auto; max-width: none; }
   .home-hero-marquee { height: min(38svh, 238px); }
   .home-hero-marquee-card { height: min(248px, 28svh); }
 }
 @media (max-width: 767px) {
-  .home-hero-inner { padding-top: 92px; }
-  .home-hero-title { font-size: clamp(32px, 9vw, 42px); }
-  .home-hero-body { font-size: 15px; }
+  .home-hero-inner { padding: 96px 20px 4px; }
+  .home-hero-eyebrow { padding: 6px 14px; font-size: 11px; }
+  .home-hero-title { font-size: clamp(30px, 8.6vw, 40px); }
+  .home-hero-body { font-size: 14.5px; line-height: 1.55; }
+  .home-hero-actions { margin-top: 14px; gap: 10px; }
+  .home-hero-btn { padding: 13px 28px; }
+  .home-hero-marquee { height: min(30svh, 230px); }
+  .home-hero-marquee-track { gap: 12px; padding-bottom: 16px; }
+  .home-hero-marquee-card { height: min(180px, calc(30svh - 34px)); border-radius: 12px; }
 }
 @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
