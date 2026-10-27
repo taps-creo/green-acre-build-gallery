@@ -204,7 +204,7 @@ html, body { overflow-x: clip; }
   color: var(--hero-gold-text);
 }
 .home-hero-title {
-  margin-top: 16px;
+  margin-top: 10px;
   font-size: clamp(36px, 4.8vw, 64px);
   line-height: 1.04;
   letter-spacing: -0.02em;
@@ -213,14 +213,14 @@ html, body { overflow-x: clip; }
 .home-hero-word { display: inline-block; }
 .home-hero-gold { font-style: italic; color: var(--hero-gold-text); }
 .home-hero-body {
-  margin-top: 16px;
+  margin-top: 12px;
   font-size: 16px;
   line-height: 1.6;
   max-width: 52ch;
   color: var(--hero-muted);
 }
 .home-hero-actions {
-  margin-top: 22px;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
