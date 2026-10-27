@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { CountUp, KineticText, Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
@@ -24,6 +24,9 @@ export const Route = createFileRoute("/")({
 
 function Star({ className, d, small }: { className?: string; d: number; small?: boolean }) {
   return <span aria-hidden className={`twinkle pointer-events-none absolute ${small ? "h-3 w-3" : "h-5 w-5 sm:h-7 sm:w-7"} ${className ?? ""}`} style={{ animationDelay: `${d}s` }} />;
+}
+function Anchor({ children }: { children: ReactNode }) {
+  return <span aria-hidden className="relative inline-block h-0 w-0 align-top">{children}</span>;
 }
 function Shoot({ className, d }: { className?: string; d: number }) {
   return <span aria-hidden className={`shooting-star pointer-events-none absolute ${className ?? ""}`} style={{ animationDelay: `${d}s` }} />;
@@ -72,19 +75,13 @@ function Hero() {
         <Container className="flex w-full flex-1 flex-col justify-end pb-8 pt-28 md:pb-10 md:pt-36">
           <SectionLabel n="EST.">Since 2012</SectionLabel>
           <h1 className="mt-6 text-[2.75rem] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[9.5rem]">
-            <span className="relative block">
-              <Star className="-top-6 left-[1.2em] sm:-top-8" d={1.2} />
-              <Star className="top-0 left-[3.4em]" d={2.6} small />
-              <Shoot className="-top-2 left-[2em]" d={2.2} />
+            <span className="block">
+              <Anchor><Star className="-top-[0.55em] left-[1.6em]" d={1.2} /><Star className="-top-[0.2em] left-[2.6em]" d={2.6} small /><Shoot className="-top-[0.45em] left-[1.4em]" d={2.2} /></Anchor>
               <KineticText text="We Don't Just Build Stands." />
-              <Star className="bottom-[0.15em] right-[-0.2em] sm:right-auto sm:left-[100%]" d={1.8} />
-              <Shoot className="bottom-[0.4em] right-[-0.4em] sm:right-auto sm:left-[96%]" d={4.4} />
+              <Anchor><Star className="-top-[0.75em] left-[0.1em]" d={1.8} /><Shoot className="-top-[0.6em] left-[0.05em]" d={4.4} /></Anchor>
             </span>
-            <span className="relative block italic text-accent-text">
-              <Star className="-top-3 right-[8%]" d={3.2} />
-              <Star className="-bottom-4 left-[38%]" d={0.6} small />
-              <Shoot className="top-[0.1em] right-[12%]" d={6.6} />
-              <KineticText text="We Build Experiences." delay={0.6} /></span>
+            <span className="block italic text-accent-text">
+              <KineticText text="We Build Experiences." delay={0.6} /><Anchor><Star className="-top-[0.8em] -left-[0.6em]" d={3.2} /><Star className="-top-[0.15em] left-[0.05em]" d={0.6} small /><Shoot className="-top-[0.9em] -left-[2em]" d={6.6} /></Anchor></span>
           </h1>
           <div className="mt-8 grid gap-6 border-t border-ink/15 pt-6 md:mt-12 md:gap-8 md:pt-8 md:grid-cols-12 md:items-end">
             <Reveal immediate delay={1} className="md:col-span-5">
