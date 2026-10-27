@@ -6,6 +6,8 @@ import { CountUp, KineticText, Reveal } from "@/components/site/motion";
 import { SweepButton } from "@/components/site/Buttons";
 import { ClientMarquee, Container, CtaBand, ProcessScrolly, SectionLabel, ServicesList } from "@/components/site/Sections";
 import { mood } from "@/lib/site-data";
+import heroDesktop from "@/assets/hero-desktop.jpg";
+import heroMobile from "@/assets/hero-mobile.jpg";
 import showreel from "@/assets/green-acre.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -17,6 +19,10 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Exhibition stands, conference stages and retail spaces. Johannesburg and Cape Town." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "preload", as: "image", href: heroMobile, media: "(max-width: 767px)", fetchPriority: "high" },
+      { rel: "preload", as: "image", href: heroDesktop, media: "(min-width: 768px)", fetchPriority: "high" },
     ],
   }),
   component: Home,
@@ -63,10 +69,13 @@ function Hero() {
       }}
     >
       <motion.div className="absolute -inset-8" style={reduce ? {} : { y: imgY, x: mx, translateY: my }}>
-        <img src={mood.hero} alt="White and timber exhibition stand in an empty exhibition hall" className="kenburns h-full w-full object-cover" fetchPriority="high" />
+        <picture>
+          <source media="(max-width: 767px)" srcSet={heroMobile} />
+          <img src={heroDesktop} alt="Sculptural white, oak and brass exhibition stand glowing in an exhibition hall" width={1920} height={1088} className="kenburns h-full w-full object-cover object-[50%_30%] md:object-[70%_50%]" fetchPriority="high" decoding="async" />
+        </picture>
       </motion.div>
-      <div className="absolute inset-0 bg-hero-light" aria-hidden />
-      <div className="absolute inset-x-0 bottom-0 h-[62%] bg-hero-base md:h-[58%]" aria-hidden />
+      <div className="absolute inset-0 hidden bg-hero-light md:block" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-[70%] bg-hero-mobile md:h-[58%] md:bg-hero-base" aria-hidden />
 
       <motion.div style={reduce ? {} : { y: textY, opacity: fade }} className="relative flex flex-1 flex-col">
         <Container className="flex w-full flex-1 flex-col justify-end pb-8 pt-28 md:pb-10 md:pt-36">
@@ -80,8 +89,7 @@ function Hero() {
               <KineticText text="We Build" delay={0.6} />{" "}<span className="relative inline-block"><KineticText text="Experiences." delay={0.81} /></span></span>
           </h1>
           <div className="relative mt-8 grid gap-6 border-t border-ink/15 pt-6 md:mt-12 md:gap-8 md:pt-8 md:grid-cols-12 md:items-end">
-            <div className="pointer-events-none absolute -inset-x-8 -bottom-8 top-[3px] bg-cream/85 [mask-image:linear-gradient(to_bottom,black,black_70%,transparent)] md:hidden" aria-hidden />
-            <Reveal immediate delay={1} className="relative md:col-span-5">
+                        <Reveal immediate delay={1} className="relative md:col-span-5">
               <p className="max-w-md text-[0.95rem] leading-relaxed text-muted-foreground md:text-base">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
             </Reveal>
             <Reveal immediate delay={1.1} className="relative grid grid-cols-2 gap-2 sm:flex sm:flex-nowrap sm:gap-3 md:col-span-7 md:justify-end lg:pr-10 [&_a]:w-full [&_a]:justify-center [&_a]:gap-2 [&_a]:whitespace-nowrap [&_a]:px-3 [&_a]:tracking-[0.1em] sm:[&_a]:w-auto sm:[&_a]:gap-4 sm:[&_a]:px-7 sm:[&_a]:tracking-[0.16em]">
