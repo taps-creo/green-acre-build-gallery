@@ -33,7 +33,7 @@ function Hero() {
   return (
     <section
       ref={ref}
-      className="grain relative flex min-h-svh flex-col overflow-hidden bg-primary-deep text-cream"
+      className="grain relative flex min-h-[92svh] flex-col overflow-hidden bg-background text-foreground"
       onMouseMove={(e) => {
         if (reduce) return;
         mx.set((e.clientX / window.innerWidth - 0.5) * -24);
@@ -41,31 +41,30 @@ function Hero() {
       }}
     >
       <motion.div className="absolute -inset-8" style={reduce ? {} : { y: imgY, x: mx, translateY: my }}>
-        <img src={mood.hero} alt="Dark timber and teal exhibition stand with gold light lines" className="kenburns h-full w-full object-cover" fetchPriority="high" />
+        <img src={mood.hero} alt="White and timber exhibition stand in an empty exhibition hall" className="kenburns h-full w-full object-cover" fetchPriority="high" />
       </motion.div>
-      <div className="absolute inset-0 bg-hero" aria-hidden />
-      <div className="absolute inset-0 bg-rise" aria-hidden />
+      <div className="absolute inset-0 bg-hero-light" aria-hidden />
 
       <motion.div style={reduce ? {} : { y: textY, opacity: fade }} className="relative flex flex-1 flex-col">
         <Container className="flex w-full flex-1 flex-col justify-end pb-10 pt-36">
-          <SectionLabel n="EST." light>Since 2012</SectionLabel>
+          <SectionLabel n="EST.">Since 2012</SectionLabel>
           <h1 className="mt-8 text-[3.4rem] leading-[0.92] sm:text-7xl md:text-8xl xl:text-[9.5rem]">
             <span className="block"><KineticText text="We Don't Just Build Stands." /></span>
-            <span className="block italic text-accent"><KineticText text="We Build Experiences." delay={0.6} /></span>
+            <span className="block italic text-accent-text"><KineticText text="We Build Experiences." delay={0.6} /></span>
           </h1>
-          <div className="mt-12 grid gap-8 border-t border-cream/15 pt-8 md:grid-cols-12 md:items-end">
+          <div className="mt-12 grid gap-8 border-t border-ink/15 pt-8 md:grid-cols-12 md:items-end">
             <Reveal immediate delay={1} className="md:col-span-5">
-              <p className="max-w-md leading-relaxed text-cream/75">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
+              <p className="max-w-md leading-relaxed text-muted-foreground">Green Acre Designs transforms your concepts into immersive exhibition stands, corporate stages, and retail spaces, combining creativity, engineering, and flawless execution.</p>
             </Reveal>
             <Reveal immediate delay={1.1} className="flex flex-wrap gap-3 md:col-span-4">
               <SweepButton to="/contact" variant="gold" magnetic>Request a Quote</SweepButton>
-              <SweepButton to="/portfolio" variant="outline-light">See Our Work</SweepButton>
+              <SweepButton to="/portfolio" variant="outline">See Our Work</SweepButton>
             </Reveal>
             <dl className="grid grid-cols-3 gap-4 md:col-span-3">
               {[{ n: 13, l: "Years" }, { n: 2, l: "Offices" }, { n: 7, l: "Services" }].map((s) => (
                 <div key={s.l} className="flex flex-col-reverse">
-                  <dt className="eyebrow text-cream/55">{s.l}</dt>
-                  <dd className="font-display text-5xl text-cream"><CountUp to={s.n} /></dd>
+                  <dt className="eyebrow text-muted-foreground">{s.l}</dt>
+                  <dd className="font-display text-5xl text-foreground"><CountUp to={s.n} /></dd>
                 </div>
               ))}
             </dl>
@@ -73,8 +72,8 @@ function Hero() {
         </Container>
       </motion.div>
       <div className="absolute bottom-10 right-5 hidden flex-col items-center gap-3 md:right-10 lg:flex" aria-hidden>
-        <span className="eyebrow text-cream/50 [writing-mode:vertical-rl]">Scroll</span>
-        <span className="relative h-14 w-px overflow-hidden bg-cream/20"><span className="bob absolute inset-x-0 top-0 h-5 bg-accent" /></span>
+        <span className="eyebrow text-muted-foreground [writing-mode:vertical-rl]">Scroll</span>
+        <span className="relative h-14 w-px overflow-hidden bg-border"><span className="bob absolute inset-x-0 top-0 h-5 bg-accent" /></span>
       </div>
     </section>
   );
@@ -98,7 +97,7 @@ function Home() {
         <Container className="grid gap-16 md:grid-cols-12">
           <div className="md:col-span-5">
             <SectionLabel n="02">About</SectionLabel>
-            <Reveal><h2 className="mt-8 text-6xl md:text-7xl xl:text-8xl">Best Designers and <em className="text-accent">Stand Constructors.</em></h2></Reveal>
+            <Reveal><h2 className="mt-8 text-6xl md:text-7xl xl:text-8xl">Best Designers and <em className="text-accent-text">Stand Constructors.</em></h2></Reveal>
             <div className="mt-10 flex gap-2">{["Design", "Architecture"].map((t) => <span key={t} className="eyebrow border border-ink/20 px-3 py-1.5">{t}</span>)}</div>
           </div>
           <div className="md:col-span-6 md:col-start-7 md:pt-24">
@@ -108,7 +107,7 @@ function Home() {
           </div>
         </Container>
         <Container className="mt-24 grid gap-6 md:grid-cols-12">
-          <RevealImage src={mood.p3} alt="Craftsman finishing an exhibition panel" caption="Build & finishing" className="aspect-[4/5] md:col-span-5" />
+          <RevealImage src={mood.p3} alt="Exhibition panels and tools prepared for finishing" caption="Build & finishing" className="aspect-[4/5] md:col-span-5" />
           <RevealImage src={mood.detail} alt="Oak joinery corner with brass inlay and teal lacquered panel" caption="Detail, oak and brass" className="aspect-[4/5] md:col-span-4 md:col-start-7 md:mt-40" />
           <div className="hidden md:col-span-2 md:flex md:items-end">
             <p className="eyebrow text-muted-foreground">Careful detailing, from the first concept to the finished space.</p>
@@ -124,13 +123,13 @@ function Home() {
         <Container className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5"><div className="md:sticky md:top-32">
             <SectionLabel n="05">Why us</SectionLabel>
-            <h2 className="mt-8 text-6xl md:text-8xl">Why Green Acre <em className="text-accent">Designs?</em></h2>
+            <h2 className="mt-8 text-6xl md:text-8xl">Why Green Acre <em className="text-accent-text">Designs?</em></h2>
           </div></div>
           <ul className="border-t border-ink/15 md:col-span-7">
             {why.map((w, i) => (
               <Reveal key={w.t} delay={i * 0.05}>
                 <li className="group grid grid-cols-[5rem_1fr] items-baseline border-b border-ink/15 py-10 md:grid-cols-[8rem_1fr]">
-                  <span className="font-display text-6xl text-accent transition-transform duration-700 group-hover:-translate-y-1 md:text-7xl">0{i + 1}</span>
+                  <span className="font-display text-6xl text-accent-text transition-transform duration-700 group-hover:-translate-y-1 md:text-7xl">0{i + 1}</span>
                   <div><h3 className="text-3xl md:text-4xl">{w.t}</h3><p className="mt-2 text-muted-foreground">{w.d}</p></div>
                 </li>
               </Reveal>
@@ -140,10 +139,10 @@ function Home() {
       </section>
 
       {/* WORK, real project photos */}
-      <section className="bg-primary-deep py-28 text-cream md:py-40">
+      <section className="bg-background py-28 text-foreground md:py-40">
         <Container>
           <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div><SectionLabel n="06" light>Recent Work</SectionLabel><h2 className="mt-8 text-6xl md:text-8xl">Awesome <em className="text-accent">Portfolio</em></h2></div>
+            <div><SectionLabel n="06">Recent Work</SectionLabel><h2 className="mt-8 text-6xl md:text-8xl">Awesome <em className="text-accent-text">Portfolio</em></h2></div>
             <Link to="/portfolio" className="link-draw eyebrow">View all projects</Link>
           </div>
           <ProjectGrid />

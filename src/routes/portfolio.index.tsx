@@ -18,7 +18,7 @@ export const Route = createFileRoute("/portfolio/")({
   component: () => (
     <>
       <PageHero label="Portfolio" title="Projects" image={real.hall} intro="A selection of stands and spaces we've designed, built and installed." />
-      <section className="bg-primary-deep py-24 text-cream"><Container><ProjectGrid /></Container></section>
+      <section className="bg-background py-24 text-foreground"><Container><ProjectGrid /></Container></section>
       <CtaBand />
     </>
   ),

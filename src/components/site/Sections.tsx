@@ -14,30 +14,29 @@ export function Container({ children, className }: { children: ReactNode; classN
 export function SectionLabel({ n, children, light }: { n: string; children: ReactNode; light?: boolean }) {
   return (
     <div className={cn("flex items-center gap-4", light ? "text-cream/60" : "text-muted-foreground")}>
-      <span className="eyebrow text-accent">{n}</span>
+      <span className="eyebrow text-accent-text">{n}</span>
       <span className={cn("h-px w-10", light ? "bg-cream/25" : "bg-ink/20")} />
       <span className="eyebrow">{children}</span>
     </div>
   );
 }
 
-/** Dark page hero with full-bleed image. */
+/** Light page hero with full-bleed image. */
 export function PageHero({ label, title, intro, image }: { label: string; title: string; intro?: string; image: string }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   return (
-    <section ref={ref} className="grain relative flex min-h-[78svh] items-end overflow-hidden bg-primary-deep text-cream">
+    <section ref={ref} className="grain relative flex min-h-[78svh] items-end overflow-hidden bg-background text-foreground">
       <motion.div style={reduce ? {} : { y }} className="absolute inset-0">
         <img src={image} alt="" className="kenburns h-full w-full object-cover" />
       </motion.div>
-      <div className="absolute inset-0 bg-rise" aria-hidden />
-      <div className="absolute inset-0 bg-hero opacity-70" aria-hidden />
+      <div className="absolute inset-0 bg-hero-light" aria-hidden />
       <Container className="relative w-full pb-16 pt-40 md:pb-24">
-        <SectionLabel n="GA" light>{label}</SectionLabel>
+        <SectionLabel n="GA">{label}</SectionLabel>
         <h1 className="mt-8 text-[4.2rem] sm:text-8xl lg:text-[11rem]"><KineticText text={title} /></h1>
-        {intro && <Reveal delay={0.3}><p className="mt-8 max-w-2xl text-lg leading-relaxed text-cream/75">{intro}</p></Reveal>}
+        {intro && <Reveal delay={0.3}><p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">{intro}</p></Reveal>}
       </Container>
     </section>
   );
@@ -56,7 +55,7 @@ export function ServicesList() {
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <SectionLabel n="03">What We Do</SectionLabel>
-            <h2 className="mt-8 text-6xl md:text-8xl">Our <em className="text-accent">Services</em></h2>
+            <h2 className="mt-8 text-6xl md:text-8xl">Our <em className="text-accent-text">Services</em></h2>
           </div>
           <p className="text-muted-foreground md:col-span-4 md:col-start-9">From design and fabrication to print and installation, we coordinate the services your stand, stage or space needs.</p>
         </div>
@@ -112,15 +111,15 @@ export function ProcessScrolly() {
   useEffect(() => scrollYProgress.on("change", (v) => setActive(Math.min(processSteps.length - 1, Math.max(0, Math.floor(v * processSteps.length))))), [scrollYProgress]);
 
   return (
-    <section ref={ref} className="relative bg-primary-deep text-cream" style={{ height: reduce ? "auto" : `${processSteps.length * 70 + 60}vh` }}>
+    <section ref={ref} className="relative bg-secondary text-foreground" style={{ height: reduce ? "auto" : `${processSteps.length * 70 + 60}vh` }}>
       <div className={cn("grain flex min-h-screen items-center overflow-hidden", !reduce && "sticky top-0 h-screen")}>
         <Container className="grid w-full gap-10 py-24 lg:grid-cols-12 lg:gap-16">
           <div className="flex flex-col lg:col-span-6">
-            <SectionLabel n="04" light>Process</SectionLabel>
-            <h2 className="mt-8 text-5xl md:text-7xl xl:text-8xl">From Concept <br />to <em className="text-accent">Completion</em></h2>
-            <p className="mt-6 max-w-md text-cream/65">Every standout project follows a process that guarantees results.</p>
+            <SectionLabel n="04">Process</SectionLabel>
+            <h2 className="mt-8 text-5xl md:text-7xl xl:text-8xl">From Concept <br />to <em className="text-accent-text">Completion</em></h2>
+            <p className="mt-6 max-w-md text-muted-foreground">Every standout project follows a process that guarantees results.</p>
             <div className="relative mt-12 flex gap-8">
-              <div className="relative w-px shrink-0 bg-cream/15">
+              <div className="relative w-px shrink-0 bg-border">
                 <motion.div className="absolute inset-x-0 top-0 h-full origin-top bg-accent" style={{ scaleY: reduce ? 1 : line }} />
               </div>
               <ol className="flex-1 space-y-1">
@@ -128,10 +127,10 @@ export function ProcessScrolly() {
                   const on = reduce || i === active;
                   return (
                     <li key={s.n} className={cn("grid grid-cols-[3rem_1fr] items-baseline py-3 transition-all duration-700", on ? "opacity-100" : "opacity-30")}>
-                      <span className="eyebrow text-accent">{s.n}</span>
+                      <span className="eyebrow text-accent-text">{s.n}</span>
                       <div>
                         <h3 className="text-3xl md:text-4xl">{s.title}</h3>
-                        <motion.p initial={false} animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }} className="overflow-hidden text-sm text-cream/65">
+                        <motion.p initial={false} animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }} className="overflow-hidden text-sm text-muted-foreground">
                           <span className="block pt-2">{s.desc}</span>
                         </motion.p>
                       </div>
@@ -199,7 +198,7 @@ export function ProjectGrid({ limit }: { limit?: number }) {
                   </div>
                   <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-current/15 pb-5">
                     <div className="flex items-baseline gap-5">
-                      <span className="eyebrow text-accent">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="eyebrow text-accent-text">{String(i + 1).padStart(2, "0")}</span>
                       <span className="font-display text-4xl md:text-5xl">{p.name}</span>
                     </div>
                     <span className="eyebrow opacity-60">{p.category}</span>
@@ -215,7 +214,7 @@ export function ProjectGrid({ limit }: { limit?: number }) {
           <motion.div role="dialog" aria-modal aria-label={list[box].name} className="fixed inset-0 z-[70] flex flex-col bg-primary-deep/97 p-5 text-cream backdrop-blur md:p-10"
             initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}>
             <div className="flex items-center justify-between">
-              <div><p className="eyebrow text-accent">{list[box].category}</p><p className="mt-1 font-display text-4xl">{list[box].name}</p></div>
+              <div><p className="eyebrow text-accent-text">{list[box].category}</p><p className="mt-1 font-display text-4xl">{list[box].name}</p></div>
               <button onClick={() => setBox(null)} aria-label="Close" className="flex h-12 w-12 items-center justify-center border border-cream/25 transition-colors hover:bg-cream hover:text-ink"><X /></button>
             </div>
             <div className="relative mt-6 flex flex-1 items-center justify-center overflow-hidden">
@@ -242,13 +241,13 @@ export function ClientMarquee() {
     <section className="overflow-hidden bg-cream py-28 md:py-36">
       <Container className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-3"><SectionLabel n="07">Clients</SectionLabel></div>
-        <Reveal className="md:col-span-9"><p className="font-display text-3xl leading-[1.1] md:text-5xl">We genuinely believe that a seamless execution, process and excellent service delivery is the ultimate <em className="text-accent">empowering tool</em> when it comes to the commercial success of a construction project.</p></Reveal>
+        <Reveal className="md:col-span-9"><p className="font-display text-3xl leading-[1.1] md:text-5xl">We genuinely believe that a seamless execution, process and excellent service delivery is the ultimate <em className="text-accent-text">empowering tool</em> when it comes to the commercial success of a construction project.</p></Reveal>
       </Container>
       <div className="relative mt-20 border-y border-ink/10 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
         <ul className="marquee flex w-max hover:[animation-play-state:paused]">
           {row.map((l, i) => (
-            <li key={i} className="flex h-32 w-64 shrink-0 items-center justify-center border-r border-ink/10 px-10 grayscale transition duration-500 hover:grayscale-0" aria-hidden={i >= clientLogos.length}>
-              <img src={l.src} alt={l.name} loading="lazy" className="max-h-12 w-auto object-contain opacity-60 mix-blend-multiply transition-opacity hover:opacity-100" />
+            <li key={i} className="flex h-32 w-64 shrink-0 items-center justify-center border-r border-ink/10 px-10" aria-hidden={i >= clientLogos.length}>
+              <img src={l.src} alt={l.name} loading="lazy" className="max-h-16 max-w-full w-auto object-contain" />
             </li>
           ))}
         </ul>
@@ -259,15 +258,15 @@ export function ClientMarquee() {
 
 export function CtaBand() {
   return (
-    <section className="grain relative overflow-hidden bg-primary-deep text-cream">
-      <RevealImage src={mood.p5} alt="" className="absolute inset-0 opacity-45" />
-      <div className="absolute inset-0 bg-hero" aria-hidden />
+    <section className="grain relative overflow-hidden bg-background text-foreground">
+      <RevealImage src={mood.p5} alt="" className="absolute inset-0" />
+      <div className="absolute inset-0 bg-hero-light" aria-hidden />
       <Container className="relative py-32 md:py-48">
-        <SectionLabel n="08" light>Start a project</SectionLabel>
-        <h2 className="mt-8 max-w-5xl text-6xl md:text-8xl xl:text-9xl">Let's build something <em className="text-accent">unforgettable.</em></h2>
+        <SectionLabel n="08">Start a project</SectionLabel>
+        <h2 className="mt-8 max-w-5xl text-6xl md:text-8xl xl:text-9xl">Let's build something <em className="text-accent-text">unforgettable.</em></h2>
         <div className="mt-12 flex flex-wrap gap-3">
           <SweepButton to="/contact" variant="gold" magnetic>Request a Quote</SweepButton>
-          <SweepButton to="/portfolio" variant="outline-light">See Our Work</SweepButton>
+          <SweepButton to="/portfolio" variant="outline">See Our Work</SweepButton>
         </div>
       </Container>
     </section>
