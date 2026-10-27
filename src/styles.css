@@ -264,6 +264,8 @@ html, body { overflow-x: clip; }
   align-items: flex-end;
   padding-bottom: 20px;
   animation: hero-marquee 48s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .home-hero-marquee-card {
   height: min(192px, 24svh);

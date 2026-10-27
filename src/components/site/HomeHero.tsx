@@ -1,17 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { homeHero, projects } from "@/lib/site-data";
+import { homeHero } from "@/lib/site-data";
 
 const FADE: Variants = {
   hidden: { opacity: 0, y: 12 },
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 20 } },
 };
 
-// Real project photos for the marquee band.
+// Lightweight copies of real project photos for the marquee band, so every card is loaded before it slides in.
+const stripFiles = import.meta.glob<string>("@/assets/hero-strip/*.webp", { eager: true, import: "default" });
 const marqueeSlugs = ["segen", "ngrt", "bac", "gibela", "artmar"];
-const marqueeImages = marqueeSlugs.flatMap(
-  (slug) => projects.find((p) => p.slug === slug)!.gallery.slice(0, 3),
+const marqueeImages = marqueeSlugs.flatMap((slug) =>
+  Object.entries(stripFiles)
+    .filter(([path]) => path.includes(`/${slug}-`))
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([, url]) => url),
 );
 // Duplicated so the loop is seamless.
 const loopImages = [...marqueeImages, ...marqueeImages];
@@ -81,7 +85,7 @@ export function HomeHero() {
         <div className="home-hero-marquee-track">
           {loopImages.map((src, i) => (
             <div key={i} className="home-hero-marquee-card">
-              <img src={src} alt="" loading="lazy" decoding="async" />
+              <img src={src} alt="" loading="eager" decoding="async" draggable={false} />
             </div>
           ))}
         </div>
