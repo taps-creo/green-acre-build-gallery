@@ -38,7 +38,7 @@ function Project() {
         <div className="absolute inset-0 bg-hero-light" />
         <Container className="relative flex h-full flex-col justify-end pb-16 text-foreground">
           <p className="eyebrow text-accent-text">{project.category}</p>
-          <h1 className="mt-4 max-w-5xl text-5xl leading-tight sm:text-6xl md:text-8xl"><KineticText text={project.name} /></h1>
+          <h1 className="mt-4 max-w-4xl text-5xl leading-tight sm:text-6xl md:text-8xl"><KineticText text={project.name} /></h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{project.summary}</p>
         </Container>
       </section>
