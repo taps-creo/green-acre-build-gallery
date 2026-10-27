@@ -19,16 +19,16 @@ const fan = fanOrder
     delay: Math.abs(i - 2) * 0.08,
   }));
 
-function FanCard({ card, index }: { card: (typeof fan)[number]; index: number }) {
+function FanCard({ card, index, reduce }: { card: (typeof fan)[number]; index: number; reduce: boolean }) {
   const [loaded, setLoaded] = useState(false);
   const { project, rotate, drop, delay } = card;
   return (
     <motion.div
       className="hero-fan-slot"
       style={{ zIndex: 5 - Math.abs(index - 2) }}
-      initial={{ x: `${(2 - index) * 100}%`, rotate: 0, y: 0 }}
+      initial={reduce ? false : { x: `${(2 - index) * 100}%`, rotate: 0, y: 0 }}
       animate={{ x: "0%", rotate, y: drop }}
-      transition={{ duration: 1.2, delay, ease: EASE }}
+      transition={reduce ? { duration: 0 } : { duration: 1.2, delay, ease: EASE }}
     >
       <Link
         to="/portfolio/$slug"
@@ -62,7 +62,8 @@ export function HomeHero() {
   // The fan drifts up slower than the text for a subtle parallax.
   const fanY = useTransform(scrollY, [0, 700], [0, 40]);
 
-  const visible = mobile ? fan.slice(1, 4) : fan;
+  // Mobile shows three cards in a shallower fan, centre card on top.
+  const visible = mobile ? fan.slice(1, 4).map((c) => ({ ...c, rotate: c.rotate / 2, drop: Math.abs(fan.indexOf(c) - 2) * 12 })) : fan;
 
   return (
     <section ref={ref} className="home-hero" aria-label="Green Acre Designs">
