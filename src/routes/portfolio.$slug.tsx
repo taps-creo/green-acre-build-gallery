@@ -51,7 +51,8 @@ function Project() {
             {([
               ["Client", project.details.client], ["Date", project.details.date],
               ["Location", project.details.location], ["Trade / Category", project.details.trade],
-              ["Stand size", project.details.size], ["Duration", project.details.duration],
+              ["Stand size", project.details.size],
+              ...(project.details.duration ? [["Duration", project.details.duration]] : []),
               ["Services delivered", project.details.services],
               ...(project.details.features ? [["Key features", project.details.features]] : []),
             ] as [string, string][]).map(([k, v]) => (
@@ -63,6 +64,11 @@ function Project() {
           </dl>
         </div>
       </Container>
+      {project.video && (
+        <Container className="pb-12">
+          <video src={project.video} className="aspect-video w-full rounded-sm bg-stone object-cover" controls playsInline loop preload="metadata" aria-label={`${project.name} stand video`} />
+        </Container>
+      )}
       <div className="flex snap-x gap-5 overflow-x-auto px-5 pb-24 md:px-10" aria-label="Gallery">
         {project.gallery.map((g, i) => (
           <img key={i} src={g} alt={`${project.name} gallery image ${i + 1}`} loading="lazy" className="h-64 w-auto max-w-[85vw] shrink-0 snap-center rounded-sm object-contain md:h-[60vh]" />
