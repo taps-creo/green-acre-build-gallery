@@ -158,7 +158,7 @@ html, body { overflow-x: clip; }
 
 .showreel-video { filter: brightness(1.08); }
 
-/* Homepage hero: centred editorial layout with an infinite marquee of real project photos. */
+/* Homepage hero: editorial copy beside an interactive 3D exhibition stand. */
 .home-hero {
   --hero-green: #1F3D2B;
   --hero-green-hover: #275038;
@@ -301,6 +301,7 @@ html, body { overflow-x: clip; }
   }
   .home-hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
   .home-hero-stage { height: min(72svh, 620px); }
+  .home-hero-title { font-size: clamp(40px, 4.1vw, 64px); }
   .home-hero-meta { font-size: 11px; }
 }
 @media (max-width: 1023px) {
