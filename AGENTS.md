@@ -11,7 +11,8 @@
 
 - Site content (services, projects, contact, image URLs) lives in src/lib/site-data.ts; pages read from it so copy changes happen in one place.
 - Legal notices use standalone content routes and a shared LegalPage layout so footer and form links resolve to readable policies.
-- Contact requests use a validated server function and a private contact_submissions table with no visitor read access. Store before any future owner email send so delivery failure cannot lose an enquiry.
+- Contact requests use a validated server function and a private contact_submissions table with no visitor read access. Store before sending the fixed owner notification through the managed email helper so delivery failure cannot lose an enquiry.
+- App emails use the managed template registry and synchronous send helper only. Do not add email queues or email database tables because delivery is managed by Lovable.
 - Real client photography lives as lovable-assets pointers in src/assets/real/ and is selected through site data for projects and the homepage hero; other sections use generated imagery.
 - Motion respects prefers-reduced-motion and reveals render visible before hydration (see src/components/site/motion.tsx).
 - Page heroes use the shared light image overlay with dark typography, and the header uses the dark official logo on a light surface so navigation stays legible across routes.
