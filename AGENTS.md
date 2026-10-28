@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Site content (services, projects, contact, image URLs) lives in src/lib/site-data.ts; pages read from it so copy changes happen in one place.
+- Sitemap static URLs derive from explicit route staticData.sitemap decisions. Project URLs derive from the public site-data collection through typed router locations so new public pages stay discoverable without exposing internal endpoints. Omit lastmod unless authoritative page-specific timestamps exist.
 - Legal notices use standalone content routes and a shared LegalPage layout so footer and form links resolve to readable policies.
 - Contact requests use a validated server function and a private contact_submissions table with no visitor read access. Store before sending the fixed owner notification through the managed email helper so delivery failure cannot lose an enquiry.
 - App emails use the managed template registry and synchronous send helper only. Do not add email queues or email database tables because delivery is managed by Lovable.

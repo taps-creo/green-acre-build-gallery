@@ -3,6 +3,7 @@ import { LegalPage } from "@/components/site/LegalPage";
 import { contact } from "@/lib/site-data";
 
 export const Route = createFileRoute("/cookie-policy")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Cookie Policy | Green Acre Designs" },
     { name: "description", content: "Cookies and external website services used by Green Acre Designs and your browser choices." },

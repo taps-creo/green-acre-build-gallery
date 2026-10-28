@@ -3,6 +3,7 @@ import { LegalPage } from "@/components/site/LegalPage";
 import { contact } from "@/lib/site-data";
 
 export const Route = createFileRoute("/terms-of-use")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Website Terms & Disclaimer | Green Acre Designs" },
     { name: "description", content: "Website use and quotation enquiries at Green Acre Designs. South African law and mandatory consumer rights." },

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Container, CtaBand, ProjectGrid, SectionLabel } from "@/components/site/Sections";
 
 export const Route = createFileRoute("/portfolio/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Projects | Green Acre Designs" },

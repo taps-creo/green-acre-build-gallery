@@ -3,6 +3,7 @@ import { LegalPage } from "@/components/site/LegalPage";
 import { contact } from "@/lib/site-data";
 
 export const Route = createFileRoute("/privacy-policy")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Privacy Policy | Green Acre Designs" },
     { name: "description", content: "How Green Acre Designs handles enquiries and personal information under POPIA and applicable data protection laws." },

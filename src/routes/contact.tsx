@@ -13,6 +13,7 @@ import { contactSubmissionSchema } from "@/lib/contact";
 import { submitContactRequest } from "@/lib/contact.functions";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Request a Quote | Green Acre Designs" },

@@ -7,6 +7,7 @@ import { Reveal, RevealImage } from "@/components/site/motion";
 import { Container, CtaBand, PageHero, ProcessScrolly } from "@/components/site/Sections";
 
 export const Route = createFileRoute("/services")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Services | Green Acre Designs" },
