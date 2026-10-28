@@ -8,7 +8,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { loadEnv } from "vite";
 import path from "node:path";
 
-export default ({ mode }: { mode: string; command: 'build' | 'serve' }) => {
+export default ({ mode, command }: { mode: string; command: 'build' | 'serve' }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ""));
   return defineConfig({
     vite: {
@@ -25,5 +25,5 @@ export default ({ mode }: { mode: string; command: 'build' | 'serve' }) => {
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  })({ mode, command: mode === 'production' ? 'build' : 'serve' });
+  })({ mode, command });
 };
