@@ -19,4 +19,5 @@
 - [x] Add South African privacy and website policies with a contact-form notice.
 - [x] Replace simulated contact submissions with private stored requests and verify submission through the contact form.
 - [x] Set up managed sending and contact-owner email template for notify.greenacredesigns.co.za.
+- [x] Send notifications only to the owner. Visitors see an on-screen thank-you message without receiving email.
 - [ ] Confirm live owner email delivery to info@greenacredesigns.co.za. Blocked: sender DNS verification and publication of the prepared contact notification.

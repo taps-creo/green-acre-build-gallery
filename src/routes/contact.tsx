@@ -144,7 +144,7 @@ function QuoteForm() {
                 <motion.path d="M15 27l7 7 15-15" fill="none" className="stroke-primary" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.6, duration: 0.5 }} />
               </svg>
               <h3 className="mt-8 text-4xl">Thank you {data.name?.split(" ")[0]}.</h3>
-              <p className="mt-3 text-muted-foreground">Your request has been saved for our team to review.</p>
+              <p className="mt-3 text-muted-foreground">Your request has been saved. Someone from our team will be in touch.</p>
               <p className="mt-3 break-all text-xs text-muted-foreground">Reference: {requestId}</p>
             </div>
           )}
