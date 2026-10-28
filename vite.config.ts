@@ -8,10 +8,10 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { loadEnv } from "vite";
 import path from "node:path";
 
-export default defineConfig({
-  vite: ({ mode }) => {
-    Object.assign(process.env, loadEnv(mode, process.cwd(), ""));
-    return {
+export default ({ mode }: { mode: string; command: 'build' | 'serve' }) => {
+  Object.assign(process.env, loadEnv(mode, process.cwd(), ""));
+  return defineConfig({
+    vite: {
       resolve: {
         alias: {
           "entities/lib/decode.js": path.resolve(process.cwd(), "node_modules/entities/lib/decode.js"),
@@ -19,11 +19,11 @@ export default defineConfig({
           entities: path.resolve(process.cwd(), "node_modules/entities"),
         },
       },
-    };
-  },
+    },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-});
+  })({ mode, command: mode === 'production' ? 'build' : 'serve' });
+};

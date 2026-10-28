@@ -17,7 +17,7 @@ describe('Contact owner notifications', () => {
     expect(send).toHaveBeenCalledWith('contact-owner-notification', 'info@greenacredesigns.co.za', expect.objectContaining({ idempotencyKey: 'contact-owner-notification-request-123', replyTo: 'test@example.com' }))
   })
   it('does not fail a saved enquiry when sending is unavailable', async () => {
-    send.mockRejectedValue(new Error('domain_not_verified'))
+    send.mockRejectedValue({ code: 'domain_not_verified' })
     await expect(notifyContactOwner('request-123', input)).resolves.toEqual({ sent: false, reason: 'send_unavailable' })
   })
   it('does not retry a suppressed recipient', async () => {
