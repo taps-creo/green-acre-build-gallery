@@ -16,5 +16,6 @@
 - [x] Slightly brighten the showreel and verify desktop and mobile.
 - [x] Rebuild homepage hero to the uploaded brief and verify mobile, desktop, navigation and reduced motion.
 - [x] Replace Stralt cover with a clearer video still and place Stralt then Vogelsang at the top of Projects.
-- [ ] Add South African privacy and website policies with a contact-form notice.
-- [ ] Replace simulated contact submissions with stored requests and configure owner notifications to info@greenacredesigns.co.za. Email sending waits on verified sender domain.
+- [x] Add South African privacy and website policies with a contact-form notice.
+- [x] Replace simulated contact submissions with private stored requests and verify submission through the contact form.
+- [ ] Turn on owner email notifications to info@greenacredesigns.co.za. Blocked: sender domain must be configured and verified first.
