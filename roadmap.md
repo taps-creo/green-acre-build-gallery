@@ -18,4 +18,5 @@
 - [x] Replace Stralt cover with a clearer video still and place Stralt then Vogelsang at the top of Projects.
 - [x] Add South African privacy and website policies with a contact-form notice.
 - [x] Replace simulated contact submissions with private stored requests and verify submission through the contact form.
-- [ ] Turn on owner email notifications to info@greenacredesigns.co.za. Blocked: sender domain must be configured and verified first.
+- [x] Set up managed sending and contact-owner email template for notify.greenacredesigns.co.za.
+- [ ] Confirm live owner email delivery to info@greenacredesigns.co.za. Blocked: sender DNS verification and publication of the prepared contact notification.

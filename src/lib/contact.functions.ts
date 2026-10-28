@@ -32,5 +32,7 @@ export const submitContactRequest = createServerFn({ method: "POST" })
       .select("id")
       .single();
     if (error) throw new Error("Unable to submit right now");
+    const { notifyContactOwner } = await import('./contact-notification.server');
+    await notifyContactOwner(row.id, data);
     return { ok: true as const, id: row.id };
   });
