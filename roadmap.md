@@ -21,4 +21,4 @@
 - [x] Set up managed sending and contact-owner email template for notify.greenacredesigns.co.za.
 - [x] Send notifications only to the owner. Visitors see an on-screen thank-you message without receiving email.
 - [ ] Confirm live owner email delivery to info@greenacredesigns.co.za. Blocked: sender DNS verification and publication of the prepared contact notification.
-- [ ] Add and verify the approved public-page sitemap and robots.txt reference from the SEO review.
+- [x] Add and verify the approved public-page sitemap and robots.txt reference from the SEO review.
