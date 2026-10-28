@@ -7,6 +7,7 @@ import { HomeHero } from "@/components/site/HomeHero";
 import showreel from "@/assets/green-acre.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Green Acre Designs | Exhibition Stands | Stages & Retail Spaces" },

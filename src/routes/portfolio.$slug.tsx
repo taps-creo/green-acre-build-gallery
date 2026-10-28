@@ -5,6 +5,7 @@ import { KineticText, ParallaxImage, Reveal } from "@/components/site/motion";
 import { Container, CtaBand } from "@/components/site/Sections";
 
 export const Route = createFileRoute("/portfolio/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const i = projects.findIndex((p) => p.slug === params.slug);
     if (i < 0) throw notFound();
