@@ -14,7 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_submissions: {
+        Row: {
+          budget: string
+          company: string | null
+          created_at: string
+          description: string
+          email: string
+          id: string
+          name: string
+          notification_recipient: string
+          phone: string
+          privacy_acknowledged: boolean
+          privacy_version: string
+          project_type: string
+          timeline: string
+        }
+        Insert: {
+          budget: string
+          company?: string | null
+          created_at?: string
+          description: string
+          email: string
+          id?: string
+          name: string
+          notification_recipient?: string
+          phone: string
+          privacy_acknowledged?: boolean
+          privacy_version?: string
+          project_type: string
+          timeline: string
+        }
+        Update: {
+          budget?: string
+          company?: string | null
+          created_at?: string
+          description?: string
+          email?: string
+          id?: string
+          name?: string
+          notification_recipient?: string
+          phone?: string
+          privacy_acknowledged?: boolean
+          privacy_version?: string
+          project_type?: string
+          timeline?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
