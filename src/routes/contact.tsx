@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion } from "framer-motion";
 import { Clock, Loader2, Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
@@ -7,6 +8,9 @@ import { cn } from "@/lib/utils";
 import { contact, mood, services } from "@/lib/site-data";
 import { Container, PageHero } from "@/components/site/Sections";
 import { SweepButton } from "@/components/site/Buttons";
+import { Button } from "@/components/ui/button";
+import { contactSubmissionSchema } from "@/lib/contact";
+import { submitContactRequest } from "@/lib/contact.functions";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -36,12 +40,6 @@ const step3 = z.object({
 });
 type Data = Record<string, string>;
 
-/** Placeholder submit handler, connect the client's email service here (e.g. a server function that sends to info@greenacredesigns.co.za). */
-async function submitQuote(_data: Data) {
-  await new Promise((r) => setTimeout(r, 1400));
-  return { ok: true };
-}
-
 function Field({ label, name, data, set, errors, type = "text", as }: { label: string; name: string; data: Data; set: (k: string, v: string) => void; errors: Data; type?: string; as?: "textarea" }) {
   const cls = cn("mt-2 w-full border-b bg-transparent py-3 text-lg outline-none transition-colors focus:border-primary", errors[name] && "border-destructive");
   return (
@@ -59,7 +57,7 @@ function Choice({ options, value, onChange }: { options: string[]; value?: strin
   return (
     <div className="mt-3 flex flex-wrap gap-2">
       {options.map((o) => (
-        <button type="button" key={o} onClick={() => onChange(o)} aria-pressed={value === o} className={cn("border px-4 py-2.5 text-sm transition-all active:scale-95", value === o ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground")}>{o}</button>
+        <Button variant="outline" type="button" key={o} onClick={() => onChange(o)} aria-pressed={value === o} className={cn("h-auto whitespace-normal px-4 py-2.5 text-sm transition-all active:scale-95", value === o ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground")}>{o}</Button>
       ))}
     </div>
   );
@@ -70,6 +68,11 @@ function QuoteForm() {
   const [data, setData] = useState<Data>({});
   const [errors, setErrors] = useState<Data>({});
   const [loading, setLoading] = useState(false);
+  const [privacyAcknowledged, setPrivacyAcknowledged] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [submissionError, setSubmissionError] = useState("");
+  const [requestId, setRequestId] = useState("");
+  const sendRequest = useServerFn(submitContactRequest);
   const set = (k: string, v: string) => { setData((d) => ({ ...d, [k]: v })); setErrors((e) => ({ ...e, [k]: "" })); };
   const schemas = [step1, step2, step3];
   const validate = () => {
@@ -83,14 +86,27 @@ function QuoteForm() {
   const next = async () => {
     if (!validate()) return;
     if (step < 2) return setStep(step + 1);
+    const parsed = contactSubmissionSchema.safeParse({ ...data, privacyAcknowledged, website });
+    if (!parsed.success) {
+      setSubmissionError(privacyAcknowledged ? "Please check your details. The phone number must contain only phone characters." : "Please acknowledge the privacy notice before submitting.");
+      return;
+    }
+    setSubmissionError("");
     setLoading(true);
-    await submitQuote(data);
-    setLoading(false);
-    setStep(3);
+    try {
+      const result = await sendRequest({ data: parsed.data });
+      setRequestId(result.id);
+      setStep(3);
+    } catch {
+      setSubmissionError("Your request could not be submitted. Please try again later or contact us at info@greenacredesigns.co.za.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="border bg-card p-8 md:p-12">
+    <div className="border bg-card p-5 sm:p-8 md:p-12">
+      <label className="sr-only" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
       <div className="flex justify-between text-xs text-muted-foreground"><span>Step {Math.min(step + 1, 4)} of 4</span><span>{["Your details", "Project type", "Project scope", "Done"][step]}</span></div>
       <div className="mt-3 h-1 overflow-hidden rounded-full bg-secondary"><motion.div className="h-full bg-accent" animate={{ width: `${((step + 1) / 4) * 100}%` }} transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.6 }} /></div>
       <AnimatePresence mode="wait">
@@ -112,6 +128,14 @@ function QuoteForm() {
             <div><span className="eyebrow text-muted-foreground">Budget range</span><Choice options={["Under R50k", "R50k – R150k", "R150k – R500k", "R500k+"]} value={data.budget} onChange={(v) => set("budget", v)} />{errors.budget && <p role="alert" className="mt-2 text-sm text-destructive">{errors.budget}</p>}</div>
             <div><span className="eyebrow text-muted-foreground">Timeline</span><Choice options={["Under 1 month", "1 – 3 months", "3 – 6 months", "Flexible"]} value={data.timeline} onChange={(v) => set("timeline", v)} />{errors.timeline && <p role="alert" className="mt-2 text-sm text-destructive">{errors.timeline}</p>}</div>
             <Field label="Project description" name="description" as="textarea" {...{ data, set, errors }} />
+            <div className="border-t pt-6 text-sm leading-relaxed text-muted-foreground">
+              <p>We use your details to respond to your enquiry and prepare a quotation. Your request is stored securely. Required fields are needed to process the request. Please do not include sensitive personal information.</p>
+              <p className="mt-3">Submitting this form does not confirm a booking or create a contract. It does not subscribe you to marketing. See our <Link to="/privacy-policy" className="text-foreground underline underline-offset-4">Privacy Policy</Link> and <Link to="/terms-of-use" className="text-foreground underline underline-offset-4">Terms & Disclaimer</Link>.</p>
+              <label className="mt-5 flex items-start gap-3 text-foreground">
+                <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-primary" checked={privacyAcknowledged} onChange={(e) => { setPrivacyAcknowledged(e.target.checked); setSubmissionError(""); }} />
+                <span>I have read the privacy notice and understand how my enquiry details will be used.</span>
+              </label>
+            </div>
           </>)}
           {step === 3 && (
             <div className="py-10 text-center">
@@ -119,15 +143,17 @@ function QuoteForm() {
                 <motion.circle cx="26" cy="26" r="24" fill="none" className="stroke-accent" strokeWidth="2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7 }} />
                 <motion.path d="M15 27l7 7 15-15" fill="none" className="stroke-primary" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.6, duration: 0.5 }} />
               </svg>
-              <h3 className="mt-8 text-4xl">Thank you, {data.name?.split(" ")[0]}.</h3>
-              <p className="mt-3 text-muted-foreground">Your request is in. Our team will be in touch within one business day.</p>
+              <h3 className="mt-8 text-4xl">Thank you {data.name?.split(" ")[0]}.</h3>
+              <p className="mt-3 text-muted-foreground">Your request has been saved for our team to review.</p>
+              <p className="mt-3 break-all text-xs text-muted-foreground">Reference: {requestId}</p>
             </div>
           )}
         </motion.div>
       </AnimatePresence>
+      {submissionError && <p role="alert" className="mt-6 text-sm text-destructive">{submissionError}</p>}
       {step < 3 && (
         <div className="mt-12 flex items-center justify-between">
-          {step > 0 ? <button onClick={() => setStep(step - 1)} className="link-draw font-display text-sm">Back</button> : <span />}
+          {step > 0 ? <Button variant="link" disabled={loading} onClick={() => { setStep(step - 1); setSubmissionError(""); }} className="font-display text-sm">Back</Button> : <span />}
           <SweepButton onClick={next} disabled={loading}>
             {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending</> : step === 2 ? "Submit request" : "Continue"}
           </SweepButton>
