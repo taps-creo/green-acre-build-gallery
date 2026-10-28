@@ -43,9 +43,9 @@ export function Footer() {
         <div className="flex flex-col gap-4 border-t border-border py-6 text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p className="eyebrow">© 2026 Green Acre Designs. All rights reserved.</p>
           <div className="eyebrow flex flex-wrap gap-6">
-            <a href="#" className="link-draw">Terms of Use</a>
-            <a href="#" className="link-draw">Privacy Policy</a>
-            <a href="#" className="link-draw">Environmental Policy</a>
+            <Link to="/terms-of-use" className="link-draw">Terms & Disclaimer</Link>
+            <Link to="/privacy-policy" className="link-draw">Privacy Policy</Link>
+            <Link to="/cookie-policy" className="link-draw">Cookie Policy</Link>
           </div>
         </div>
       </div>

@@ -158,6 +158,11 @@ html, body { overflow-x: clip; }
 
 .showreel-video { filter: brightness(1.08); }
 
+.legal-copy h2 { margin-top: 2.5rem; margin-bottom: 1rem; font-size: 1.75rem; line-height: 1.2; letter-spacing: 0; }
+.legal-copy h2:first-child { margin-top: 0; }
+.legal-copy p { margin-top: 1rem; color: var(--muted-foreground); line-height: 1.8; overflow-wrap: anywhere; }
+.legal-copy a { color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
+
 /* Homepage hero: editorial copy beside an interactive 3D exhibition stand. */
 .home-hero {
   --hero-green: #1F3D2B;
