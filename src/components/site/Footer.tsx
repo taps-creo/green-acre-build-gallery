@@ -40,12 +40,12 @@ export function Footer() {
             <p className="mt-6 text-sm text-muted-foreground">{contact.hours}</p>
           </div>
         </div>
-        <div className="flex flex-col gap-4 border-t border-border py-6 text-muted-foreground md:flex-row md:items-center md:justify-between">
-          <p className="eyebrow">© 2026 Green Acre Designs. All rights reserved.</p>
-          <div className="eyebrow flex flex-wrap gap-6">
-            <Link to="/terms-of-use" className="link-draw">Terms & Disclaimer</Link>
-            <Link to="/privacy-policy" className="link-draw">Privacy Policy</Link>
-            <Link to="/cookie-policy" className="link-draw">Cookie Policy</Link>
+        <div className="flex flex-col gap-5 border-t border-border pb-24 pt-6 text-muted-foreground md:flex-row md:items-center md:justify-between md:pb-6">
+          <p className="eyebrow text-[0.62rem] leading-relaxed sm:text-xs">© 2026 Green Acre Designs. All rights reserved.</p>
+          <div className="eyebrow flex flex-col gap-3 text-[0.62rem] sm:flex-row sm:flex-wrap sm:gap-6 sm:text-xs">
+            <Link to="/terms-of-use" className="link-draw w-fit">Terms & Disclaimer</Link>
+            <Link to="/privacy-policy" className="link-draw w-fit">Privacy Policy</Link>
+            <Link to="/cookie-policy" className="link-draw w-fit">Cookie Policy</Link>
           </div>
         </div>
       </div>
