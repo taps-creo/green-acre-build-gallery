@@ -1,21 +1,49 @@
 import { OWNER_NOTIFICATION_EMAIL, type ContactSubmission } from './contact'
-import { sendTemplateEmail } from './email-templates/send-email'
 
-// A saved enquiry remains successful even while DNS or delivery is unavailable.
+// Owner alerts are relayed by FormSubmit (no sender domain needed). The enquiry is
+// already saved before this runs, so a relay failure never loses it.
+export function buildOwnerAlert(id: string, data: ContactSubmission) {
+  return {
+    url: `https://formsubmit.co/ajax/${OWNER_NOTIFICATION_EMAIL}`,
+    body: {
+      _subject: `${data.name} made an enquiry about ${data.type}`,
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: data.email,
+      Name: data.name,
+      Company: data.company || '-',
+      Email: data.email,
+      Phone: data.phone,
+      'Project type': data.type,
+      Budget: data.budget,
+      Timeline: data.timeline,
+      Message: data.description,
+      Reference: id,
+    },
+  }
+}
+
 export async function notifyContactOwner(id: string, data: ContactSubmission) {
+  const { url, body } = buildOwnerAlert(id, data)
   try {
-    return await sendTemplateEmail('contact-owner-notification', OWNER_NOTIFICATION_EMAIL, {
-      idempotencyKey: `contact-owner-notification-${id}`,
-      replyTo: data.email,
-      templateData: {
-        reference: id, name: data.name, company: data.company, email: data.email,
-        phone: data.phone, projectType: data.type, budget: data.budget,
-        timeline: data.timeline, description: data.description,
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Origin: 'https://greenacredesigns.co.za',
+        Referer: 'https://greenacredesigns.co.za/contact',
       },
+      body: JSON.stringify(body),
     })
+    const json = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string }
+    if (!res.ok || String(json.success) !== 'true') {
+      console.warn('Contact enquiry saved. Owner alert relay replied:', res.status, json.message ?? '')
+      return { sent: false as const }
+    }
+    return { sent: true as const }
   } catch {
-    // Never expose the enquiry or recipient details in logs.
-    console.warn('Contact enquiry saved. Owner email was not accepted for sending.')
-    return { sent: false as const, reason: 'send_unavailable' as const }
+    console.warn('Contact enquiry saved. Owner alert relay unreachable.')
+    return { sent: false as const }
   }
 }

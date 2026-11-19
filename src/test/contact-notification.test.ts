@@ -1,24 +1,19 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { contactSubmissionSchema } from '@/lib/contact'
-import { template } from '@/lib/email-templates/contact-owner-notification'
+import { buildOwnerAlert, notifyContactOwner } from '@/lib/contact-notification.server'
 
-const send = vi.hoisted(() => vi.fn())
-vi.mock('@/lib/email-templates/send-email', () => ({ sendTemplateEmail: send }))
-import { notifyContactOwner } from '@/lib/contact-notification.server'
+const input = contactSubmissionSchema.parse({ name: 'John Doe', email: 'test@example.com', phone: '+27 65 000 0000', type: 'Exhibition stand', budget: 'Under R50k', timeline: 'Flexible', description: 'Testing the owner alert', privacyAcknowledged: true })
 
-const input = contactSubmissionSchema.parse({ name: 'Test enquiry', email: 'test@example.com', phone: '+27 65 000 0000', type: 'Exhibition stand', budget: 'Under R50k', timeline: 'Flexible', description: 'Testing the owner notification', privacyAcknowledged: true })
-
-describe('Contact owner notifications', () => {
-  beforeEach(() => send.mockReset())
-  it('fixes the destination to the Green Acre inbox', async () => {
-    send.mockResolvedValue({ sent: true })
-    await notifyContactOwner('request-123', input)
-    expect(template.to).toBe('info@greenacredesigns.co.za')
-    expect(send).toHaveBeenCalledWith('contact-owner-notification', 'info@greenacredesigns.co.za', expect.objectContaining({ idempotencyKey: 'contact-owner-notification-request-123', replyTo: 'test@example.com' }))
+describe('Contact owner alerts', () => {
+  afterEach(() => vi.unstubAllGlobals())
+  it('goes to the Green Acre inbox with a name and topic subject', () => {
+    const { url, body } = buildOwnerAlert('r1', input)
+    expect(url).toBe('https://formsubmit.co/ajax/info@greenacredesigns.co.za')
+    expect(body._subject).toBe('John Doe made an enquiry about Exhibition stand')
+    expect(body._replyto).toBe('test@example.com')
   })
-  it('does not retry a suppressed recipient', async () => {
-    send.mockResolvedValue({ sent: false, reason: 'recipient_suppressed' })
-    expect(await notifyContactOwner('request-123', input)).toEqual({ sent: false, reason: 'recipient_suppressed' })
-    expect(send).toHaveBeenCalledTimes(1)
+  it('does not throw when the relay fails', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('down')))
+    expect(await notifyContactOwner('r1', input)).toEqual({ sent: false })
   })
 })
