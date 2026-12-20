@@ -30,6 +30,7 @@ export type Database = {
           project_type: string
           timeline: string
         }
+        ComputedFields: never
         Insert: {
           budget: string
           company?: string | null
