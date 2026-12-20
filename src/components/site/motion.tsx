@@ -1,13 +1,43 @@
 import { useIsMobile } from "@/hooks/use-mobile";
-import { motion, useInView, useReducedMotion, useScroll, useTransform, useMotionValue, useSpring, animate } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  useMotionValue,
+  useSpring,
+  animate,
+} from "framer-motion";
 import { useHydrated } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+// Media preferences are unknown on the server. Keep the first client render identical.
+export function useHydratedReducedMotion() {
+  const hydrated = useHydrated();
+  const reduce = useReducedMotion();
+  return hydrated && !!reduce;
+}
+
 /** Scroll reveal. Content stays visible before hydration / without JS. */
-export function Reveal({ children, className, delay = 0, blur = false, y = 32, immediate = false }: { children: ReactNode; className?: string; delay?: number; blur?: boolean; y?: number; immediate?: boolean }) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  blur = false,
+  y = 32,
+  immediate = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  blur?: boolean;
+  y?: number;
+  immediate?: boolean;
+}) {
   const hydrated = useHydrated();
   const reduce = useReducedMotion();
   if (!hydrated || reduce) return <div className={className}>{children}</div>;
@@ -15,7 +45,9 @@ export function Reveal({ children, className, delay = 0, blur = false, y = 32, i
     <motion.div
       className={className}
       initial={{ opacity: 0, y, filter: blur ? "blur(10px)" : "blur(0px)" }}
-      {...(immediate ? { animate: { opacity: 1, y: 0, filter: "blur(0px)" } } : { whileInView: { opacity: 1, y: 0, filter: "blur(0px)" } })}
+      {...(immediate
+        ? { animate: { opacity: 1, y: 0, filter: "blur(0px)" } }
+        : { whileInView: { opacity: 1, y: 0, filter: "blur(0px)" } })}
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ duration: 0.9, delay, ease: EASE }}
     >
@@ -25,7 +57,17 @@ export function Reveal({ children, className, delay = 0, blur = false, y = 32, i
 }
 
 /** Character-by-character staggered rise. */
-export function KineticText({ text, className, delay = 0, charClassName }: { text: string; className?: string; delay?: number; charClassName?: string }) {
+export function KineticText({
+  text,
+  className,
+  delay = 0,
+  charClassName,
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+  charClassName?: string;
+}) {
   const hydrated = useHydrated();
   const reduce = useReducedMotion();
   if (!hydrated || reduce) return <span className={className}>{text}</span>;
@@ -38,7 +80,10 @@ export function KineticText({ text, className, delay = 0, charClassName }: { tex
           {w.split("").map((c) => {
             const i = idx++;
             return (
-              <span key={i} className="inline-block overflow-x-clip overflow-y-clip px-[0.2em] pb-[0.15em] pt-[0.12em] -mx-[0.2em] -my-[0.12em] align-bottom [overflow-clip-margin:0.2em]">
+              <span
+                key={i}
+                className="inline-block overflow-x-clip overflow-y-clip px-[0.2em] pb-[0.15em] pt-[0.12em] -mx-[0.2em] -my-[0.12em] align-bottom [overflow-clip-margin:0.2em]"
+              >
                 <motion.span
                   className={cn("inline-block", charClassName)}
                   initial={{ y: "110%" }}
@@ -67,14 +112,32 @@ export function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
     const c = animate(0, to, { duration: 1.8, ease: EASE, onUpdate: (n) => setV(Math.round(n)) });
     return () => c.stop();
   }, [inView, reduce, to]);
-  return <span ref={ref}>{v}{suffix}</span>;
+  return (
+    <span ref={ref}>
+      {v}
+      {suffix}
+    </span>
+  );
 }
 
 /** Image parallax inside an overflow-hidden frame. speed 0.8 = moves at 0.8x scroll. */
-export function ParallaxImage({ src, alt, className, speed = 0.8, eager = false }: { src: string; alt: string; className?: string; speed?: number; eager?: boolean }) {
+export function ParallaxImage({
+  src,
+  alt,
+  className,
+  speed = 0.8,
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  speed?: number;
+  eager?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
-  const reduce = useReducedMotion() || isMobile;
+  const hydrated = useHydrated();
+  const reduce = useHydratedReducedMotion() || isMobile;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const range = (1 - speed) * 100;
   const y = useTransform(scrollYProgress, [0, 1], [`-${range / 2}%`, `${range / 2}%`]);
@@ -84,7 +147,7 @@ export function ParallaxImage({ src, alt, className, speed = 0.8, eager = false 
         src={src}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
-        style={reduce ? {} : { y, scale: 1 + range / 100 }}
+        style={!hydrated || reduce ? {} : { y, scale: 1 + range / 100 }}
         className="absolute inset-0 h-full w-full object-cover"
       />
     </div>
@@ -92,7 +155,13 @@ export function ParallaxImage({ src, alt, className, speed = 0.8, eager = false 
 }
 
 /** Magnetic pull toward cursor. */
-export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; strength?: number }) {
+export function Magnetic({
+  children,
+  strength = 0.35,
+}: {
+  children: ReactNode;
+  strength?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 15 });
@@ -108,7 +177,10 @@ export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; s
         x.set((e.clientX - r.left - r.width / 2) * strength);
         y.set((e.clientY - r.top - r.height / 2) * strength);
       }}
-      onMouseLeave={() => { x.set(0); y.set(0); }}
+      onMouseLeave={() => {
+        x.set(0);
+        y.set(0);
+      }}
     >
       {children}
     </motion.div>
@@ -120,7 +192,19 @@ export function SkeletonBlock({ className }: { className?: string }) {
 }
 
 /** Image that wipes up into view (clip-path) with a gentle scale settle and parallax. */
-export function RevealImage({ src, alt, className, caption, eager = false }: { src: string; alt: string; className?: string; caption?: string; eager?: boolean }) {
+export function RevealImage({
+  src,
+  alt,
+  className,
+  caption,
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  caption?: string;
+  eager?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const hydrated = useHydrated();
   const reduce = useReducedMotion();
@@ -136,9 +220,19 @@ export function RevealImage({ src, alt, className, caption, eager = false }: { s
         viewport={{ once: true, margin: "-10% 0px" }}
         transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
       >
-        <motion.img src={src} alt={alt} loading={eager ? "eager" : "lazy"} style={animated ? { y, scale: 1.14 } : {}} className="h-full w-full object-cover" />
+        <motion.img
+          src={src}
+          alt={alt}
+          loading={eager ? "eager" : "lazy"}
+          style={animated ? { y, scale: 1.14 } : {}}
+          className="h-full w-full object-cover"
+        />
       </motion.div>
-      {caption && <figcaption className="eyebrow absolute bottom-4 left-4 bg-cream/90 px-3 py-1.5 text-ink">{caption}</figcaption>}
+      {caption && (
+        <figcaption className="eyebrow absolute bottom-4 left-4 bg-cream/90 px-3 py-1.5 text-ink">
+          {caption}
+        </figcaption>
+      )}
     </figure>
   );
 }

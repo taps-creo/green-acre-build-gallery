@@ -1,9 +1,10 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { homeHero } from "@/lib/site-data";
 
 import { StandSketch } from "./StandSketch";
+import { useHydratedReducedMotion } from "./motion";
 
 const FADE: Variants = {
   hidden: { opacity: 0, y: 12 },
@@ -23,8 +24,9 @@ function TitleLine({ words, goldLast }: { words: string[]; goldLast?: boolean })
 }
 
 export function HomeHero() {
-  const reduce = useReducedMotion();
-  const initial = reduce ? false : "hidden";
+  const hydrated = useHydrated();
+  const reduce = useHydratedReducedMotion();
+  const initial = !hydrated || reduce ? false : "hidden";
 
   return (
     <section className="home-hero" aria-label="Green Acre Designs">
@@ -36,17 +38,32 @@ export function HomeHero() {
           <motion.h1
             initial={initial}
             animate="show"
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } } }}
+            variants={{
+              hidden: {},
+              show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } },
+            }}
             className="home-hero-title"
             aria-label="We Don't Just Build Stands. We Build Experiences."
           >
             <TitleLine words={["We", "Don't", "Just", "Build", "Stands."]} />
             <TitleLine words={["We", "Build", "Experiences."]} goldLast />
           </motion.h1>
-          <motion.p initial={initial} animate="show" variants={FADE} transition={{ delay: 0.5 }} className="home-hero-body">
+          <motion.p
+            initial={initial}
+            animate="show"
+            variants={FADE}
+            transition={{ delay: 0.5 }}
+            className="home-hero-body"
+          >
             {homeHero.body}
           </motion.p>
-          <motion.div initial={initial} animate="show" variants={FADE} transition={{ delay: 0.65 }} className="home-hero-actions">
+          <motion.div
+            initial={initial}
+            animate="show"
+            variants={FADE}
+            transition={{ delay: 0.65 }}
+            className="home-hero-actions"
+          >
             <Link to="/contact" className="home-hero-btn home-hero-btn-primary">
               <span>Request a Quote</span>
               <ArrowRight className="home-hero-btn-arrow" size={16} strokeWidth={2} />

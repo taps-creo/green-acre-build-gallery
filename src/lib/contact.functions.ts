@@ -12,7 +12,8 @@ export const submitContactRequest = createServerFn({ method: "POST" })
       .eq("email", data.email.toLowerCase())
       .gte("created_at", since);
     if (limitError) throw new Error("Unable to submit right now");
-    if ((count ?? 0) >= 3) throw new Error("Please wait a few minutes before sending another request");
+    if ((count ?? 0) >= 3)
+      throw new Error("Please wait a few minutes before sending another request");
 
     const { data: row, error } = await supabaseAdmin
       .from("contact_submissions")
@@ -32,7 +33,7 @@ export const submitContactRequest = createServerFn({ method: "POST" })
       .select("id")
       .single();
     if (error) throw new Error("Unable to submit right now");
-    const { notifyContactOwner } = await import('./contact-notification.server');
+    const { notifyContactOwner } = await import("./contact-notification.server");
     await notifyContactOwner(row.id, data);
     return { ok: true as const, id: row.id };
   });

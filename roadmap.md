@@ -22,3 +22,6 @@
 - [x] Send notifications only to the owner. Visitors see an on-screen thank-you message without receiving email.
 - [ ] Confirm live owner email delivery to info@greenacredesigns.co.za. Blocked: sender DNS verification and publication of the prepared contact notification.
 - [x] Add and verify the approved public-page sitemap and robots.txt reference from the SEO review.
+- [x] Verify mobile opening screen with actions above the sketch and no clipping.
+- [x] Verify the About page dark overlay and readable text.
+- [x] Run website tests and page checks. Fix errors found. All 17 pages and 12 tests pass. Lint has no errors. Enquiry spam-throttling warning deferred under platform guidance.

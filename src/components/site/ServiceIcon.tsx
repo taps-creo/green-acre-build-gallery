@@ -13,9 +13,25 @@ const paths: Record<ServiceIconKind, string[]> = {
 /** Line icon that draws itself; re-draws on card hover. */
 export function ServiceIcon({ kind }: { kind: ServiceIconKind }) {
   return (
-    <svg viewBox="0 0 48 48" className="h-12 w-12 text-primary" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg
+      viewBox="0 0 48 48"
+      className="h-12 w-12 text-primary"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
       {paths[kind].map((d, i) => (
-        <path key={i} d={d} pathLength={1} strokeDasharray="1" className="group-hover:[animation:redraw_0.9s_ease_both]" style={{ animationDelay: `${i * 0.12}s` }} />
+        <path
+          key={i}
+          d={d}
+          pathLength={1}
+          strokeDasharray="1"
+          className="group-hover:[animation:redraw_0.9s_ease_both]"
+          style={{ animationDelay: `${i * 0.12}s` }}
+        />
       ))}
     </svg>
   );

@@ -11,19 +11,32 @@ export function StandSketch({ reduce }: { reduce: boolean }) {
     const svg = ref.current;
     const stage = svg?.parentElement;
     if (!svg || !stage || reduce) return;
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, last = performance.now();
+    let tx = 0,
+      ty = 0,
+      cx = 0,
+      cy = 0,
+      raf = 0,
+      last = performance.now();
     const set = (x: number, y: number) => {
       const r = stage.getBoundingClientRect();
       tx = Math.max(-1, Math.min(1, ((x - r.left) / r.width) * 2 - 1));
       ty = Math.max(-1, Math.min(1, ((y - r.top) / r.height) * 2 - 1));
     };
     const onMove = (e: PointerEvent) => set(e.clientX, e.clientY);
-    const onTouch = (e: TouchEvent) => { const t = e.touches[0]; if (t) set(t.clientX, t.clientY); };
-    const reset = () => { tx = 0; ty = 0; };
+    const onTouch = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) set(t.clientX, t.clientY);
+    };
+    const reset = () => {
+      tx = 0;
+      ty = 0;
+    };
     const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05); last = now;
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
       const k = 1 - Math.exp(-6 * dt);
-      cx += (tx - cx) * k; cy += (ty - cy) * k;
+      cx += (tx - cx) * k;
+      cy += (ty - cy) * k;
       svg.style.transform = `perspective(1100px) rotateY(${cx * 16}deg) rotateX(${-cy * 9}deg) translate3d(${cx * 10}px, ${cy * 6}px, 0)`;
       raf = requestAnimationFrame(tick);
     };

@@ -1,7 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { projects } from "@/lib/site-data";
-import { isSitemapRouteIncluded, sitemapPathForLocation, sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
+import {
+  isSitemapRouteIncluded,
+  sitemapPathForLocation,
+  sitemapStaticPaths,
+  sitemapXML,
+  type SitemapEntry,
+} from "@/lib/sitemap";
 
 const BASE_URL = "https://greenacredesigns.co.za";
 
@@ -27,7 +33,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
         if (entries.length === 0) {
           return new Response("No public pages included in the sitemap", {
-            status: 404, headers: { "Cache-Control": "no-store" },
+            status: 404,
+            headers: { "Cache-Control": "no-store" },
           });
         }
         return new Response(sitemapXML(BASE_URL, entries), {

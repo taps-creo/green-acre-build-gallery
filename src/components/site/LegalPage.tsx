@@ -1,7 +1,17 @@
 import type { ReactNode } from "react";
 import { Container } from "./Sections";
 
-export function LegalPage({ label, title, intro, children }: { label: string; title: string; intro: string; children: ReactNode }) {
+export function LegalPage({
+  label,
+  title,
+  intro,
+  children,
+}: {
+  label: string;
+  title: string;
+  intro: string;
+  children: ReactNode;
+}) {
   return (
     <section className="bg-background pt-36 pb-24 md:pt-44 md:pb-32">
       <Container>

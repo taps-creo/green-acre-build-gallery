@@ -7,7 +7,12 @@ export const contactSubmissionSchema = z.object({
   name: z.string().trim().min(2).max(100),
   company: z.string().trim().max(100).optional().default(""),
   email: z.string().trim().email().max(255),
-  phone: z.string().trim().min(7).max(30).regex(/^[+()\d\s-]+$/),
+  phone: z
+    .string()
+    .trim()
+    .min(7)
+    .max(30)
+    .regex(/^[+()\d\s-]+$/),
   type: z.string().trim().min(1).max(120),
   budget: z.string().trim().min(1).max(60),
   timeline: z.string().trim().min(1).max(60),
