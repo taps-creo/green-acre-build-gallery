@@ -315,11 +315,13 @@ html, body { overflow-x: clip; }
 @media (max-width: 1023px) {
   .home-hero-meta { display: none; }
   .home-hero { height: 100svh; }
-  .home-hero-inner { min-height: 0; justify-content: flex-start; padding-bottom: 24px; }
-  .home-hero-stage { height: auto; flex: 1; min-height: 0; margin-top: 16px; }
-  .home-hero-copy { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 100%; }
-  .home-hero-actions { flex-direction: row; width: 100%; max-width: 400px; }
-  .home-hero-btn { flex: 1; min-width: 0; padding-inline: 12px; }
+  .home-hero-inner { min-height: 0; justify-content: flex-start; padding-bottom: 32px; }
+  /* Phones and tablets: copy first, then the sketch, then the actions beneath it. */
+  .home-hero-copy { display: contents; }
+  .home-hero-copy > * { flex-shrink: 0; }
+  .home-hero-stage { order: 1; height: auto; flex: 1; min-height: 0; margin-top: 12px; }
+  .home-hero-actions { order: 2; flex-direction: row; justify-content: center; margin-top: 12px; }
+  .home-hero-btn { white-space: nowrap; }
   .home-hero-scroll { height: 20px; bottom: 4px; }
 }
 /* Gold rule that draws from the centre outward as the next section begins. */
@@ -340,8 +342,14 @@ html, body { overflow-x: clip; }
   .home-hero-eyebrow { padding: 6px 14px; font-size: 11px; }
   .home-hero-title { font-size: clamp(28px, 8vw, 40px); }
   .home-hero-body { font-size: 14px; line-height: 1.5; }
-  .home-hero-actions { margin-top: 14px; gap: 10px; }
-  .home-hero-btn { min-height: 46px; padding: 12px 8px; font-size: 13px; gap: 6px; }
+  .home-hero-actions { gap: 10px; max-width: 420px; }
+  .home-hero-btn { flex: 1; min-width: 0; min-height: 48px; padding: 12px 10px; font-size: 14px; gap: 8px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-hero-inner { padding-bottom: 32px; }
+}
+@media (max-width: 359px) {
+  .home-hero-btn { min-height: 44px; padding-block: 10px; font-size: 13px; }
 }
 @media (max-width: 1023px) and (max-height: 650px) {
   .home-hero-inner { padding-top: 96px; }
@@ -352,6 +360,8 @@ html, body { overflow-x: clip; }
 @media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
   .home-hero { height: auto; }
   .home-hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .home-hero-copy { display: flex; flex-direction: column; align-items: center; }
+  .home-hero-actions { margin-top: 14px; }
   .home-hero-stage { height: 260px; }
 }
 @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
