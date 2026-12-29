@@ -39,10 +39,10 @@ function CookiePolicy() {
       </p>
       <h2>2. External services</h2>
       <p>
-        Fonts are loaded from Google Fonts. Project images and video are delivered through hosted
-        media services. These requests share technical connection information with the relevant
-        provider. Our LinkedIn link opens an external website rather than embedding a social feed.
-        Once you follow an external link that site's own cookie practices apply.
+        Fonts are loaded from Google Fonts. These requests share technical connection information
+        with the relevant provider. Our LinkedIn link opens an external website rather than
+        embedding a social feed. Once you follow an external link that site's own cookie practices
+        apply.
       </p>
       <h2>3. Your choices</h2>
       <p>

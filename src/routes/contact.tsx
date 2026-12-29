@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion } from "framer-motion";
 import { Clock, Loader2, Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
@@ -10,7 +9,7 @@ import { Container, PageHero } from "@/components/site/Sections";
 import { SweepButton } from "@/components/site/Buttons";
 import { Button } from "@/components/ui/button";
 import { contactSubmissionSchema } from "@/lib/contact";
-import { submitContactRequest } from "@/lib/contact.functions";
+import { useSubmitEnquiry } from "@/lib/contact-client";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
@@ -147,7 +146,7 @@ function QuoteForm() {
   const [website, setWebsite] = useState("");
   const [submissionError, setSubmissionError] = useState("");
   const [requestId, setRequestId] = useState("");
-  const sendRequest = useServerFn(submitContactRequest);
+  const sendRequest = useSubmitEnquiry();
   const set = (k: string, v: string) => {
     setData((d) => ({ ...d, [k]: v }));
     setErrors((e) => ({ ...e, [k]: "" }));
@@ -178,7 +177,7 @@ function QuoteForm() {
     setSubmissionError("");
     setLoading(true);
     try {
-      const result = await sendRequest({ data: parsed.data });
+      const result = await sendRequest(parsed.data);
       setRequestId(result.id);
       setStep(3);
     } catch {

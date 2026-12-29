@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/site/LegalPage";
+import { CONTACT_ENDPOINT } from "@/lib/contact-client";
 import { contact } from "@/lib/site-data";
 
 export const Route = createFileRoute("/privacy-policy")({
@@ -47,8 +48,7 @@ function PrivacyPolicy() {
       <p>
         Our hosting and website service providers may process technical information such as IP
         addresses | browser information and diagnostic logs to deliver and secure the website.
-        External font and image services receive the connection information needed to display their
-        content.
+        External font services receive the connection information needed to display their content.
       </p>
       <h2>3. Why we use it</h2>
       <p>
@@ -76,9 +76,10 @@ function PrivacyPolicy() {
       </p>
       <h2>5. Storage and sharing</h2>
       <p>
-        Form submissions are stored in a private enquiry record using Lovable Cloud. Access is
-        restricted to authorised business personnel and service providers who need it for the stated
-        purposes. Our designated enquiry inbox is {contact.email}.
+        Form submissions are stored in a private enquiry record{" "}
+        {CONTACT_ENDPOINT ? "on our website hosting account with Afrihost" : "using Lovable Cloud"}.
+        Access is restricted to authorised business personnel and service providers who need it for
+        the stated purposes. Our designated enquiry inbox is {contact.email}.
       </p>
       <p>
         We may share necessary information with providers supporting hosting | enquiry storage |

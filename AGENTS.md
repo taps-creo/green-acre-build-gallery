@@ -14,6 +14,7 @@
 - Legal notices use standalone content routes and a shared LegalPage layout so footer and form links resolve to readable policies.
 - Contact requests use a validated server function and a private contact_submissions table with no visitor read access. Store before relaying the fixed owner alert through FormSubmit from server code so relay failure cannot lose an enquiry.
 - App emails use the managed template registry and synchronous send helper only. Do not add email queues or email database tables because delivery is managed by Lovable.
+- The client is moving to Afrihost shared hosting (PHP and MySQL, no Node). npm run build:afrihost renders every sitemap page to static HTML and pairs it with hosting/afrihost/api/contact.php, so public pages must not need server functions at view time. Keep the PHP checks in step with src/lib/contact.ts and never commit enquiry data.
 - Site photos and the showreel are regular files under src/assets imported by Vite, not hosted asset pointers, so the repository works on any host. Keep each file under 10 MB so Lovable and Git sync can handle it. Real client photography in src/assets/real/ is selected through site data for projects and the homepage hero; other sections use generated imagery.
 - Motion respects prefers-reduced-motion and reveals render visible before hydration (see src/components/site/motion.tsx).
 - Page heroes use the shared light image overlay with dark typography, and the header uses the dark official logo on a light surface so navigation stays legible across routes.

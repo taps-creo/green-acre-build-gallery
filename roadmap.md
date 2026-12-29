@@ -25,3 +25,6 @@
 - [x] Verify mobile opening screen with actions above the sketch and no clipping.
 - [x] Verify the About page dark overlay and readable text.
 - [x] Run website tests and page checks. Fix errors found. All 17 pages and 12 tests pass. Lint has no errors. Enquiry spam-throttling warning deferred under platform guidance.
+- [x] Build and test an Afrihost version of the site with its own enquiry database and email alerts.
+- [ ] Put the Afrihost version live. Blocked: owner uploads it and switches the domain.
+- [ ] Export enquiries received after 29 December 2026. Blocked: do this after the domain is switched.
