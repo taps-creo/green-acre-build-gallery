@@ -11,7 +11,7 @@ import {
   ServicesList,
 } from "@/components/site/Sections";
 import { HomeHero } from "@/components/site/HomeHero";
-import showreel from "@/assets/green-acre.mp4.asset.json";
+import showreel from "@/assets/green-acre.mp4";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -80,7 +80,7 @@ function Showreel() {
   return (
     <video
       ref={ref}
-      src={showreel.url}
+      src={showreel}
       className="showreel-video aspect-video w-full rounded-sm bg-stone object-cover"
       loop
       playsInline

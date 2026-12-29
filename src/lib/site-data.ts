@@ -1,29 +1,29 @@
-import showreel from "@/assets/green-acre.mp4.asset.json";
-import straltCover from "@/assets/real/stralt-cover.jpg.asset.json";
-import ngrt1 from "@/assets/real/ngrt-1.jpeg.asset.json";
-import ngrt2 from "@/assets/real/ngrt-2.jpeg.asset.json";
-import ngrt3 from "@/assets/real/ngrt-3.jpeg.asset.json";
-import ngrt4 from "@/assets/real/ngrt-4.jpeg.asset.json";
-import ngrt5 from "@/assets/real/ngrt-5.jpeg.asset.json";
-import segen from "@/assets/real/segen.webp.asset.json";
-import cabinet from "@/assets/real/cabinet.webp.asset.json";
-import render1 from "@/assets/real/render-1.webp.asset.json";
-import render2 from "@/assets/real/render-2.webp.asset.json";
-import lGibela from "@/assets/clients/gibela.png.asset.json";
-import lDahl from "@/assets/clients/dahlhausen.png.asset.json";
-import lSegen from "@/assets/clients/segen-solar.png.asset.json";
-import lSmh from "@/assets/clients/smh-rail.png.asset.json";
-import lBac from "@/assets/clients/bac.png.asset.json";
-import lArtmar from "@/assets/clients/artmar.png.asset.json";
-import lDyna from "@/assets/clients/dynamesh.png.asset.json";
-import lStar from "@/assets/clients/starsil.png.asset.json";
-import lCelox from "@/assets/clients/celox.png.asset.json";
-import lStT from "@/assets/clients/stralt-tech.png.asset.json";
-import lStI from "@/assets/clients/stralt-ind.png.asset.json";
-import lTrade from "@/assets/clients/tradestream.png.asset.json";
-import lVog from "@/assets/clients/vogelsang.svg.asset.json";
-import lDb from "@/assets/real/logo-db.svg.asset.json";
-import lAff from "@/assets/clients/affluence.png.asset.json";
+import showreel from "@/assets/green-acre.mp4";
+import straltCover from "@/assets/real/stralt-cover.jpg";
+import ngrt1 from "@/assets/real/ngrt-1.jpeg";
+import ngrt2 from "@/assets/real/ngrt-2.jpeg";
+import ngrt3 from "@/assets/real/ngrt-3.jpeg";
+import ngrt4 from "@/assets/real/ngrt-4.jpeg";
+import ngrt5 from "@/assets/real/ngrt-5.jpeg";
+import segen from "@/assets/real/segen.webp";
+import cabinet from "@/assets/real/cabinet.webp";
+import render1 from "@/assets/real/render-1.webp";
+import render2 from "@/assets/real/render-2.webp";
+import lGibela from "@/assets/clients/gibela.png";
+import lDahl from "@/assets/clients/dahlhausen.png";
+import lSegen from "@/assets/clients/segen-solar.png";
+import lSmh from "@/assets/clients/smh-rail.png";
+import lBac from "@/assets/clients/bac.png";
+import lArtmar from "@/assets/clients/artmar.png";
+import lDyna from "@/assets/clients/dynamesh.png";
+import lStar from "@/assets/clients/starsil.png";
+import lCelox from "@/assets/clients/celox.png";
+import lStT from "@/assets/clients/stralt-tech.png";
+import lStI from "@/assets/clients/stralt-ind.png";
+import lTrade from "@/assets/clients/tradestream.png";
+import lVog from "@/assets/clients/vogelsang.svg";
+import lDb from "@/assets/real/logo-db.svg";
+import lAff from "@/assets/clients/affluence.png";
 import stage from "@/assets/stage.jpg";
 import retail from "@/assets/retail.jpg";
 import workshop from "@/assets/workshop.jpg";
@@ -41,15 +41,15 @@ import detail from "@/assets/detail.jpg";
 
 /** Real Green Acre build photography (from greenacredesigns.co.za). */
 export const real = {
-  ngrt1: ngrt1.url,
-  ngrt2: ngrt2.url,
-  ngrt3: ngrt3.url,
-  ngrt4: ngrt4.url,
-  ngrt5: ngrt5.url,
-  segen: segen.url,
-  cabinet: cabinet.url,
-  render1: render1.url,
-  render2: render2.url,
+  ngrt1,
+  ngrt2,
+  ngrt3,
+  ngrt4,
+  ngrt5,
+  segen,
+  cabinet,
+  render1,
+  render2,
 };
 export const homeHero = {
   image: real.ngrt1,
@@ -75,21 +75,21 @@ export const mood = {
 };
 
 export const clientLogos = [
-  { name: "Gibela", src: lGibela.url },
-  { name: "Dahlhausen", src: lDahl.url },
-  { name: "Segen Solar", src: lSegen.url },
-  { name: "SMH Rail", src: lSmh.url },
-  { name: "Baltimore Aircoil Company", src: lBac.url },
-  { name: "Artmar", src: lArtmar.url },
-  { name: "DynaMesh", src: lDyna.url },
-  { name: "Starsil", src: lStar.url },
-  { name: "Celox PPH", src: lCelox.url },
-  { name: "STRALT Technologies", src: lStT.url },
-  { name: "STRALT Industries", src: lStI.url },
-  { name: "Tradestream Project Logistics", src: lTrade.url },
-  { name: "Vogelsang", src: lVog.url },
-  { name: "Deutsche Bahn", src: lDb.url },
-  { name: "Affluence", src: lAff.url },
+  { name: "Gibela", src: lGibela },
+  { name: "Dahlhausen", src: lDahl },
+  { name: "Segen Solar", src: lSegen },
+  { name: "SMH Rail", src: lSmh },
+  { name: "Baltimore Aircoil Company", src: lBac },
+  { name: "Artmar", src: lArtmar },
+  { name: "DynaMesh", src: lDyna },
+  { name: "Starsil", src: lStar },
+  { name: "Celox PPH", src: lCelox },
+  { name: "STRALT Technologies", src: lStT },
+  { name: "STRALT Industries", src: lStI },
+  { name: "Tradestream Project Logistics", src: lTrade },
+  { name: "Vogelsang", src: lVog },
+  { name: "Deutsche Bahn", src: lDb },
+  { name: "Affluence", src: lAff },
 ];
 
 export type ServiceIconKind =
@@ -234,7 +234,7 @@ export const exhibitions = [
   },
 ];
 
-const galleryFiles = import.meta.glob<{ url: string }>("@/assets/real/gallery/*.asset.json", {
+const galleryFiles = import.meta.glob<string>("@/assets/real/gallery/*.jpeg", {
   eager: true,
   import: "default",
 });
@@ -242,7 +242,7 @@ function gallery(prefix: string): string[] {
   return Object.entries(galleryFiles)
     .filter(([path]) => (path.split("/").pop() ?? "").startsWith(`${prefix}-`))
     .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
-    .map(([, v]) => v.url);
+    .map(([, url]) => url);
 }
 
 export type Category = "Exhibition Stands" | "Retail" | "Corporate";
@@ -274,8 +274,8 @@ export const projects: {
     slug: "stralt",
     name: "Stralt Industries & Stralt Technologies",
     category: "Exhibition Stands",
-    img: straltCover.url,
-    video: showreel.url,
+    img: straltCover,
+    video: showreel,
     gallery: gallery("stralt"),
     summary:
       "A 156m² dual brand stand with red light lines | live machinery demos and a bold branded canopy.",
