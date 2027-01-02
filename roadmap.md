@@ -20,7 +20,7 @@
 - [x] Replace simulated contact submissions with private stored requests and verify submission through the contact form.
 - [x] Set up managed sending and contact-owner email template for notify.greenacredesigns.co.za.
 - [x] Send notifications only to the owner. Visitors see an on-screen thank-you message without receiving email.
-- [ ] Confirm live owner email delivery to info@greenacredesigns.co.za. Blocked: sender DNS verification and publication of the prepared contact notification.
+- [ ] Confirm live owner email delivery to info@greenacredesigns.co.za. Blocked: two NS records for notify at Afrihost then publish and send a test enquiry.
 - [x] Add and verify the approved public-page sitemap and robots.txt reference from the SEO review.
 - [x] Verify mobile opening screen with actions above the sketch and no clipping.
 - [x] Verify the About page dark overlay and readable text.

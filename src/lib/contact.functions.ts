@@ -33,7 +33,12 @@ export const submitContactRequest = createServerFn({ method: "POST" })
       .select("id")
       .single();
     if (error) throw new Error("Unable to submit right now");
-    const { notifyContactOwner } = await import("./contact-notification.server");
-    await notifyContactOwner(row.id, data);
+    // The enquiry is saved, so a problem with the alert never fails the visitor's request.
+    try {
+      const { notifyWaitingEnquiries } = await import("./contact-notification.server");
+      await notifyWaitingEnquiries();
+    } catch {
+      console.warn("Contact alert not sent:", row.id);
+    }
     return { ok: true as const, id: row.id };
   });

@@ -72,7 +72,8 @@ function ContactOwnerNotification(props: Props) {
 
 export const template = {
   component: ContactOwnerNotification,
-  subject: "New project enquiry | Green Acre Designs",
+  subject: (data: Record<string, string>) =>
+    `${data["name"]} made an enquiry about ${data["projectType"]}`.replace(/\s+/g, " "),
   displayName: "Contact form owner notification",
   to: OWNER_NOTIFICATION_EMAIL,
   previewData: {

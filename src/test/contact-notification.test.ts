@@ -1,43 +1,65 @@
+import { EmailAPIError } from "@lovable.dev/email-js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { contactSubmissionSchema } from "@/lib/contact";
 
-const notifyOwnerMock = vi.fn();
-vi.mock("@lovable.dev/email-js", () => ({
-  notifyOwner: (...args: unknown[]) => notifyOwnerMock(...args),
+const send = vi.fn();
+vi.mock("@lovable.dev/email-js", async (original) => ({
+  ...(await original<typeof import("@lovable.dev/email-js")>()),
+  sendLovableEmail: (...args: unknown[]) => send(...args),
 }));
 
-import { buildOwnerAlert, notifyContactOwner } from "@/lib/contact-notification.server";
+import { deliverAlerts, type SavedEnquiry } from "@/lib/contact-notification.server";
 
-const input = contactSubmissionSchema.parse({
+const enquiry = (id: string): SavedEnquiry => ({
+  id,
   name: "John Doe",
-  email: "test@example.com",
+  company: null,
+  email: "john@example.com",
   phone: "+27 65 000 0000",
-  type: "Exhibition stand",
+  project_type: "Exhibition stand",
   budget: "Under R50k",
   timeline: "Flexible",
   description: "Testing the owner alert",
-  privacyAcknowledged: true,
 });
 
 describe("Contact owner alerts", () => {
-  beforeEach(() => notifyOwnerMock.mockReset());
-  it("builds a fixed-subject plain-text alert with visitor replyTo", () => {
-    const alert = buildOwnerAlert("r1", input);
-    expect(alert.subject).toBe("New contact form enquiry");
-    expect(alert.replyTo).toBe("test@example.com");
-    expect(alert.text).toContain("Name: John Doe");
-    expect(alert.text).toContain("Project type: Exhibition stand");
-    expect(alert.text).toContain("Reference: r1");
+  const markSent = vi.fn(async () => {});
+  beforeEach(() => {
+    send.mockReset();
+    markSent.mockClear();
+    vi.stubEnv("LOVABLE_API_KEY", "test");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
   });
-  it("calls notifyOwner with an idempotency key derived from the submission id", async () => {
-    notifyOwnerMock.mockResolvedValue({ sent: true });
-    expect(await notifyContactOwner("r1", input)).toEqual({ sent: true });
-    expect(notifyOwnerMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        subject: "New contact form enquiry",
-        replyTo: "test@example.com",
-      }),
-      expect.objectContaining({ idempotencyKey: "contact-r1" }),
+
+  it("emails the business inbox who enquired and about what", async () => {
+    send.mockResolvedValue({});
+    await deliverAlerts([enquiry("a")], markSent);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send.mock.calls[0]?.[0]).toMatchObject({
+      to: "info@greenacredesigns.co.za",
+      subject: "John Doe made an enquiry about Exhibition stand",
+      reply_to: "john@example.com",
+      text: expect.stringContaining("Testing the owner alert"),
+    });
+    expect(markSent).toHaveBeenCalledWith("a");
+  });
+
+  it("tries again after a temporary failure without sending two emails", async () => {
+    send.mockRejectedValueOnce(new EmailAPIError(503, "busy", null)).mockResolvedValue({});
+    await deliverAlerts([enquiry("a")], markSent);
+    const keys = send.mock.calls.map(
+      (call) => (call[0] as { idempotency_key: string }).idempotency_key,
     );
+    expect(keys).toHaveLength(2);
+    expect(new Set(keys).size).toBe(1);
+    expect(markSent).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps alerts waiting when email is not active yet then sends them all", async () => {
+    send.mockRejectedValueOnce(new EmailAPIError(403, "no", null, "domain_not_verified"));
+    await deliverAlerts([enquiry("b"), enquiry("a")], markSent);
+    expect(markSent).not.toHaveBeenCalled();
+    send.mockResolvedValue({});
+    await deliverAlerts([enquiry("b"), enquiry("a")], markSent);
+    expect(markSent.mock.calls).toEqual([["b"], ["a"]]);
   });
 });

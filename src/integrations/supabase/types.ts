@@ -24,6 +24,7 @@ export type Database = {
           id: string
           name: string
           notification_recipient: string
+          owner_notified_at: string | null
           phone: string
           privacy_acknowledged: boolean
           privacy_version: string
@@ -40,6 +41,7 @@ export type Database = {
           id?: string
           name: string
           notification_recipient?: string
+          owner_notified_at?: string | null
           phone: string
           privacy_acknowledged?: boolean
           privacy_version?: string
@@ -55,6 +57,7 @@ export type Database = {
           id?: string
           name?: string
           notification_recipient?: string
+          owner_notified_at?: string | null
           phone?: string
           privacy_acknowledged?: boolean
           privacy_version?: string
