@@ -1,5 +1,11 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { contactSubmissionSchema } from "@/lib/contact";
+
+const notifyOwnerMock = vi.fn();
+vi.mock("@lovable.dev/email-js", () => ({
+  notifyOwner: (...args: unknown[]) => notifyOwnerMock(...args),
+}));
+
 import { buildOwnerAlert, notifyContactOwner } from "@/lib/contact-notification.server";
 
 const input = contactSubmissionSchema.parse({
@@ -14,15 +20,24 @@ const input = contactSubmissionSchema.parse({
 });
 
 describe("Contact owner alerts", () => {
-  afterEach(() => vi.unstubAllGlobals());
-  it("goes to the Green Acre inbox with a name and topic subject", () => {
-    const { url, body } = buildOwnerAlert("r1", input);
-    expect(url).toBe("https://formsubmit.co/ajax/info@greenacredesigns.co.za");
-    expect(body._subject).toBe("John Doe made an enquiry about Exhibition stand");
-    expect(body._replyto).toBe("test@example.com");
+  beforeEach(() => notifyOwnerMock.mockReset());
+  it("builds a fixed-subject plain-text alert with visitor replyTo", () => {
+    const alert = buildOwnerAlert("r1", input);
+    expect(alert.subject).toBe("New contact form enquiry");
+    expect(alert.replyTo).toBe("test@example.com");
+    expect(alert.text).toContain("Name: John Doe");
+    expect(alert.text).toContain("Project type: Exhibition stand");
+    expect(alert.text).toContain("Reference: r1");
   });
-  it("does not throw when the relay fails", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
-    expect(await notifyContactOwner("r1", input)).toEqual({ sent: false });
+  it("calls notifyOwner with an idempotency key derived from the submission id", async () => {
+    notifyOwnerMock.mockResolvedValue({ sent: true });
+    expect(await notifyContactOwner("r1", input)).toEqual({ sent: true });
+    expect(notifyOwnerMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subject: "New contact form enquiry",
+        replyTo: "test@example.com",
+      }),
+      expect.objectContaining({ idempotencyKey: "contact-r1" }),
+    );
   });
 });
